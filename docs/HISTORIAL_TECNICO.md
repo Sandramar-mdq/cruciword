@@ -155,7 +155,6 @@ Este documento recopila la evolución histórica, las decisiones de arquitectura
 
 ---
 
-
 ## 🎨 Etapa 3: Interfaz Responsiva Multi-dispositivo y PWA (Noviembre 2026)
 
 - **Estado:** Completada y validada.
@@ -221,6 +220,105 @@ Este documento recopila la evolución histórica, las decisiones de arquitectura
   - Validación estática aprobada mediante `pytest`, `ruff check .`, `compileall` y `node --check` sobre todos los módulos JavaScript.
 - **Service Worker (`static/sw.js`):** Actualización de la caché estática a `cruciword-static-v6` incluyendo los cuatro módulos principales del motor.
 - **Control de Versiones:** Consolidación de todos los artefactos en un commit limpio bajo el mensaje `feat(cruciword): completar Etapa 4 - motor, navegacion, teclado virtual y validacion Pull`[cite: 3, 4, 8, 9, 10, 13].
+
+---
+
+## 🛡️ Etapa 5: Validación de Calidad, Pruebas y Gobernanza (Noviembre 2026)
+- **Estado:** Completada y validada.
+- **Fecha de cierre:** 29 de noviembre de 2026.
+- **Alcance:** Cierre formal de calidad de la arquitectura frontend local-first, la política de audio local seguro, el cálculo de logro amable, la persistencia offline y la gobernanza de contratos sin APIs externas de IA en tiempo de ejecución.
+
+### Arquitectura y servicios validados
+- `static/js/localSpeechService.js` continúa siendo el único propietario del acceso a `window.speechSynthesis` y `SpeechSynthesisUtterance`. La síntesis solo se ejecuta desde gestos explícitos de usuario en `static/js/audio.js` y `static/js/postGameSummary.js`; la carga de módulos, el estado `DOMContentLoaded`, el modo idle y las preferencias persistidas no emiten voz.
+- `static/js/ambientAudioService.js` continúa siendo el único propietario de `AudioContext`/`webkitAudioContext` y de los nodos WebAudio. El estado silenciado es el predeterminado bajo la clave `cruciword_audio_muted`, impide crear contextos, ganancias, osciladores o ejecutar `resume()` y, cuando se activa el silencio, lleva la ganancia maestra a `0`.
+- `static/js/ambientAudioControls.js` solo consulta y sincroniza el estado del servicio durante la carga; `setMuted()` y `unlock()` ocurren únicamente desde el click del interruptor. La interfaz permanece deshabilitada cuando WebAudio no está disponible.
+- `static/js/achievementCalculator.js` conserva el contrato positivo de `100` puntos por palabra, `-5` por pista, piso mínimo `70` y normalización de valores inválidos a cero. El total nunca puede ser inferior a `70 × palabras_correctas` y los mensajes siguen siendo alentadores.
+- `static/js/progressSyncService.js` conserva `cruciword_progress_v1` con `puzzleId`, `eventId`, `updatedAt`, `achievementScore`, `learnedWords`, `hintMetrics`, `answers`, `hintsByWord`, `backendPayload`, `syncState`, `synced`, `syncedAt`, `lastError` y `queueItemId`. La deduplicación es por `puzzleId`, la cola se reutiliza y no se crean registros ni requests duplicados.
+- `static/js/api.js` delega el guardado en `CruciProgressSync.syncCompletion()` y mantiene `CruciApi.flushQueue()` únicamente como mecanismo de respaldo. `static/js/app.js` reintenta al cargar y al recuperar conexión. El contrato de red sigue siendo el `POST /api/puzzles/{puzzle_id}/progress` existente; no se añadió un `PATCH`, ni cambios backend, ni idempotencia falsificada en servidor.
+- `static/sw.js` mantiene la caché estática `cruciword-static-v9`, precarga los módulos nuevos y preserva el paso directo de `/api/` para no inventar respuestas offline.
+
+### Decisiones de contrato y gobernanza
+- No se permite ninguna llamada a APIs de IA, CDNs, fuentes externas, audio remoto ni servicios de síntesis en red durante la ejecución.
+- La validación sigue siendo Pull y a demanda: no hay cronómetros, bloqueos temporales ni castigos por errores.
+- El banco léxico y los crucigramas permanecen desacoplados; el progreso local no modifica contratos de dominio ni soluciones del servidor.
+- La concurrencia se modela de forma determinista con `Promise.all` y dos instancias del servicio compartiendo `localStorage`; no se usan hilos reales ni temporizadores que hagan la suite no reproducible.
+- El historial se mantiene en formato append-only: no se reescriben secciones anteriores, aunque algunas versiones antiguas del service worker queden como registro histórico.
+
+### Suite de verificación y trazabilidad
+- Se añadió `tests/test_audio_policy_contract.py` con mocks estrictos de `speechSynthesis`, `SpeechSynthesisUtterance`, `AudioContext`, `createGain`, `createOscillator`, `resume`, `connect`, `start` y `stop`, además de bloqueo de `fetch`, `XMLHttpRequest`, `WebSocket`, `EventSource`, `sendBeacon`, `new Audio`, `decodeAudioData` y URLs externas.
+- Se añadió `tests/test_ambient_audio_controls.py` y se reforzaron `tests/test_local_speech_service.py`, `tests/test_clue_speech_integration.py`, `tests/test_ambient_audio_service.py`, `tests/test_post_game_summary.py` y `tests/test_instant_check.py` para probar click-only, silencio absoluto y ausencia de nodos sonoros reales.
+- Se reforzó `tests/test_achievement_calculator.py` con límites exactos del piso, valores extremos e inválidos, suma total y mensajes no punitivos.
+- Se añadió `tests/test_progress_concurrency.py` para duplicados por `puzzleId`, dos pestañas simuladas, reintentos, storage corrupto, fallo de `setItem`, cardinalidad de cola y unicidad de requests.
+- Trazabilidad de requerimientos: cubiertos `HU-01`, `HU-05`, `RNF-01`, `RNF-02` y `RNF-03` en su dimensión de accesibilidad, audio local, resiliencia offline y gobernanza de datos.
+
+### Verificación de cierre
+- `python -m pytest -q -W error`: 222 tests pasados, sin errores ni advertencias.
+- `python -m ruff check .`: sin advertencias ni errores.
+- `python -m compileall -q .`: compilación correcta.
+- `node --check`: correcto sobre todos los archivos de `static/js/*.js`, `static/sw.js` y `tailwind.config.js`.
+- **Resultado:** Etapa 5 cerrada, estable y apta para el estado final de gobernanza de calidad.
+
+---
+
+Informe Histórico-Técnico: Desarrollo e Implementación de la Etapa 5 en CruciWord
+Proyecto: CruciWord (Aplicación web estática para aprendizaje de vocabulario en inglés)
+
+Arquitectura: JavaScript vainilla (frontend) y FastAPI (backend)
+
+Filosofía y Principios: Local-first, offline-resilient, neuroinclusiva, pull (sin fricción), 100% sin llamadas a APIs de IA en tiempo de ejecución ni costos operativos.
+
+Estado Actual: Etapa 5 completada íntegramente. Todos los servicios, componentes y contratos validados mediante pruebas automatizadas y verificaciones estáticas estrictas.
+
+1. Resumen Ejecutivo de la Etapa 5
+La Etapa 5 consolida el sistema de interacción avanzada, accesibilidad auditiva, lógica de evaluación amable, persistencia híbrida local-first y un riguroso esquema de gobernanza y validación técnica. El desarrollo se estructuró en cinco fases modulares consecutivas, garantizando la retrocompatibilidad con las estructuras preexistentes (cruciword:progress) y el aislamiento absoluto de recursos externos mediante un entorno estático y determinista.
+
+2. Detalle de Tareas Ejecutadas y Arquitectura de Módulos
+TAREA 1: Sistema de Pistas Estáticas y Lector Local (localSpeechService.js / ClueSpeechBubble.jsx)
+
+Estructura de Datos: Las definiciones y ejemplos contextuales de vocabulario se proveen de forma estática en el JSON del crucigrama (clue_primary y clue_context), eliminando dependencias de IA en tiempo de ejecución.
+
+Lector Local (SpeechSynthesis): Encapsulamiento de la Web Speech API nativa. Se implementó una política de activación exclusiva "Pull" (el audio nunca se dispara de forma automática al enfocar celdas o abrir pistas, requiriendo un clic explícito del usuario). Incluye selección automática de voces en inglés (en-US / en-GB) a velocidad reducida estándar (0.85x) y un modo de lectura lenta (0.65x) para accesibilidad neuroinclusiva. Dispone de degradación elegante (graceful degradation) si el navegador carece de soporte.
+
+TAREA 2: Efectos de Audio Sutiles y Opcionales (ambientAudioService.js / sound_toggle.html)
+
+Sintetizador Web Audio API: Generación procedural local mediante AudioContext utilizando ondas sinusoidales/triangulares con envolvente ADSR suave. Se eliminaron archivos de audio pesados externos (.mp3/.wav).
+
+Señalética Sonora no Punitiva: Tonos ascendentes armónicos para aciertos y clics sutiles para pistas. Errores tipográficos indicados estrictamente de forma visual, sin penalizaciones auditivas agresivas.
+
+Control de Silencio Global: Estado isMuted persistido en localStorage bajo la clave cruciword_audio_muted, gestionado desde un interruptor accesible en la interfaz superior.
+
+TAREA 3: Módulo de Evaluación de Logro Personal y Feedback Post-Partida (achievementCalculator.js / postGameSummaryModal.js)
+
+Cálculo de Puntuación Amable: Puntuación base del 100% por palabra completada. Penalizaciones mínimas opcionales por uso de pistas (-5 pts por pista primaria, -5 pts por contexto) con un piso mínimo positivo inquebrantable de 70 puntos por palabra, evitando frustración y priorizando el aprendizaje a ritmo propio.
+
+Feedback Cualitativo: Panel modal accesible (dialog) que despliega mensajes de aliento personalizados, listados interactivos de palabras aprendidas con soporte de repaso auditivo inmediato y un botón de cierre con enfoque controlado.
+
+TAREA 4: Persistencia Híbrida y Sincronización (progressSyncService.js / storage.js)
+
+Estrategia Local-First: Almacenamiento inmediato en localStorage bajo la estructura unificada cruciword_progress_v1. Cada registro almacena identificador (puzzleId), marca de tiempo (updatedAt), puntaje, palabras aprendidas, métricas de pistas y el booleano de estado synced: false.
+
+Resiliencia e Idempotencia: Sincronización asíncrona hacia el endpoint de backend (POST /api/puzzles/<id>/progress). Al recibir confirmación 200 OK, el registro conmuta a synced: true. Ante fallos de red, el progreso permanece intacto localmente y se reintenta en cargas posteriores o al recuperar conectividad, con desduplicación estricta por puzzleId para evitar duplicados en cola.
+
+TAREA 5: Validación de Calidad, Pruebas y Gobernanza (test_audio_policy_contract.py, test_progress_concurrency.py, HISTORIAL_TECNICO.md)
+
+Contrato Estricto de Audio: Implementación de espías absolutos (spies) sobre window.speechSynthesis, constructores de síntesis, AudioContext, osciladores y nodos de ganancia para garantizar la ausencia total de emisiones o llamadas fantasma en la carga inicial o sin interacción explícita. Bloqueo categórico de fetch, XMLHttpRequest, WebSockets y recursos externos.
+
+Concurrencia Determinista: Simulación mediante promesas compartidas (Promise.all) sobre almacenamiento local concurrente para validar reintentos, almacenamiento corrupto y cardinalidad estricta de la cola de sincronización.
+
+Gobernanza y Verificación Final: Documentación append-only formal en docs/HISTORIAL_TECNICO.md y ejecución inquebrantable de la cadena de validación estática y de pruebas sin tolerar advertencias ni errores.
+
+3. Estado Final de Verificación Técnica
+La ejecución final de los comandos de validación estática y pruebas automatizadas sobre la totalidad del código fuente modificado y nuevo arrojó los siguientes resultados oficiales:
+
+Pruebas Automatizadas (Pytest / Node): 222 tests superados de forma exitosa (222 passed).
+
+Verificación Estática y Compilación:
+
+ruff check .: OK (sin advertencias de estilo ni sintaxis).
+
+compileall: OK (compilación limpia de módulos Python).
+
+node --check: OK (verificación estricta en los 17 archivos JavaScript modificados/nuevos, incluyendo static/sw.js y tailwind.config.js).
 
 ---
 
