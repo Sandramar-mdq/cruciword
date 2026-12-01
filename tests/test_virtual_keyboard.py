@@ -17,6 +17,11 @@ const source = fs.readFileSync(process.argv[1], "utf8");
 const listeners = {};
 const calls = { toggle: 0, check: 0, write: 0, erase: 0, move: 0 };
 const status = { textContent: "" };
+let summaryOpen = false;
+const summaryDialog = {
+  open: false,
+  hasAttribute: function (name) { return name === "open" && summaryOpen; }
+};
 
 function classList() {
   return { add: function () {}, remove: function () {}, toggle: function () {} };
@@ -38,7 +43,12 @@ const board = {
 };
 
 const document = {
-  querySelector: function () { return board; },
+  querySelector: function (selector) {
+    if (selector === "[data-summary-dialog][open]" && summaryOpen) {
+      return summaryDialog;
+    }
+    return board;
+  },
   getElementById: function () { return status; },
   addEventListener: function (type, handler) { listeners["document:" + type] = handler; }
 };
@@ -106,6 +116,11 @@ const spaceInsidePrevented = runKey(" ", true);
 const letterPrevented = runKey("a", false);
 const backspacePrevented = runKey("Backspace", false);
 const arrowPrevented = runKey("ArrowDown", false);
+const writesBeforeSummary = calls.write;
+summaryOpen = true;
+const summaryLetterPrevented = runKey("a", false);
+const summaryWritesDelta = calls.write - writesBeforeSummary;
+summaryOpen = false;
 
 function actionTarget(name) {
   return {
@@ -128,7 +143,9 @@ console.log(JSON.stringify({
   spaceInsidePrevented: spaceInsidePrevented,
   letterPrevented: letterPrevented,
   backspacePrevented: backspacePrevented,
-  arrowPrevented: arrowPrevented
+  arrowPrevented: arrowPrevented,
+  summaryLetterPrevented: summaryLetterPrevented,
+  summaryWritesDelta: summaryWritesDelta
 }));
 """
 
@@ -160,3 +177,5 @@ def test_physical_keys_and_touch_actions_share_navigation() -> None:
     assert result["letterPrevented"] is True
     assert result["backspacePrevented"] is True
     assert result["arrowPrevented"] is True
+    assert result["summaryLetterPrevented"] is False
+    assert result["summaryWritesDelta"] == 0

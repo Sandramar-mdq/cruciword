@@ -5,9 +5,11 @@ from dataclasses import dataclass
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.core.config import get_settings
+from app.core.security import hash_password, verify_password
 from app.data.grids import GRID_SPECS, build_grid_data
 from app.db.database import SessionLocal
-from models import Level, Puzzle, Word
+from models import Level, Puzzle, User, UserRole, Word
 
 
 @dataclass(frozen=True)
@@ -77,8 +79,31 @@ SEED_PUZZLES: tuple[SeedPuzzle, ...] = tuple(
 )
 
 
+def seed_admin(db: Session, email: str, password: str) -> bool:
+    """Crea o actualiza la cuenta administradora configurada por entorno."""
+    existing = db.scalar(select(User).where(User.email == email))
+    if existing is None:
+        db.add(
+            User(
+                email=email,
+                hashed_password=hash_password(password),
+                role=UserRole.ADMIN,
+            )
+        )
+        return True
+
+    current_role = getattr(existing.role, "value", existing.role)
+    if current_role != UserRole.ADMIN.value or not verify_password(
+        password, existing.hashed_password
+    ):
+        existing.role = UserRole.ADMIN
+        existing.hashed_password = hash_password(password)
+        return True
+    return False
+
+
 def seed(db: Session) -> SeedResult:
-    """Carga palabras y crucigramas base sin duplicar registros existentes."""
+    """Carga palabras, crucigramas y el admin configurado sin duplicar registros."""
     words_added = 0
     words_skipped = 0
     puzzles_added = 0
@@ -127,6 +152,10 @@ def seed(db: Session) -> SeedResult:
                 )
             )
             puzzles_added += 1
+
+        settings = get_settings()
+        if settings.ADMIN_EMAIL and settings.ADMIN_PASSWORD:
+            seed_admin(db, settings.ADMIN_EMAIL, settings.ADMIN_PASSWORD)
 
         db.commit()
     except Exception:

@@ -16,12 +16,22 @@ def _auth_headers(
     client: TestClient,
     email: str,
     role: str = "student",
+    admin_auth: dict[str, str] | None = None,
 ) -> dict[str, str]:
-    registered = client.post(
-        "/api/auth/register",
-        json={"username": email, "password": PASSWORD, "role": role},
-    )
-    assert registered.status_code == 201
+    if role == "teacher":
+        assert admin_auth is not None
+        created = client.post(
+            "/api/admin/users",
+            headers=admin_auth,
+            json={"username": email, "password": PASSWORD, "role": "teacher"},
+        )
+        assert created.status_code == 201
+    else:
+        registered = client.post(
+            "/api/auth/register",
+            json={"username": email, "password": PASSWORD, "role": "student"},
+        )
+        assert registered.status_code == 201
 
     token = client.post(
         "/api/auth/login",
@@ -63,9 +73,10 @@ def _seed_word(
 
 def test_teacher_creates_word_list_with_existing_words(
     test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
 ) -> None:
     client, session_factory = test_env
-    headers = _auth_headers(client, TEACHER_EMAIL, "teacher")
+    headers = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_auth=admin_headers)
     classroom = _create_classroom(client, headers)
     apple_id = _seed_word(session_factory, "APPLE", "manzana")
     book_id = _seed_word(session_factory, "BOOK", "libro")
@@ -100,9 +111,10 @@ def test_teacher_creates_word_list_with_existing_words(
 
 def test_word_ids_are_deduplicated_and_missing_ids_return_404(
     test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
 ) -> None:
     client, session_factory = test_env
-    headers = _auth_headers(client, TEACHER_EMAIL, "teacher")
+    headers = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_auth=admin_headers)
     classroom = _create_classroom(client, headers)
     word_id = _seed_word(session_factory, "APPLE", "manzana")
 
@@ -124,9 +136,10 @@ def test_word_ids_are_deduplicated_and_missing_ids_return_404(
 
 def test_student_cannot_create_word_list(
     test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
 ) -> None:
     client, _ = test_env
-    teacher_headers = _auth_headers(client, TEACHER_EMAIL, "teacher")
+    teacher_headers = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_auth=admin_headers)
     student_headers = _auth_headers(client, STUDENT_EMAIL)
     classroom = _create_classroom(client, teacher_headers)
 
@@ -141,10 +154,11 @@ def test_student_cannot_create_word_list(
 
 def test_other_teacher_cannot_create_in_foreign_classroom(
     test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
 ) -> None:
     client, _ = test_env
-    owner_headers = _auth_headers(client, TEACHER_EMAIL, "teacher")
-    other_headers = _auth_headers(client, OTHER_EMAIL, "teacher")
+    owner_headers = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_auth=admin_headers)
+    other_headers = _auth_headers(client, OTHER_EMAIL, "teacher", admin_auth=admin_headers)
     classroom = _create_classroom(client, owner_headers)
 
     response = client.post(
@@ -158,9 +172,10 @@ def test_other_teacher_cannot_create_in_foreign_classroom(
 
 def test_enrolled_student_can_list_and_read_word_lists(
     test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
 ) -> None:
     client, session_factory = test_env
-    teacher_headers = _auth_headers(client, TEACHER_EMAIL, "teacher")
+    teacher_headers = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_auth=admin_headers)
     student_headers = _auth_headers(client, STUDENT_EMAIL)
     classroom = _create_classroom(client, teacher_headers)
     word_id = _seed_word(session_factory, "APPLE", "manzana")
@@ -194,9 +209,10 @@ def test_enrolled_student_can_list_and_read_word_lists(
 
 def test_student_outside_classroom_cannot_see_word_lists(
     test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
 ) -> None:
     client, session_factory = test_env
-    teacher_headers = _auth_headers(client, TEACHER_EMAIL, "teacher")
+    teacher_headers = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_auth=admin_headers)
     student_headers = _auth_headers(client, STUDENT_EMAIL)
     classroom = _create_classroom(client, teacher_headers)
     word_id = _seed_word(session_factory, "APPLE", "manzana")

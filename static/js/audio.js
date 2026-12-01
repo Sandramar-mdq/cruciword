@@ -3,12 +3,27 @@
 
   var button = document.querySelector("[data-clue-audio]");
   var clue = document.querySelector("[data-clue-text]");
-  var synth = window.speechSynthesis;
+  var speech = window.CruciLocalSpeech;
 
-  if (!button || !clue || !synth || typeof window.SpeechSynthesisUtterance !== "function") {
+  function disabledService() {
     if (button) {
       button.disabled = true;
+      button.textContent = "VOZ NO DISPONIBLE";
+      button.setAttribute(
+        "aria-label",
+        "La lectura en voz alta no está disponible en este navegador"
+      );
     }
+    window.CruciAudio = {
+      isEnabled: function () {
+        return false;
+      },
+      stop: function () {}
+    };
+  }
+
+  if (!button || !clue || !speech || !speech.isSupported()) {
+    disabledService();
     return;
   }
 
@@ -23,11 +38,21 @@
   }
 
   function stop() {
-    synth.cancel();
+    speech.stop();
     if (window.CruciStorage) {
       window.CruciStorage.setAudio(false);
     }
     sync();
+  }
+
+  function spokenText() {
+    var prepared = clue.getAttribute("data-clue-audio-text");
+    if (prepared && prepared.trim()) {
+      return prepared.trim();
+    }
+    var definition = clue.getAttribute("data-clue-definition") || "";
+    var example = clue.getAttribute("data-clue-example") || "";
+    return [definition.trim(), example.trim()].filter(Boolean).join(". ");
   }
 
   button.addEventListener("click", function () {
@@ -36,19 +61,28 @@
       return;
     }
 
-    var text = clue.getAttribute("data-clue-audio-text") || clue.textContent || "";
-    var utterance = new window.SpeechSynthesisUtterance(text.trim());
-    utterance.lang = "en-US";
-    utterance.rate = 0.85;
-    utterance.onend = stop;
-    utterance.onerror = stop;
+    var started = speech.speak(spokenText(), {
+      rate: "normal",
+      onEnd: stop,
+      onError: stop
+    });
+    if (!started) {
+      stop();
+      return;
+    }
+
+    if (typeof document !== "undefined" && typeof document.dispatchEvent === "function" && typeof CustomEvent === "function") {
+      document.dispatchEvent(
+        new CustomEvent("cruciword:hintused", {
+          detail: { clueKey: clue.getAttribute("data-clue-key") || "" }
+        })
+      );
+    }
 
     if (window.CruciStorage) {
       window.CruciStorage.setAudio(true);
     }
     sync();
-    synth.cancel();
-    synth.speak(utterance);
   });
 
   sync();

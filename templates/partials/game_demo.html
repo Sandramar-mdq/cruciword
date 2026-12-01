@@ -11,15 +11,6 @@
       <p class="cw-kicker">Partida de práctica</p>
       <h2 class="cw-subtitle" id="demo-titulo">Escribe la palabra</h2>
     </div>
-    <button
-      type="button"
-      class="cw-button cw-audio-button"
-      data-clue-audio
-      aria-pressed="false"
-      aria-label="Escuchar la pista en voz alta"
-    >
-      ESCUCHAR PISTA
-    </button>
   </div>
 
   <div class="cw-demo-filters">
@@ -37,14 +28,7 @@
     </select>
   </div>
 
-  <div
-    class="cw-speech cw-speech--active"
-    data-clue-text="{{ preview_grid.clues[0].clue_text }}"
-    data-clue-audio-text="{{ preview_grid.clues[0].clue_text }}"
-  >
-    <span class="cw-kicker" data-clue-number>Pista {{ preview_grid.clues[0].number }} · sinónimo en inglés</span>
-    <p data-clue-copy>{{ preview_grid.clues[0].clue_text }}</p>
-  </div>
+  {% include "partials/clue_speech_bubble.html" %}
 
   <ul class="cw-clue-list" data-clue-list aria-label="Pistas del crucigrama">
     {% for clue in preview_grid.clues %}
@@ -114,4 +98,6 @@
     <button type="button" class="cw-button" data-save-progress>GUARDAR MI PROGRESO</button>
     <p id="cw-sync-status" class="cw-feedback" role="status" aria-live="polite"></p>
   </div>
+
+  {% include "partials/post_game_summary.html" %}
 </section>

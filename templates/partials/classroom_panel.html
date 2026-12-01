@@ -1,0 +1,144 @@
+<section
+  class="cw-card cw-classrooms"
+  id="aulas"
+  aria-labelledby="aulas-titulo"
+  data-classrooms-panel
+  hidden
+>
+  <p class="cw-kicker">Aulas virtuales</p>
+  <h2 class="cw-subtitle" id="aulas-titulo">TU CLASE, A TU RITMO</h2>
+  <p class="cw-lead" data-classrooms-intro>
+    Crea aulas, comparte el código y abre el detalle cuando quieras.
+  </p>
+
+  <div class="cw-classrooms__forms">
+    <form class="cw-classroom-form" data-classroom-create hidden>
+      <h3 class="cw-classroom-form__title">CREAR AULA</h3>
+      <label for="cw-aula-nombre">NOMBRE</label>
+      <input
+        id="cw-aula-nombre"
+        name="name"
+        type="text"
+        maxlength="120"
+        autocomplete="off"
+        required
+      />
+      <label for="cw-aula-descripcion">DESCRIPCIÓN</label>
+      <textarea
+        id="cw-aula-descripcion"
+        name="description"
+        maxlength="500"
+        rows="2"
+      ></textarea>
+      <div class="cw-actions">
+        <button type="submit" class="cw-button">CREAR AULA</button>
+      </div>
+    </form>
+
+    <form class="cw-classroom-form" data-classroom-join hidden>
+      <h3 class="cw-classroom-form__title">ENTRAR CON CÓDIGO</h3>
+      <label for="cw-aula-codigo">CÓDIGO DEL AULA</label>
+      <input
+        id="cw-aula-codigo"
+        name="join_code"
+        type="text"
+        maxlength="6"
+        minlength="6"
+        autocomplete="off"
+        autocapitalize="characters"
+        spellcheck="false"
+        required
+      />
+      <div class="cw-actions">
+        <button type="submit" class="cw-button">UNIRME</button>
+      </div>
+    </form>
+  </div>
+
+  <form class="cw-classroom-form cw-classroom-form--edit" data-classroom-edit hidden>
+    <h3 class="cw-classroom-form__title" data-edit-title>EDITAR AULA</h3>
+    <input name="classroom_id" type="hidden" value="" />
+    <label for="cw-edit-nombre">NOMBRE</label>
+    <input
+      id="cw-edit-nombre"
+      name="name"
+      type="text"
+      maxlength="120"
+      autocomplete="off"
+      required
+    />
+    <label for="cw-edit-descripcion">DESCRIPCIÓN</label>
+    <textarea
+      id="cw-edit-descripcion"
+      name="description"
+      maxlength="500"
+      rows="2"
+    ></textarea>
+    <label for="cw-edit-estado">ESTADO</label>
+    <select id="cw-edit-estado" name="status">
+      <option value="active">ACTIVA</option>
+      <option value="archived">ARCHIVADA</option>
+    </select>
+    <label class="cw-check" for="cw-edit-codigo">
+      <input id="cw-edit-codigo" name="regenerate_code" type="checkbox" />
+      NUEVO CÓDIGO
+    </label>
+    <div class="cw-actions">
+      <button type="submit" class="cw-button">GUARDAR AULA</button>
+      <button type="button" class="cw-button cw-button--secondary" data-edit-cancel>
+        CANCELAR
+      </button>
+    </div>
+  </form>
+
+  <div class="cw-classroom-list-wrap">
+    <h3 class="cw-classroom-list-title">MIS AULAS</h3>
+    <ul class="cw-classroom-list" data-classroom-list></ul>
+  </div>
+
+  <p class="cw-feedback" data-classroom-status role="status" aria-live="polite">
+    Tus aulas se guardan aquí para consultarlas sin conexión.
+  </p>
+</section>
+
+<section
+  class="cw-card cw-classroom-detail"
+  id="detalle-aula"
+  aria-labelledby="detalle-titulo"
+  data-classroom-detail
+  hidden
+>
+  <p class="cw-kicker">Detalle del aula</p>
+  <h2 class="cw-subtitle" id="detalle-titulo" data-detail-title></h2>
+  <p class="cw-classroom-detail__meta" data-detail-meta></p>
+  <h3 class="cw-classroom-list-title">ESTUDIANTES</h3>
+  <ul class="cw-classroom-list" data-detail-students></ul>
+  <div class="cw-classroom-lists" data-classroom-lists hidden>
+    <h3 class="cw-classroom-list-title">LISTAS DEL AULA</h3>
+    <div class="cw-classroom-assign" data-list-assign hidden>
+      <p class="cw-classroom-card__copy" data-list-assign-hint>
+        Elige una lista y asígnala de un toque.
+      </p>
+      <div class="cw-classroom-list" data-list-options></div>
+    </div>
+    <ul class="cw-classroom-list cw-classroom-lists__items" data-detail-lists></ul>
+  </div>
+  <div class="cw-classroom-progress" data-classroom-progress hidden>
+    <h3 class="cw-classroom-list-title" id="cw-progreso-grupal-titulo">PROGRESO GRUPAL</h3>
+    <p class="cw-classroom-card__copy">
+      Avance suave de la clase. Sin comparaciones individuales ni presión.
+    </p>
+    <div class="cw-actions">
+      <button type="button" class="cw-button cw-button--secondary" data-progress-refresh>
+        ACTUALIZAR PROGRESO
+      </button>
+    </div>
+    <ul class="cw-classroom-list cw-progress-list" data-group-progress-summary></ul>
+    <p class="cw-feedback" data-group-progress-status role="status" aria-live="polite"></p>
+  </div>
+  <div class="cw-actions">
+    <button type="button" class="cw-button cw-button--secondary" data-detail-close>
+      CERRAR DETALLE
+    </button>
+  </div>
+</section>

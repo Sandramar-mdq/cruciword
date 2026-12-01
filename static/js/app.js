@@ -14,6 +14,15 @@
   }
 
   function flush() {
+    var sync = window.CruciProgressSync;
+    if (sync && typeof sync.syncPending === "function") {
+      sync.syncPending().catch(function () {
+        if (window.CruciApi) {
+          window.CruciApi.flushQueue();
+        }
+      });
+      return;
+    }
     if (window.CruciApi) {
       window.CruciApi.flushQueue();
     }
@@ -25,6 +34,9 @@
   window.addEventListener("online", function () {
     update(true);
     flush();
+    if (window.CruciClassrooms) {
+      window.CruciClassrooms.refresh();
+    }
   });
 
   window.addEventListener("offline", function () {
@@ -34,7 +46,7 @@
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {
       navigator.serviceWorker
-        .register("/static/sw.js")
+        .register("/sw.js", { scope: "/" })
         .catch(function () {
           update(navigator.onLine);
         });

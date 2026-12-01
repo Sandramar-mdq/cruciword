@@ -6,18 +6,29 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.api.deps import get_current_user, require_teacher
+from app.api.deps import (
+    get_current_user,
+    has_teacher_privileges,
+    require_teacher,
+    role_value,
+)
 from app.db.database import get_db
-from app.schemas.word_list import WordListCreate, WordListResponse, WordSummary
-from models import Classroom, User, UserRole, Word, WordList, student_classrooms
+from app.schemas.word_list import (
+    WordListCreate,
+    WordListResponse,
+    WordListSummary,
+    WordSummary,
+)
+from models import (
+    Classroom,
+    User,
+    Word,
+    WordList,
+    classroom_word_lists,
+    student_classrooms,
+)
 
 router = APIRouter()
-
-
-def _is_teacher(user: User) -> bool:
-    """Compara el rol sin depender del tipo ORM/str."""
-    role = getattr(user.role, "value", user.role)
-    return role == UserRole.TEACHER.value
 
 
 def _not_found() -> HTTPException:
@@ -48,23 +59,23 @@ def _resolve_words(db: Session, word_ids: list[int]) -> list[Word]:
 def _get_owned_classroom(
     db: Session,
     classroom_id: int,
-    teacher_id: int,
+    user: User,
 ) -> Classroom:
-    """Devuelve un aula solo si pertenece al docente autenticado."""
-    classroom = db.scalar(
-        select(Classroom).where(
-            Classroom.id == classroom_id,
-            Classroom.teacher_id == teacher_id,
-        )
-    )
+    """Devuelve un aula editable por el docente o por un administrador."""
+    query = select(Classroom).where(Classroom.id == classroom_id)
+    if role_value(user) != "admin":
+        query = query.where(Classroom.teacher_id == user.id)
+    classroom = db.scalar(query)
     if classroom is None:
         raise _not_found()
     return classroom
 
 
 def _has_classroom_access(db: Session, classroom_id: int, user: User) -> bool:
-    """Verifica propiedad docente o pertenencia estudiantil."""
-    if _is_teacher(user):
+    """Verifica alcance admin, propiedad docente o pertenencia estudiantil."""
+    if role_value(user) == "admin":
+        return db.scalar(select(Classroom.id).where(Classroom.id == classroom_id)) is not None
+    if has_teacher_privileges(user):
         return (
             db.scalar(
                 select(Classroom.id).where(
@@ -85,6 +96,19 @@ def _has_classroom_access(db: Session, classroom_id: int, user: User) -> bool:
     )
 
 
+def _to_summary(word_list: WordList) -> WordListSummary:
+    """Convierte una lista ORM al resumen usado en catálogos y aulas."""
+    return WordListSummary(
+        id=word_list.id,
+        name=word_list.name,
+        description=word_list.description,
+        classroom_id=word_list.classroom_id,
+        teacher_id=word_list.teacher_id,
+        created_at=word_list.created_at,
+        word_count=len(word_list.words),
+    )
+
+
 def _to_response(word_list: WordList) -> WordListResponse:
     """Convierte la lista ORM y sus palabras al contrato público."""
     words = sorted(word_list.words, key=lambda word: word.id)
@@ -94,6 +118,7 @@ def _to_response(word_list: WordList) -> WordListResponse:
         description=word_list.description,
         classroom_id=word_list.classroom_id,
         teacher_id=word_list.teacher_id,
+        created_at=word_list.created_at,
         words=[
             WordSummary(
                 id=word.id,
@@ -122,7 +147,7 @@ def create_word_list(
     current_user: Annotated[User, Depends(require_teacher)],
 ) -> WordListResponse:
     """Crea una lista docente y la asocia a un aula propia."""
-    classroom = _get_owned_classroom(db, classroom_id, current_user.id)
+    classroom = _get_owned_classroom(db, classroom_id, current_user)
     word_list = WordList(
         name=payload.name,
         description=payload.description,
@@ -131,6 +156,13 @@ def create_word_list(
         words=_resolve_words(db, payload.word_ids),
     )
     db.add(word_list)
+    db.flush()
+    db.execute(
+        classroom_word_lists.insert().values(
+            classroom_id=classroom.id,
+            word_list_id=word_list.id,
+        )
+    )
     db.commit()
     db.refresh(word_list)
     return _to_response(word_list)
@@ -151,10 +183,27 @@ def list_word_lists(
 
     word_lists = db.scalars(
         select(WordList)
-        .where(WordList.classroom_id == classroom_id)
+        .join(
+            classroom_word_lists,
+            classroom_word_lists.c.word_list_id == WordList.id,
+        )
+        .where(classroom_word_lists.c.classroom_id == classroom_id)
         .order_by(WordList.id)
     ).all()
     return [_to_response(word_list) for word_list in word_lists]
+
+
+@router.get("/word-lists", response_model=list[WordListSummary])
+def list_available_word_lists(
+    db: Annotated[Session, Depends(get_db)],
+    current_user: Annotated[User, Depends(require_teacher)],
+) -> list[WordListSummary]:
+    """Lista las listas del docente para asignarlas a sus aulas."""
+    query = select(WordList)
+    if role_value(current_user) != "admin":
+        query = query.where(WordList.teacher_id == current_user.id)
+    word_lists = db.scalars(query.order_by(WordList.id)).all()
+    return [_to_summary(word_list) for word_list in word_lists]
 
 
 @router.get("/word-lists/{word_list_id}", response_model=WordListResponse)
@@ -168,11 +217,25 @@ def get_word_list(
     if word_list is None:
         raise _not_found()
 
-    if _is_teacher(current_user):
+    if role_value(current_user) == "admin":
+        return _to_response(word_list)
+    if has_teacher_privileges(current_user):
         if word_list.teacher_id != current_user.id:
             raise _not_found()
-    elif word_list.classroom_id is None or not _has_classroom_access(
-        db, word_list.classroom_id, current_user
+        return _to_response(word_list)
+
+    classroom_ids = set(
+        db.scalars(
+            select(classroom_word_lists.c.classroom_id).where(
+                classroom_word_lists.c.word_list_id == word_list_id
+            )
+        ).all()
+    )
+    if word_list.classroom_id is not None:
+        classroom_ids.add(word_list.classroom_id)
+    if not any(
+        _has_classroom_access(db, classroom_id, current_user)
+        for classroom_id in classroom_ids
     ):
         raise _not_found()
 

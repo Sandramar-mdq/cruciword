@@ -6,7 +6,12 @@ import pytest
 from pydantic import ValidationError
 
 from app.schemas.auth import Token, TokenPayload
-from app.schemas.classroom import ClassroomCreate, ClassroomJoin, ClassroomResponse
+from app.schemas.classroom import (
+    ClassroomCreate,
+    ClassroomJoin,
+    ClassroomResponse,
+    ClassroomUpdate,
+)
 from app.schemas.puzzle import (
     CheckResultResponse,
     CheckSubmit,
@@ -18,8 +23,14 @@ from app.schemas.puzzle import (
     RetentionResultResponse,
     RetentionSubmit,
 )
-from app.schemas.user import UserCreate, UserResponse
-from app.schemas.word_list import WordListCreate, WordListResponse, WordSummary
+from app.schemas.user import AdminUserCreate, UserCreate, UserResponse
+from app.schemas.word_list import (
+    AssignedWordListResponse,
+    WordListAssignmentCreate,
+    WordListCreate,
+    WordListResponse,
+    WordSummary,
+)
 
 
 class UserRecord:
@@ -36,6 +47,10 @@ class ClassroomRecord:
     description = "Grupo de lectoescritura"
     join_code = "M7K2"
     teacher_id = 3
+    status = "active"
+    student_count = 2
+    created_at = datetime(2026, 1, 1, 12, 0, tzinfo=timezone.utc)
+    updated_at = datetime(2026, 1, 2, 9, 30, tzinfo=timezone.utc)
 
 
 def test_token_defaults() -> None:
@@ -49,14 +64,24 @@ def test_token_defaults() -> None:
 
 def test_user_create_contract() -> None:
     student = UserCreate(username="ana@example.com", password="secreto")
+    teacher = AdminUserCreate(
+        username="profe@example.com", password="secreto", role="teacher"
+    )
 
     assert student.role == "student"
+    assert teacher.role == "teacher"
 
     with pytest.raises(ValidationError):
         UserCreate(username="ana", password="12345")
 
     with pytest.raises(ValidationError):
+        UserCreate(username="ana", password="secreto", role="teacher")
+
+    with pytest.raises(ValidationError):
         UserCreate(username="ana", password="secreto", role="admin")
+
+    with pytest.raises(ValidationError):
+        AdminUserCreate(username="ana", password="secreto", role="owner")
 
 
 def test_user_response_excludes_password() -> None:
@@ -141,9 +166,12 @@ def test_progress_contracts() -> None:
 def test_classroom_join_normalizes_code() -> None:
     joined = ClassroomJoin(join_code="  m7k2 ")
     created = ClassroomCreate(name="Inglés A1")
+    updated = ClassroomUpdate(name="Inglés A2", regenerate_code=True)
 
     assert joined.join_code == "M7K2"
     assert created.description is None
+    assert updated.status is None
+    assert updated.regenerate_code is True
 
 
 def test_classroom_response_from_attributes() -> None:
@@ -155,11 +183,18 @@ def test_classroom_response_from_attributes() -> None:
         "description": "Grupo de lectoescritura",
         "join_code": "M7K2",
         "teacher_id": 3,
+        "status": "active",
+        "student_count": 2,
+        "created_at": datetime(2026, 1, 1, 12, 0, tzinfo=timezone.utc),
+        "updated_at": datetime(2026, 1, 2, 9, 30, tzinfo=timezone.utc),
     }
 
 
 def test_word_list_contracts() -> None:
     created = WordListCreate(name="Frutas", word_ids=[3, 1, 3])
+    assignment = WordListAssignmentCreate(word_list_ids=[5, 3, 5])
+    assigned_at = datetime(2026, 1, 3, 10, 0, tzinfo=timezone.utc)
+    created_at = datetime(2026, 1, 2, 10, 0, tzinfo=timezone.utc)
     word = WordSummary(
         id=1,
         word="APPLE",
@@ -176,14 +211,30 @@ def test_word_list_contracts() -> None:
         description=None,
         classroom_id=4,
         teacher_id=2,
+        created_at=created_at,
         words=[word],
+    )
+    assigned = AssignedWordListResponse(
+        id=9,
+        name="Frutas",
+        description=None,
+        classroom_id=4,
+        teacher_id=2,
+        created_at=created_at,
+        word_count=1,
+        assigned_at=assigned_at,
     )
 
     assert created.word_ids == [3, 1]
+    assert assignment.word_list_ids == [5, 3]
     assert response.words[0].word == "APPLE"
+    assert assigned.assigned_at == assigned_at
 
     with pytest.raises(ValidationError):
         WordListCreate(name="")
+
+    with pytest.raises(ValidationError):
+        WordListAssignmentCreate(word_list_ids=[])
 
 
 def test_retention_contracts() -> None:

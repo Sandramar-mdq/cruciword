@@ -38,6 +38,11 @@ class AccountType(str, Enum):
     INSTITUTIONAL = "institutional"
 
 
+class ClassroomStatus(str, Enum):
+    ACTIVE = "active"
+    ARCHIVED = "archived"
+
+
 class Level(str, Enum):
     A1 = "A1"
     A2 = "A2"
@@ -87,6 +92,30 @@ word_list_words = Table(
         Integer,
         ForeignKey("words.id", ondelete="CASCADE"),
         primary_key=True,
+    ),
+)
+
+classroom_word_lists = Table(
+    "classroom_word_lists",
+    Base.metadata,
+    Column(
+        "classroom_id",
+        Integer,
+        ForeignKey("classrooms.id", ondelete="CASCADE"),
+        primary_key=True,
+    ),
+    Column(
+        "word_list_id",
+        Integer,
+        ForeignKey("word_lists.id", ondelete="CASCADE"),
+        primary_key=True,
+        index=True,
+    ),
+    Column(
+        "assigned_at",
+        DateTime(timezone=True),
+        server_default=func.now(),
+        nullable=False,
     ),
 )
 
@@ -155,9 +184,21 @@ class Classroom(Base):
         index=True,
         nullable=False,
     )
+    status: Mapped[ClassroomStatus] = mapped_column(
+        SAEnum(ClassroomStatus, name="classroom_status", values_callable=_enum_values),
+        default=ClassroomStatus.ACTIVE,
+        server_default="active",
+        nullable=False,
+    )
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         server_default=func.now(),
+        nullable=False,
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        onupdate=func.now(),
         nullable=False,
     )
 
@@ -175,6 +216,11 @@ class Classroom(Base):
     word_lists: Mapped[list[WordList]] = relationship(
         back_populates="classroom",
         cascade="all, delete-orphan",
+        passive_deletes=True,
+    )
+    assigned_word_lists: Mapped[list[WordList]] = relationship(
+        secondary=classroom_word_lists,
+        back_populates="assigned_classrooms",
         passive_deletes=True,
     )
 
@@ -241,6 +287,11 @@ class WordList(Base):
     words: Mapped[list[Word]] = relationship(
         secondary=word_list_words,
         back_populates="word_lists",
+    )
+    assigned_classrooms: Mapped[list[Classroom]] = relationship(
+        secondary=classroom_word_lists,
+        back_populates="assigned_word_lists",
+        passive_deletes=True,
     )
 
 

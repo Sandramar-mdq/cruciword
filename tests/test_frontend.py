@@ -28,6 +28,7 @@ def test_root_serves_modular_layout(client: TestClient) -> None:
     assert "/static/css/tailwind.css" in html
     assert "/static/css/themes.css" in html
     assert "/static/js/storage.js" in html
+    assert "/static/js/classroomPanel.js" in html
     assert "/static/js/theme.js" in html
     assert "/static/js/board.js" in html
     assert "/static/js/app.js" in html
@@ -37,11 +38,37 @@ def test_root_serves_modular_layout(client: TestClient) -> None:
     assert "Sin cronómetros. Sin presión. A tu ritmo." in html
     for path in (
         "/static/js/api.js",
+        "/static/js/ambientAudioService.js",
+        "/static/js/ambientAudioControls.js",
         "/static/js/audio.js",
         "/static/js/board.js",
         "/static/js/keyboard.js",
     ):
         assert path in html
+    assert html.index('src="/static/js/storage.js"') < html.index(
+        'src="/static/js/progressSyncService.js"'
+    )
+    assert html.index('src="/static/js/progressSyncService.js"') < html.index(
+        'src="/static/js/achievementCalculator.js"'
+    )
+    assert html.index('src="/static/js/achievementCalculator.js"') < html.index(
+        'src="/static/js/ambientAudioService.js"'
+    )
+    assert html.index('src="/static/js/ambientAudioService.js"') < html.index(
+        'src="/static/js/ambientAudioControls.js"'
+    )
+    assert html.index('src="/static/js/ambientAudioControls.js"') < html.index(
+        'src="/static/js/postGameSummary.js"'
+    )
+    assert html.index('src="/static/js/api.js"') < html.index(
+        'src="/static/js/classroomPanel.js"'
+    )
+    assert html.index('src="/static/js/classroomPanel.js"') < html.index(
+        'src="/static/js/app.js"'
+    )
+    assert html.index('src="/static/js/postGameSummary.js"') < html.index(
+        'src="/static/js/board.js"'
+    )
 
 
 def test_manifest_metadata_and_icons(client: TestClient) -> None:
@@ -71,10 +98,17 @@ def test_manifest_metadata_and_icons(client: TestClient) -> None:
         ("/static/css/tailwind.css", "var(--cw-bg)"),
         ("/static/css/themes.css", "Balsamiq Sans"),
         ("/static/js/storage.js", "cruciword:sync-queue"),
+        ("/static/js/progressSyncService.js", "cruciword_progress_v1"),
+        ("/static/js/achievementCalculator.js", "CruciAchievementCalculator"),
+        ("/static/js/ambientAudioService.js", "CruciAmbientAudio"),
+        ("/static/js/ambientAudioControls.js", "data-sound-toggle"),
         ("/static/js/api.js", "flushQueue"),
+        ("/static/js/classroomPanel.js", "window.CruciClassrooms"),
         ("/static/js/theme-init.js", "cruciword:theme"),
         ("/static/js/theme.js", "data-theme-choice"),
-        ("/static/js/audio.js", "SpeechSynthesisUtterance"),
+        ("/static/js/localSpeechService.js", "CruciLocalSpeech"),
+        ("/static/js/audio.js", "speech.speak(spokenText(), {"),
+        ("/static/js/postGameSummary.js", "data-summary-replay"),
         ("/static/js/board.js", "cruciword:boardchange"),
         ("/static/js/keyboard.js", "data-key-action"),
         ("/static/js/app.js", "serviceWorker"),
@@ -163,10 +197,64 @@ def test_layout_exposes_keyboard_clue_audio_and_auth_controls(
     assert "Escribe y pulsa ✓ cuando quieras ver tu avance." in html
     assert "data-score-status" in html
     assert "data-clue-text=" in html
-    assert "data-clue-audio" in html
+    assert "data-clue-definition=" in html
+    assert "data-clue-example=" in html
+    assert 'data-clue-audio-text="A small animal that often lives with people. pet that meows"' in html
+    assert "Ejemplo:" in html
+    assert "pet that meows" in html
+    assert "definición y ejemplo en inglés" in html
+    assert "Escuchar la definición y el ejemplo en voz alta" in html
+    assert len(re.findall(r"data-clue-audio(?![-\w])", html)) == 1
     assert "data-auth-form" in html
     assert 'id="cw-sync-status"' in html
     assert "data-save-progress" in html
+    assert "data-sound-toggle" in html
+    assert "cw-sound-icon--muted" in html
+    assert "cw-sound-icon--on" in html
+    assert "SONIDO SILENCIADO" in html
+    assert "Activar efectos de sonido" in html
+    assert re.search(r'data-sound-toggle\s+aria-pressed="true"', html) is not None
+    assert 'id="cw-summary-dialog"' in html
+    assert "data-summary-dialog" in html
+    assert 'aria-labelledby="cw-summary-title"' in html
+    assert 'aria-describedby="cw-summary-message"' in html
+    assert "data-summary-message" in html
+    assert "data-summary-score" in html
+    assert "data-summary-words" in html
+    assert "data-summary-replay" in html
+    assert "data-summary-close" in html
+    assert "data-share-invite" in html
+    assert "data-share-story" in html
+    assert "data-share-fallback" in html
+    assert "🚪 Invitar a jugar un rato" in html
+    assert "☕ Contá cómo te fue" in html
+    assert "ESCUCHAR PALABRAS" in html
+
+
+def test_layout_exposes_role_aware_classroom_controls(client: TestClient) -> None:
+    html = client.get("/").text
+
+    assert "data-role-badge" in html
+    assert "data-classrooms-panel" in html
+    assert "data-classrooms-intro" in html
+    assert "data-classroom-create" in html
+    assert "data-classroom-join" in html
+    assert "data-classroom-edit" in html
+    assert "data-classroom-list" in html
+    assert "data-classroom-status" in html
+    assert "data-classroom-detail" in html
+    assert "data-detail-students" in html
+    assert "data-classroom-lists" in html
+    assert "data-list-assign" in html
+    assert "data-list-options" in html
+    assert "data-detail-lists" in html
+    assert "data-detail-close" in html
+    assert "LISTAS DEL AULA" in html
+    assert "CREAR AULA" in html
+    assert "UNIRME" in html
+    assert "CÓDIGO DEL AULA" in html
+    assert "NUEVO CÓDIGO" in html
+    assert "Perfil" not in html
 
 
 def test_css_keyboard_is_touch_friendly_and_fluid(client: TestClient) -> None:
@@ -190,7 +278,21 @@ def test_storage_keeps_session_audio_and_sync_queue(client: TestClient) -> None:
     script = client.get("/static/js/storage.js").text
 
     assert "cruciword:session" in script
+    assert "cruciword:classrooms" in script
+    assert "cruciword:classroom-word-lists" in script
+    assert "cruciword:classroom-progress" in script
+    assert "saveClassroomList" in script
+    assert "getClassroomDetail" in script
+    assert "saveClassroomWordLists" in script
+    assert "getWordListCatalog" in script
+    assert "getClassroomProgress" in script
+    assert "saveClassroomProgress" in script
+    assert "clearClassroomProgressCache" in script
+    assert "saveClassroomPuzzles" in script
     assert "cruciword:clues-audio" in script
+    assert "cruciword_audio_muted" in script
+    assert "getAmbientMuted" in script
+    assert "setAmbientMuted" in script
     assert "getQueue" in script
     assert "removeQueued" in script
 
@@ -201,12 +303,87 @@ def test_api_client_uses_only_current_backend_endpoints(client: TestClient) -> N
     assert "/api/auth/register" in script
     assert "/api/auth/login" in script
     assert "/api/users/me" in script
-    assert '"/api/puzzles/" + id + "/progress"' in script
+    assert '"/api/classrooms"' in script
+    assert '"/api/classrooms/enrolled"' in script
+    assert '"/api/classrooms/join"' in script
+    assert '"/api/word-lists"' in script
+    assert '"/api/classrooms/" + id + "/lists"' in script
+    assert '"/api/classrooms/" + id + "/progress"' in script
+    assert '"/api/puzzles?classroom_id="' in script
+    assert "assignClassroomLists: assignClassroomLists" in script
+    assert "unassignClassroomList: unassignClassroomList" in script
+    assert "getClassroomProgress: getClassroomProgress" in script
+    assert "currentRole" in script
+    assert "cruciword:authchange" in script
+    assert '"/api/puzzles/" + puzzleId + "/progress"' in script
     assert '"/api/puzzles/" + id + "/check"' in script
     assert "loadPuzzles: loadPuzzles" in script
     assert "power_mode_used: false" in script
     assert "navigator.onLine" in script
     assert "flushQueue" in script
+    assert "syncCompletion" in script
+    assert "buildSyncPayload" in script
+    assert "flushPending" in script
+    assert 'role: "student"' not in script
+
+
+def test_app_retries_progress_sync_on_startup_and_online(client: TestClient) -> None:
+    script = client.get("/static/js/app.js").text
+
+    assert "CruciProgressSync" in script
+    assert "syncPending" in script
+    assert 'window.addEventListener("online"' in script
+    assert "flushQueue" in script
+    assert "CruciClassrooms" in script
+
+
+def test_classroom_panel_is_offline_first_and_role_aware(client: TestClient) -> None:
+    script = client.get("/static/js/classroomPanel.js").text
+
+    assert "window.CruciClassrooms" in script
+    assert "cruciword:authchange" in script
+    assert "isTeacher" in script
+    assert "getClassroomList" in script
+    assert "saveClassroomDetail" in script
+    assert "getClassroomWordLists" in script
+    assert "listClassroomLists" in script
+    assert "assignClassroomLists" in script
+    assert "unassignClassroomList" in script
+    assert "listClassroomPuzzles" in script
+    assert "getClassroomProgress" in script
+    assert "renderGroupProgress" in script
+    assert "data-group-progress-summary" in script
+    assert "data-progress-refresh" in script
+    assert "TU AVANCE EN EL AULA" in script
+    assert "aria-valuenow" in script
+    assert "store().enqueue" in script
+    assert "navigator.onLine" in script
+    assert "data-classroom-action" in script
+    assert "data-list-action" in script
+    assert "PRACTICAR CRUCIGRAMA" in script
+    assert "setInterval" not in script
+    assert "setTimeout" not in script
+    assert "alert(" not in script
+    assert "ranking" not in script.lower()
+    assert "leaderboard" not in script.lower()
+
+
+def test_group_progress_ui_is_manual_and_non_punitive(client: TestClient) -> None:
+    html = client.get("/").text
+    css = client.get("/static/css/themes.css").text
+
+    assert "data-classroom-progress" in html
+    assert "data-group-progress-summary" in html
+    assert "data-group-progress-status" in html
+    assert "ACTUALIZAR PROGRESO" in html
+    assert "PROGRESO GRUPAL" in html
+    assert "Sin comparaciones individuales" in html
+    assert 'role="status"' in html
+    assert 'aria-live="polite"' in html
+    assert ".cw-classroom-progress" in css
+    assert ".cw-progress-list" in css
+    assert ".cw-progress-track" in css
+    assert ".cw-progress-fill" in css
 
 
 def test_keyboard_supports_touch_and_physical_input(client: TestClient) -> None:
@@ -225,23 +402,76 @@ def test_keyboard_supports_touch_and_physical_input(client: TestClient) -> None:
     assert "data-board-grid" in script
     assert "getAnswers: getAnswers" in script
     assert "refresh: refresh" in script
+    assert 'document.querySelector("[data-summary-dialog][open]")' in script
 
 
-def test_audio_uses_local_speech_synthesis_only(client: TestClient) -> None:
+def test_audio_uses_local_speech_service_only(client: TestClient) -> None:
     script = client.get("/static/js/audio.js").text
+    service = client.get("/static/js/localSpeechService.js").text
 
-    assert "SpeechSynthesisUtterance" in script
-    assert 'lang = "en-US"' in script
+    assert "CruciLocalSpeech" in script
+    assert 'speech.speak(spokenText(), {' in script
+    assert 'rate: "normal"' in script
     assert "data-clue-audio" in script
+    assert "addEventListener(\"click\"" in script
     assert "setAudio(true)" in script
+    assert "SpeechSynthesisUtterance" in service
+    assert '"en-US"' in service
+    assert '"en-GB"' in service
+    assert "normal: 0.85" in service
+    assert "slow: 0.65" in service
+
+
+def test_ambient_sound_control_is_accessible_and_local(client: TestClient) -> None:
+    css = client.get("/static/css/themes.css").text
+    service = client.get("/static/js/ambientAudioService.js").text
+    controls = client.get("/static/js/ambientAudioControls.js").text
+
+    assert ".cw-header-actions" in css
+    assert ".cw-sound-toggle" in css
+    assert "min-height: 48px;" in css
+    assert "[hidden]" in css
+    assert "AudioContext" in service
+    assert "createOscillator" in service
+    assert "new Oscillator" not in service
+    assert "fetch(" not in service
+    assert "addEventListener(\"click\"" in controls
+    assert "setMuted" in controls
 
 
 def test_service_worker_precaches_new_frontend_modules(client: TestClient) -> None:
     script = client.get("/static/sw.js").text
 
-    assert "cruciword-static-v6" in script
-    for path in ("api.js", "audio.js", "grid-engine.js", "board.js", "navigation.js", "keyboard.js"):
+    assert "cruciword-static-v13" in script
+    for path in (
+        "api.js",
+        "classroomPanel.js",
+        "progressSyncService.js",
+        "achievementCalculator.js",
+        "ambientAudioService.js",
+        "ambientAudioControls.js",
+        "localSpeechService.js",
+        "audio.js",
+        "postGameSummary.js",
+        "grid-engine.js",
+        "board.js",
+        "navigation.js",
+        "keyboard.js",
+    ):
         assert f"/static/js/{path}" in script
+
+
+def test_service_worker_is_served_at_root_with_allowed_scope(
+    client: TestClient,
+) -> None:
+    script = client.get("/sw.js")
+    app = client.get("/static/js/app.js").text
+
+    assert script.status_code == 200
+    assert script.headers["service-worker-allowed"] == "/"
+    assert script.headers["content-type"].startswith("application/javascript")
+    assert "cruciword-static-v13" in script.text
+    assert '.register("/sw.js", { scope: "/" })' in app
 
 
 def test_no_external_runtime_sources(client: TestClient) -> None:
@@ -249,9 +479,16 @@ def test_no_external_runtime_sources(client: TestClient) -> None:
         "/",
         "/static/css/themes.css",
         "/static/js/storage.js",
+        "/static/js/progressSyncService.js",
+        "/static/js/achievementCalculator.js",
         "/static/js/api.js",
+        "/static/js/classroomPanel.js",
         "/static/js/theme.js",
+        "/static/js/ambientAudioService.js",
+        "/static/js/ambientAudioControls.js",
+        "/static/js/localSpeechService.js",
         "/static/js/audio.js",
+        "/static/js/postGameSummary.js",
         "/static/js/board.js",
         "/static/js/keyboard.js",
         "/static/js/app.js",
@@ -288,6 +525,75 @@ def test_board_client_uses_check_and_letter_feedback(client: TestClient) -> None
     assert "saveProgress" in script
     assert "getAnswers: getAnswers" in script
     assert "loadPuzzle" in script
+    assert "showSummaryIfNeeded" in script
+    assert "registerHintUse" in script
+    assert "startedAt" in script
+    assert "elapsedSeconds" in script
+    assert "Date.now()" in script
+
+
+def test_achievement_and_progress_modules_are_offline_first(client: TestClient) -> None:
+    calculator = client.get("/static/js/achievementCalculator.js").text
+    sync = client.get("/static/js/progressSyncService.js").text
+    board = client.get("/static/js/board.js").text
+    audio = client.get("/static/js/audio.js").text
+
+    assert "basePoints: 100" in calculator
+    assert "hintPenalty: 5" in calculator
+    assert "floorPoints: 70" in calculator
+    assert "cruciword_progress_v1" in sync
+    assert "syncState" in sync
+    assert "synced" in sync
+    assert "eventId" in sync
+    assert "achievementScore" in sync
+    assert "learnedWords" in sync
+    assert "hintMetrics" in sync
+    assert "fetch(" not in sync
+    assert "showSummaryIfNeeded(result)" in board
+    assert "buildSyncPayload" in board
+    assert "cruciword:hintused" in board
+    assert "cruciword:hintused" in audio
+    assert "setTimeout" not in board
+    assert "setTimeout" not in sync
+
+
+def test_summary_dialog_uses_high_contrast_touch_friendly_styles(client: TestClient) -> None:
+    css = client.get("/static/css/themes.css").text
+
+    assert ".cw-summary {" in css
+    assert ".cw-summary::backdrop" in css
+    assert ".cw-summary__words li" in css
+    assert ".cw-summary__shares" in css
+    assert ".cw-summary__share" in css
+    assert ".cw-summary__fallback" in css
+    assert ".cw-button--secondary" in css
+    assert "min-height: 48px;" in css
+    assert "min-width: 48px;" in css
+
+
+def test_classroom_css_uses_comic_tokens_and_touch_targets(client: TestClient) -> None:
+    css = client.get("/static/css/themes.css").text
+
+    for selector in (
+        ".cw-role-badge",
+        ".cw-classrooms__forms",
+        ".cw-classroom-form",
+        ".cw-classroom-card",
+        ".cw-classroom-code",
+        ".cw-classroom-actions",
+        ".cw-classroom-status--archived",
+        ".cw-classroom-detail__meta",
+        ".cw-classroom-lists",
+        ".cw-classroom-assign",
+        ".cw-classroom-option",
+        ".cw-classroom-list-card",
+    ):
+        assert selector in css
+    assert "background-color: var(--cw-cell);" in css
+    assert "color: var(--cw-cell-ink);" in css
+    assert "border: 2px solid var(--cw-outline);" in css
+    assert "min-height: 48px;" in css
+    assert "[hidden]" in css
 
 
 def _token(source: str, name: str) -> str:

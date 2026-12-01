@@ -3,6 +3,7 @@ from __future__ import annotations
 import secrets
 
 JOIN_CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+MAX_CODE_ATTEMPTS = 10
 
 
 def generate_join_code(length: int = 6) -> str:
@@ -10,3 +11,8 @@ def generate_join_code(length: int = 6) -> str:
     if length < 1:
         raise ValueError("La longitud del código debe ser positiva.")
     return "".join(secrets.choice(JOIN_CODE_ALPHABET) for _ in range(length))
+
+
+def normalize_join_code(value: str) -> str:
+    """Normaliza un código escrito por una persona."""
+    return value.strip().upper()

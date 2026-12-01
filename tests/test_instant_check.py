@@ -13,7 +13,16 @@ const vm = require("vm");
 
 const source = fs.readFileSync(process.argv[1], "utf8");
 const listeners = {};
+const documentListeners = {};
 const calls = [];
+const ambientCalls = [];
+const summaryCalls = [];
+const persisted = [];
+const completed = process.argv[2] === "completed";
+const checkCount = parseInt(process.argv[3] || "1", 10);
+const clickClue = process.argv[4] === "clue";
+const browserSpeech = { speak: 0, cancel: 0, utterance: 0, getVoices: 0 };
+const webAudio = { contexts: 0, gains: 0, oscillators: 0, resumes: 0, connects: 0, starts: 0, stops: 0 };
 
 function classList() {
   const values = new Set();
@@ -21,6 +30,10 @@ function classList() {
     add: function (name) { values.add(name); },
     remove: function () {
       Array.prototype.slice.call(arguments).forEach(function (name) { values.delete(name); });
+    },
+    toggle: function (name, force) {
+      if (force) { values.add(name); } else { values.delete(name); }
+      return values.has(name);
     },
     contains: function (name) { return values.has(name); }
   };
@@ -104,6 +117,11 @@ function makeElement(tag) {
     getAttribute: function (name) {
       return Object.prototype.hasOwnProperty.call(attributes, name) ? attributes[name] : null;
     },
+    closest: function (selector) {
+      return selector === "[data-focus-clue]" && this.getAttribute("data-focus-clue")
+        ? this
+        : null;
+    },
     appendChild: function (child) { this.children.push(child); return child; }
   };
 }
@@ -118,7 +136,7 @@ const clueList = {
   items: [],
   appendChild: function (node) { this.items.push(node); return node; },
   querySelectorAll: function () { return findButtons(this.items, []); },
-  addEventListener: function () {}
+  addEventListener: function (type, handler) { listeners["clueList:" + type] = handler; }
 };
 
 const status = { textContent: "", className: "" };
@@ -157,7 +175,7 @@ const document = {
   querySelector: function () { return board; },
   createElement: makeElement,
   createTextNode: function (text) { return { textContent: text }; },
-  addEventListener: function () {}
+  addEventListener: function (type, handler) { documentListeners[type] = handler; }
 };
 
 const result = {
@@ -165,12 +183,12 @@ const result = {
     "1_across": [true, true, false, true],
     "2_down": [true, false, true, true, true, true, true]
   },
-  correct_words: [],
-  incorrect_words: ["1_across", "2_down", "3_down"],
-  score: 10,
+  correct_words: completed ? ["1_across", "2_down"] : [],
+  incorrect_words: completed ? [] : ["1_across", "2_down", "3_down"],
+  score: completed ? 2 : 10,
   total_words: 3,
-  completed: false,
-  message: "Revisa estas letras con calma."
+  completed: completed,
+  message: completed ? "¡Excelente, crucigrama completo!" : "Revisa estas letras con calma."
 };
 
 const api = {
@@ -184,6 +202,19 @@ const api = {
     return Promise.resolve(result);
   }
 };
+
+function FakeUtterance(text) {
+  browserSpeech.utterance += 1;
+  this.text = text;
+}
+function FakeAudioContext() {
+  webAudio.contexts += 1;
+  this.currentTime = 0;
+  this.destination = {};
+  this.createGain = function () { webAudio.gains += 1; return { gain: { value: 1, setValueAtTime: function () {}, linearRampToValueAtTime: function () {}, exponentialRampToValueAtTime: function () {}, cancelScheduledValues: function () {} }, connect: function () { webAudio.connects += 1; } }; };
+  this.createOscillator = function () { webAudio.oscillators += 1; return { type: "sine", frequency: { value: 440 }, connect: function () { webAudio.connects += 1; }, start: function () { webAudio.starts += 1; }, stop: function () { webAudio.stops += 1; } }; };
+  this.resume = function () { webAudio.resumes += 1; return Promise.resolve(); };
+}
 
 const context = {
   window: {
@@ -200,11 +231,52 @@ const context = {
       getAnswers: function () { return answers; },
       selectClue: function () {}
     },
-    CruciKeyboard: { refresh: function () {} }
+    CruciKeyboard: { refresh: function () {} },
+    CruciAmbientAudio: {
+      unlock: function () { ambientCalls.push("unlock"); },
+      playCompletion: function () { ambientCalls.push("completion"); },
+      playClueClick: function () { ambientCalls.push("clueClick"); }
+    },
+    CruciAchievementCalculator: {
+      calculate: function (input) {
+        var data = input || {};
+        var answers = data.answers || {};
+        var hints = data.hintsByWord || {};
+        var words = (data.correctWords || []).map(function (clueKey) {
+          return {
+            clueKey: clueKey,
+            word: String(answers[clueKey] || "").toUpperCase(),
+            hintsUsed: Number(hints[clueKey]) || 0,
+            points: Math.max(70, 100 - 5 * (Number(hints[clueKey]) || 0))
+          };
+        });
+        return {
+          totalPoints: words.reduce(function (sum, item) { return sum + item.points; }, 0),
+          correctWords: words.length,
+          totalWords: data.totalWords || 0,
+          words: words,
+          message: "¡Qué trabajo tan bonito!"
+        };
+      }
+    },
+    CruciProgressSync: {
+      syncCompletion: function (payload) { persisted.push(payload); return Promise.resolve({}); }
+    },
+    CruciPostGameSummary: {
+      open: function (summary) { summaryCalls.push(summary); }
+    }
   },
   document: document,
   navigator: { onLine: true },
   CustomEvent: function () {},
+  SpeechSynthesisUtterance: FakeUtterance,
+  speechSynthesis: {
+    getVoices: function () { browserSpeech.getVoices += 1; return []; },
+    speak: function () { browserSpeech.speak += 1; },
+    cancel: function () { browserSpeech.cancel += 1; }
+  },
+  AudioContext: FakeAudioContext,
+  webkitAudioContext: FakeAudioContext,
   console: console
 };
 
@@ -233,19 +305,34 @@ function snapshot() {
     reviewClue: has(buttonFor("1_across"), "cw-clue--review"),
     neutralUntouchedClue: !has(buttonFor("3_down"), "cw-clue--review"),
     statusText: status.textContent,
-    statusKind: status.className
+    statusKind: status.className,
+    ambientCalls: ambientCalls.slice(),
+    summaryCalls: summaryCalls.slice(),
+    persisted: persisted.slice(),
+    hintCounts: context.window.CruciBoard.getHintCounts(),
+    browserSpeech: Object.assign({}, browserSpeech),
+    webAudio: Object.assign({}, webAudio)
   };
 }
 
 setImmediate(function () {
-  context.window.CruciBoard.checkNow().then(function () {
+  (async function () {
+    for (let index = 0; index < checkCount; index += 1) {
+      await context.window.CruciBoard.checkNow();
+    }
     const afterCheck = snapshot();
+    let afterClueClick = null;
+    if (clickClue && listeners["clueList:click"]) {
+      listeners["clueList:click"]({ target: buttonFor("1_across") });
+      afterClueClick = snapshot();
+    }
     listeners["board:cruciword:boardchange"]();
     console.log(JSON.stringify({
       afterCheck: afterCheck,
+      afterClueClick: afterClueClick,
       afterEdit: snapshot()
     }));
-  }).catch(function (error) {
+  })().catch(function (error) {
     console.error(error);
     process.exitCode = 1;
   });
@@ -253,9 +340,21 @@ setImmediate(function () {
 """
 
 
-def run_check() -> dict[str, Any]:
+def run_check(
+    completed: bool = False,
+    checks: int = 1,
+    click_clue: bool = False,
+) -> dict[str, Any]:
     process = subprocess.run(
-        ["node", "-e", NODE_HARNESS, str(SOURCE)],
+        [
+            "node",
+            "-e",
+            NODE_HARNESS,
+            str(SOURCE),
+            "completed" if completed else "pending",
+            str(checks),
+            "clue" if click_clue else "none",
+        ],
         capture_output=True,
         text=True,
         encoding="utf-8",
@@ -286,6 +385,7 @@ def test_check_request_and_kind_feedback() -> None:
     assert after_check["neutralUntouchedClue"] is True
     assert after_check["statusText"] == "Revisa estas letras con calma."
     assert after_check["statusKind"] == "cw-feedback cw-feedback--review"
+    assert after_check["ambientCalls"] == ["unlock"]
 
 
 def test_editing_clears_feedback_without_new_requests() -> None:
@@ -297,4 +397,52 @@ def test_editing_clears_feedback_without_new_requests() -> None:
     assert after_edit["reviewClue"] is False
     assert after_edit["statusText"] == "Escribe y pulsa ✓ cuando quieras ver tu avance."
     assert after_edit["statusKind"] == "cw-feedback"
+    assert after_edit["ambientCalls"] == ["unlock"]
     assert len(after_edit["calls"]) == 1
+
+
+def test_completed_puzzle_plays_one_gentle_chord() -> None:
+    result = run_check(completed=True, checks=2)
+    after_check = result["afterCheck"]
+
+    assert after_check["ambientCalls"] == ["unlock", "completion", "unlock"]
+    assert after_check["statusKind"] == "cw-feedback cw-feedback--success"
+    assert len(after_check["summaryCalls"]) == 1
+    assert after_check["summaryCalls"][0]["totalPoints"] == 200
+    assert [item["word"] for item in after_check["summaryCalls"][0]["words"]] == [
+        "APLE",
+        "A  PLE",
+    ]
+    assert len(after_check["persisted"]) == 1
+    record = after_check["persisted"][0]
+    assert record["puzzleId"] == 7
+    assert record["achievementScore"] == 200
+    assert [item["word"] for item in record["learnedWords"]] == ["APLE", "A  PLE"]
+    assert record["hintMetrics"] == {"totalHints": 0, "byWord": {}}
+    assert record["backendPayload"]["hints_used"] == 0
+
+
+def test_explicit_clue_click_plays_soft_click_only() -> None:
+    result = run_check(click_clue=True)
+
+    assert result["afterCheck"]["ambientCalls"] == ["unlock"]
+    assert result["afterClueClick"] is not None
+    assert result["afterClueClick"]["ambientCalls"] == ["unlock", "clueClick"]
+    assert result["afterClueClick"]["hintCounts"] == {"1_across": 1}
+    assert result["afterClueClick"]["summaryCalls"] == []
+
+
+def test_board_actions_create_no_real_browser_audio_nodes() -> None:
+    result = run_check(completed=True, click_clue=True)
+
+    for snapshot in (result["afterCheck"], result["afterClueClick"], result["afterEdit"]):
+        assert snapshot["browserSpeech"]["speak"] == 0
+        assert snapshot["browserSpeech"]["cancel"] == 0
+        assert snapshot["browserSpeech"]["utterance"] == 0
+        assert snapshot["webAudio"]["contexts"] == 0
+        assert snapshot["webAudio"]["gains"] == 0
+        assert snapshot["webAudio"]["oscillators"] == 0
+        assert snapshot["webAudio"]["resumes"] == 0
+        assert snapshot["webAudio"]["connects"] == 0
+        assert snapshot["webAudio"]["starts"] == 0
+        assert snapshot["webAudio"]["stops"] == 0

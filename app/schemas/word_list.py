@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from datetime import datetime
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
@@ -34,6 +35,38 @@ class WordListCreate(BaseModel):
         return list(dict.fromkeys(value))
 
 
+class WordListSummary(BaseModel):
+    """Resumen de lista para catálogo docente y tarjetas de aula."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    name: str
+    description: str | None
+    classroom_id: int | None
+    teacher_id: int
+    created_at: datetime
+    word_count: int
+
+
+class AssignedWordListResponse(WordListSummary):
+    """Lista asignada a un aula con fecha de asignación."""
+
+    assigned_at: datetime
+
+
+class WordListAssignmentCreate(BaseModel):
+    """Una o varias listas existentes para asignar a un aula."""
+
+    word_list_ids: list[int] = Field(min_length=1)
+
+    @field_validator("word_list_ids")
+    @classmethod
+    def dedupe_word_list_ids(cls, value: list[int]) -> list[int]:
+        """Conserva el orden original pero elimina IDs repetidos."""
+        return list(dict.fromkeys(value))
+
+
 class WordListResponse(BaseModel):
     """Lista personalizada visible por docente y alumnos vinculados."""
 
@@ -44,4 +77,5 @@ class WordListResponse(BaseModel):
     description: str | None
     classroom_id: int | None
     teacher_id: int
+    created_at: datetime
     words: list[WordSummary]

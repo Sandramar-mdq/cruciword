@@ -1,0 +1,43 @@
+<dialog
+  class="cw-summary"
+  id="cw-summary-dialog"
+  data-summary-dialog
+  aria-labelledby="cw-summary-title"
+  aria-describedby="cw-summary-message"
+  aria-modal="true"
+>
+  <div class="cw-summary__card">
+    <p class="cw-kicker">Resumen de tu partida</p>
+    <h2 class="cw-subtitle" id="cw-summary-title">Lo hiciste muy bien</h2>
+    <p class="cw-feedback cw-feedback--success" id="cw-summary-message" data-summary-message role="status" aria-live="polite">
+      ¡Qué trabajo tan bonito! Estas palabras ya están contigo.
+    </p>
+    <p class="cw-summary__score" data-summary-score>0 puntos de logro</p>
+    <h3 class="cw-summary__subtitle">Palabras que practicaste</h3>
+    <ul class="cw-summary__words" data-summary-words aria-label="Palabras aprendidas"></ul>
+    <p class="cw-feedback" data-summary-status role="status" aria-live="polite"></p>
+    <div class="cw-summary__shares">
+      <button type="button" class="cw-button cw-summary__share" data-share-invite>
+        🚪 Invitar a jugar un rato
+      </button>
+      <button type="button" class="cw-button cw-summary__share" data-share-story>
+        ☕ Contá cómo te fue
+      </button>
+    </div>
+    <textarea
+      class="cw-summary__fallback"
+      data-share-fallback
+      readonly
+      hidden
+      aria-label="Texto para compartir"
+    ></textarea>
+    <div class="cw-summary__actions">
+      <button type="button" class="cw-button" data-summary-replay>
+        ESCUCHAR PALABRAS
+      </button>
+      <button type="button" class="cw-button cw-button--secondary" data-summary-close>
+        SEGUIR PRACTICANDO
+      </button>
+    </div>
+  </div>
+</dialog>

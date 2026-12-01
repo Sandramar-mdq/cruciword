@@ -5,13 +5,24 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+UserRoleValue = Literal["student", "teacher", "admin"]
+PublicRegisterRole = Literal["student"]
+
 
 class UserCreate(BaseModel):
-    """Solicitud de registro con credenciales simples."""
+    """Registro público; siempre crea una cuenta de estudiante."""
 
     username: str
     password: str = Field(min_length=6, max_length=128)
-    role: Literal["student", "teacher"] = "student"
+    role: PublicRegisterRole = "student"
+
+
+class AdminUserCreate(BaseModel):
+    """Alta de usuarios realizada por un administrador."""
+
+    username: str
+    password: str = Field(min_length=6, max_length=128)
+    role: UserRoleValue = "student"
 
 
 class UserResponse(BaseModel):
@@ -21,5 +32,5 @@ class UserResponse(BaseModel):
 
     id: int
     username: str
-    role: str
+    role: UserRoleValue
     created_at: datetime

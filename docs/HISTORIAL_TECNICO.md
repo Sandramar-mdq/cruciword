@@ -322,3 +322,91 @@ node --check: OK (verificación estricta en los 17 archivos JavaScript modificad
 
 ---
 
+## 🏫 Etapa 6: Aulas Virtuales, RBAC y Analítica Grupal (Diciembre 2026)
+
+### 1. Resumen Ejecutivo y Objetivos
+Durante esta etapa, la aplicación evolucionó desde un modelo de práctica puramente individual hacia un ecosistema educativo colaborativo y estructurado entre docentes y estudiantes. Se implementó un esquema integral de Control de Acceso Basado en Roles (RBAC), gestión de aulas virtuales con códigos de invitación únicos y reintentos ante colisiones, asociación personalizada de listas de vocabulario (`HU-09`) y un panel analítico de progreso grupal no punitivo. El proceso se rigió bajo estrictos estándares de calidad, culminando con una suite validada de **270 pruebas automatizadas** superadas con éxito.
+
+### 2. Hitos Técnicos y Arquitectura por Tareas
+- **Tarea 1: Roles y Permisos Docentes (RBAC):**
+  - Extensión de la estructura de usuarios para diferenciar perfiles de tipo `student`, `teacher` y `admin`.
+  - Aislamiento de rutas mediante dependencias de autorización en FastAPI (`get_current_active_user`, `get_current_teacher_user`), garantizando códigos de error controlados (`403` / `404`) ante accesos no autorizados.
+
+- **Tarea 2: Gestión de Aulas Virtuales:**
+  - Creación de entidades relacionales (`Classroom`) con identificadores únicos, nombres, descripciones y códigos de invitación autogenerados (`invite_code`), con soporte de estados y fechas de actualización.
+  - Matriculación idempotente mediante la tabla asociativa `student_classrooms` con clave primaria compuesta.
+  - Soporte para listados duales (`/api/classrooms` y el alias `/enrolled`), operaciones PATCH con rotación de códigos y paneles dinámicos accesibles bajo WCAG AAA.
+
+- **Tarea 3: Asignación de Listas Personalizadas (`HU-09`):**
+  - Creación de la tabla intermedia `classroom_word_lists` como fuente de verdad, manteniendo compatibilidad legada con backfill y migración en Alembic (`0f96dbe43d20`).
+  - Endpoints dedicados (`POST`, `GET`, `DELETE`) para vinculación y desvinculación de listas de vocabulario por parte de los docentes propietarios.
+  - Reutilización eficiente del motor de crucigramas mediante parámetros de consulta (`GET /api/puzzles?classroom_id=...`).
+
+- **Tarea 4: Panel de Seguimiento y Progreso Grupal:**
+  - Endpoint protegido `GET /api/classrooms/{classroom_id}/progress` basado en la estructura preexistente `UserProgress` sin requerir nuevas migraciones de base de datos.
+  - Generación de resúmenes de avance grupal (porcentaje global, participación y puntuación media) sin exponer métricas invasivas ni tablas de clasificación punitivas.
+  - Caché aislada en cliente (`cruciword:classroom-progress`) y actualización del Service Worker a la versión `v12`.
+
+### 3. Validación y Pruebas de Calidad
+- **Suite de Pruebas Automatizadas:** 270 tests aprobados sin fallos en `pytest`.
+- **Análisis Estático y Compilación:** Linter `ruff` sin advertencias, compilación limpia en Python (`compileall`) y validación sintáctica frontend (`node --check`), asegurando la integridad total de los esquemas mediante Alembic.
+
+---
+
+## Etapa 7: Experiencia Social y Compartir Post-Partida (Diciembre 2026)
+
+### 1. Resumen General y Objetivos
+Implementación del componente de fin de partida (modal de éxito al completar el crucigrama) bajo la filosofía "Pull" y de cero fricción del proyecto. Se incorporaron dos acciones de compartición social diferenciadas con textos rigurosamente definidos, manteniendo la horizontalidad, evitando tonos escolares o punitivos y garantizando accesibilidad total (WCAG AAA) sin llamadas a APIs externas en tiempo de ejecución ni costos operativos.
+
+### 2. Decisiones Arquitectónicas y Técnicas
+
+* **Medición Pasiva de Tiempo (`static/js/board.js`):**
+  - Se implementó un registro pasivo de la marca temporal (`startedAt = Date.now()`) al renderizar el tablero en memoria local.
+  - Se descartó el uso de cronómetros visuales activos (`setInterval`/`setTimeout`) para cumplir estrictamente con la política anti-estrés del proyecto. La duración total (`elapsedSeconds`) se calcula únicamente al completar satisfactoriamente el nivel, inyectándose en el resumen sin alterar los esquemas de backend ni persistir tiempos en base de datos.
+
+* **Modal de Éxito y Componentes UI (`templates/partials/post_game_summary.html` & `static/js/postGameSummary.js`):**
+  - Incorporación de dos botones de acción principales con diseño de alto contraste, un área táctil mínima de 48x48 px y acento visual diferenciado:
+    1. `🚪 Invitar a jugar un rato`
+    2. `☕ Contá cómo te fue`
+  - **Mecanismo de Copiado al Portapapeles:** Al pulsar cualquier botón, se detiene automáticamente cualquier voz o síntesis de audio activa, se compila el mensaje correspondiente utilizando el origen actual (`location.origin`) y se ejecuta `navigator.clipboard.writeText(...)`.
+  - **Respaldo Robusto (Fallback):** Si la API del portapapeles no está disponible o falla, se despliega y selecciona automáticamente un `textarea` dedicado (`data-share-fallback`), confirmando la acción de manera accesible mediante una región `aria-live` (`data-summary-status`). Se prescindió deliberadamente de `navigator.share` y peticiones de red externas.
+
+* **Textos Predefinidos Oficiales:**
+  - **Mensaje 1 (Invitación Directa):**
+    ```text
+    ¿Podés salir a jugar un rato? 🚪
+    Entrá a despejarte (y despabilar las neuronas 🧠⚡), es gratis:
+
+    🧩 Nivel [Nivel]
+    ⏱️ Tiempo: [Minutos:Segundos] | 💡 Pistas: [Cantidad]
+
+    [URL de la app]
+    ```
+  - **Mensaje 2 (Relato y Experiencia):**
+    ```text
+    ¡Salí a jugar y lo pasé re lindo!
+    Resolví el CruciWord. Me entretiene, voy fijando palabras en inglés y de paso muevo un poco las neuronas. 🧠⚡
+
+    🧩 Nivel [Nombre o Número]
+    ⏱️ Tiempo: [Minutos:Segundos] | 💡 Pistas usadas: [Cantidad]
+
+    Si quieren despejarse un rato y mover la cabeza, pasen por acá, es gratis: [URL de la app]
+    ```
+
+* **Control de Teclado (`static/js/keyboard.js`):**
+  - Se añadió una guardia de eventos `keydown` global para ignorar la interacción con el tablero mientras el modal de resumen se encuentre abierto (`[data-summary-dialog][open]`), evitando modificaciones involuntarias en las celdas durante la visualización del éxito.
+
+* **Actualización del Service Worker y PWA (`static/sw.js` & `app/main.py`):**
+  - Incremento de la versión de caché a `cruciword-static-v13`.
+  - Configuración explícita del encabezado `Service-Worker-Allowed: /` en el servidor FastAPI y registro del Service Worker con scope raíz (`/`) para garantizar el funcionamiento offline-first del flujo actualizado.
+
+### 3. Validación y Pruebas de Calidad
+- **Suite de Pruebas Automatizadas:** Extensión y validación exitosa de los tests unitarios e integración en `tests/test_post_game_summary.py`, `tests/test_instant_check.py`, `tests/test_frontend.py` y `tests/test_audio_policy_contract.py`.
+- **Resultados de Ejecución:**
+  - `pytest -q -W error`: 276 pruebas pasadas satisfactoriamente (0 fallos).
+  - `ruff check .`: Validación de estilo de código limpia y sin advertencias.
+  - `compileall` y `node --check`: Verificación estática de sintaxis Python y JavaScript completada con éxito.
+
+---
+
+

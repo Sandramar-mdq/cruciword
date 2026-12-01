@@ -6,23 +6,14 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.api.deps import role_value, to_user_response
 from app.core.security import create_access_token, hash_password, verify_password
 from app.db.database import get_db
-from app.schemas.auth import Token
+from app.schemas.auth import LoginRequest, Token
 from app.schemas.user import UserCreate, UserResponse
 from models import User, UserRole
 
 router = APIRouter()
-
-
-def _to_user_response(user: User) -> UserResponse:
-    """Convierte el ORM a respuesta pública sin exponer el hash."""
-    return UserResponse(
-        id=user.id,
-        username=user.email,
-        role=getattr(user.role, "value", user.role),
-        created_at=user.created_at,
-    )
 
 
 @router.post(
@@ -34,7 +25,7 @@ def register(
     payload: UserCreate,
     db: Annotated[Session, Depends(get_db)],
 ) -> UserResponse:
-    """Registra un estudiante o profesor con contraseña hasheada."""
+    """Registra un estudiante con contraseña hasheada."""
     existing = db.scalar(select(User).where(User.email == payload.username))
     if existing is not None:
         raise HTTPException(
@@ -45,17 +36,17 @@ def register(
     user = User(
         email=payload.username,
         hashed_password=hash_password(payload.password),
-        role=UserRole(payload.role),
+        role=UserRole.STUDENT,
     )
     db.add(user)
     db.commit()
     db.refresh(user)
-    return _to_user_response(user)
+    return to_user_response(user)
 
 
 @router.post("/login", response_model=Token)
 def login(
-    credentials: UserCreate,
+    credentials: LoginRequest,
     db: Annotated[Session, Depends(get_db)],
 ) -> Token:
     """Valida credenciales y devuelve un JWT Bearer."""
@@ -70,5 +61,8 @@ def login(
             headers={"WWW-Authenticate": "Bearer"},
         )
 
-    role = getattr(user.role, "value", user.role)
-    return Token(access_token=create_access_token({"sub": user.email, "role": role}))
+    return Token(
+        access_token=create_access_token(
+            {"sub": user.email, "role": role_value(user)}
+        )
+    )

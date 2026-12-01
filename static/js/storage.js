@@ -6,7 +6,11 @@
     progress: "cruciword:progress",
     queue: "cruciword:sync-queue",
     session: "cruciword:session",
-    audio: "cruciword:clues-audio"
+    classrooms: "cruciword:classrooms",
+    wordLists: "cruciword:classroom-word-lists",
+    classroomProgress: "cruciword:classroom-progress",
+    audio: "cruciword:clues-audio",
+    ambientMuted: "cruciword_audio_muted"
   });
 
   function read(key, fallback) {
@@ -73,6 +77,122 @@
 
     setAudio: function (enabled) {
       return write(KEYS.audio, enabled === true);
+    },
+
+    getAmbientMuted: function () {
+      return read(KEYS.ambientMuted, true) === true;
+    },
+
+    setAmbientMuted: function (muted) {
+      return write(KEYS.ambientMuted, muted === true);
+    },
+
+    getClassroomCache: function () {
+      return objectOrEmpty(read(KEYS.classrooms, {}));
+    },
+
+    getClassroomList: function (role) {
+      var cache = api.getClassroomCache();
+      return arrayOrEmpty(objectOrEmpty(cache.lists)[role]);
+    },
+
+    saveClassroomList: function (role, classrooms) {
+      var cache = api.getClassroomCache();
+      var lists = objectOrEmpty(cache.lists);
+      lists[role] = arrayOrEmpty(classrooms);
+      cache.lists = lists;
+      write(KEYS.classrooms, cache);
+      return lists[role];
+    },
+
+    getClassroomDetail: function (classroomId) {
+      var cache = api.getClassroomCache();
+      return objectOrEmpty(objectOrEmpty(cache.details)[String(classroomId)]);
+    },
+
+    saveClassroomDetail: function (classroom) {
+      var cache = api.getClassroomCache();
+      var details = objectOrEmpty(cache.details);
+      var item = objectOrEmpty(classroom);
+      if (item.id !== undefined) {
+        details[String(item.id)] = item;
+        cache.details = details;
+        write(KEYS.classrooms, cache);
+      }
+      return item;
+    },
+
+    clearClassroomCache: function () {
+      return write(KEYS.classrooms, {});
+    },
+
+    getClassroomWordListCache: function () {
+      return objectOrEmpty(read(KEYS.wordLists, {}));
+    },
+
+    getClassroomWordLists: function (classroomId) {
+      var cache = api.getClassroomWordListCache();
+      return arrayOrEmpty(objectOrEmpty(cache.assignments)[String(classroomId)]);
+    },
+
+    saveClassroomWordLists: function (classroomId, wordLists) {
+      var cache = api.getClassroomWordListCache();
+      var assignments = objectOrEmpty(cache.assignments);
+      assignments[String(classroomId)] = arrayOrEmpty(wordLists);
+      cache.assignments = assignments;
+      write(KEYS.wordLists, cache);
+      return assignments[String(classroomId)];
+    },
+
+    getWordListCatalog: function () {
+      return arrayOrEmpty(api.getClassroomWordListCache().catalog);
+    },
+
+    saveWordListCatalog: function (wordLists) {
+      var cache = api.getClassroomWordListCache();
+      cache.catalog = arrayOrEmpty(wordLists);
+      write(KEYS.wordLists, cache);
+      return cache.catalog;
+    },
+
+    getClassroomPuzzles: function (classroomId) {
+      var cache = api.getClassroomWordListCache();
+      return arrayOrEmpty(objectOrEmpty(cache.puzzles)[String(classroomId)]);
+    },
+
+    saveClassroomPuzzles: function (classroomId, puzzles) {
+      var cache = api.getClassroomWordListCache();
+      var byClassroom = objectOrEmpty(cache.puzzles);
+      byClassroom[String(classroomId)] = arrayOrEmpty(puzzles);
+      cache.puzzles = byClassroom;
+      write(KEYS.wordLists, cache);
+      return byClassroom[String(classroomId)];
+    },
+
+    clearClassroomWordListCache: function () {
+      return write(KEYS.wordLists, {});
+    },
+
+    getClassroomProgressCache: function () {
+      return objectOrEmpty(read(KEYS.classroomProgress, {}));
+    },
+
+    getClassroomProgress: function (classroomId) {
+      var cache = api.getClassroomProgressCache();
+      return objectOrEmpty(objectOrEmpty(cache.snapshots)[String(classroomId)]);
+    },
+
+    saveClassroomProgress: function (classroomId, snapshot) {
+      var cache = api.getClassroomProgressCache();
+      var snapshots = objectOrEmpty(cache.snapshots);
+      snapshots[String(classroomId)] = objectOrEmpty(snapshot);
+      cache.snapshots = snapshots;
+      write(KEYS.classroomProgress, cache);
+      return snapshots[String(classroomId)];
+    },
+
+    clearClassroomProgressCache: function () {
+      return write(KEYS.classroomProgress, {});
     },
 
     getProgress: function () {

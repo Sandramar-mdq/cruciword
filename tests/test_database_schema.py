@@ -13,6 +13,7 @@ from alembic import command
 from models import (
     AccountType,
     Classroom,
+    ClassroomStatus,
     Level,
     Puzzle,
     User,
@@ -32,6 +33,7 @@ EXPECTED_TABLES = {
     "user_progress",
     "word_lists",
     "word_list_words",
+    "classroom_word_lists",
 }
 
 
@@ -55,7 +57,9 @@ def test_expected_columns() -> None:
             "name",
             "description",
             "invite_code",
+            "status",
             "created_at",
+            "updated_at",
         },
         "student_classrooms": {"student_id", "classroom_id", "joined_at"},
         "words": {
@@ -91,6 +95,7 @@ def test_expected_columns() -> None:
             "created_at",
         },
         "word_list_words": {"word_list_id", "word_id"},
+        "classroom_word_lists": {"classroom_id", "word_list_id", "assigned_at"},
     }
     for table_name, columns in expected.items():
         assert set(database.Base.metadata.tables[table_name].columns.keys()) == columns
@@ -108,19 +113,23 @@ def test_foreign_keys_use_cascade() -> None:
     assert _ondelete("student_classrooms", "classroom_id") == "CASCADE"
     assert _ondelete("user_progress", "user_id") == "CASCADE"
     assert _ondelete("user_progress", "puzzle_id") == "CASCADE"
+    assert _ondelete("word_lists", "teacher_id") == "CASCADE"
+    assert _ondelete("word_lists", "classroom_id") == "CASCADE"
+    assert _ondelete("classroom_word_lists", "classroom_id") == "CASCADE"
+    assert _ondelete("classroom_word_lists", "word_list_id") == "CASCADE"
 
 
 def test_relationships_are_configured() -> None:
     assert {"classrooms_taught", "classrooms_enrolled", "word_lists", "progress"} <= set(
         sa_inspect(User).relationships.keys()
     )
-    assert {"teacher", "students", "puzzles", "word_lists"} <= set(
+    assert {"teacher", "students", "puzzles", "word_lists", "assigned_word_lists"} <= set(
         sa_inspect(Classroom).relationships.keys()
     )
     assert {"classroom", "progress"} <= set(sa_inspect(Puzzle).relationships.keys())
     assert {"user", "puzzle"} <= set(sa_inspect(UserProgress).relationships.keys())
     assert set(sa_inspect(Word).relationships.keys()) == {"word_lists"}
-    assert {"teacher", "classroom", "words"} <= set(
+    assert {"teacher", "classroom", "words", "assigned_classrooms"} <= set(
         sa_inspect(WordList).relationships.keys()
     )
 
@@ -155,6 +164,7 @@ def test_enum_values() -> None:
         "premium",
         "institutional",
     ]
+    assert [member.value for member in ClassroomStatus] == ["active", "archived"]
 
 
 def test_initial_migration_applies_and_reverts(

@@ -16,6 +16,8 @@ class Settings(BaseSettings):
     DATABASE_URL: str = "sqlite:///./cruciword.db"
     SECRET_KEY: str = "dev-only-insecure-change-me-32chars!!"
     ALGORITHM: str = "HS256"
+    ADMIN_EMAIL: str | None = None
+    ADMIN_PASSWORD: str | None = None
 
 
 @lru_cache

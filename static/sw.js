@@ -1,4 +1,4 @@
-var CACHE_NAME = "cruciword-static-v6";
+var CACHE_NAME = "cruciword-static-v13";
 var OFFLINE_URL = "/";
 
 var PRECACHE_URLS = [
@@ -6,10 +6,17 @@ var PRECACHE_URLS = [
   "/static/css/tailwind.css",
   "/static/css/themes.css",
   "/static/js/storage.js",
+  "/static/js/progressSyncService.js",
+  "/static/js/achievementCalculator.js",
+  "/static/js/ambientAudioService.js",
+  "/static/js/ambientAudioControls.js",
   "/static/js/api.js",
+  "/static/js/classroomPanel.js",
   "/static/js/theme-init.js",
   "/static/js/theme.js",
+  "/static/js/localSpeechService.js",
   "/static/js/audio.js",
+  "/static/js/postGameSummary.js",
   "/static/js/grid-engine.js",
   "/static/js/board.js",
   "/static/js/navigation.js",

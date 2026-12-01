@@ -48,11 +48,29 @@
     if (logout) {
       logout.hidden = !state.user;
     }
+    var badge = document.querySelector("[data-role-badge]");
+    if (badge) {
+      badge.hidden = !state.user;
+      badge.textContent = state.user
+        ? "Perfil: " + String(currentRole() || "student").toUpperCase()
+        : "";
+    }
     authStatus(
       state.user
         ? "Sesión iniciada: " + state.user.username + ". Tus partidas se sincronizan solas."
         : "Juega libremente; la cuenta solo sirve para sincronizar."
     );
+    document.dispatchEvent(
+      new CustomEvent("cruciword:authchange", { detail: { user: state.user } })
+    );
+  }
+
+  function currentUser() {
+    return state.user;
+  }
+
+  function currentRole() {
+    return state.user && state.user.role ? String(state.user.role).toLowerCase() : null;
   }
 
   function parseBody(response) {
@@ -149,6 +167,122 @@
     });
   }
 
+  function listClassrooms(role, includeArchived) {
+    var path = role === "student" ? "/api/classrooms/enrolled" : "/api/classrooms";
+    if (includeArchived === true && role !== "student") {
+      path += "?include_archived=true";
+    }
+    return request(path).then(function (result) {
+      return Array.isArray(result.data) ? result.data : [];
+    });
+  }
+
+  function createClassroom(payload) {
+    return request("/api/classrooms", {
+      method: "POST",
+      body: payload
+    }).then(function (result) {
+      return result.data;
+    });
+  }
+
+  function joinClassroom(joinCode) {
+    return request("/api/classrooms/join", {
+      method: "POST",
+      body: { join_code: joinCode }
+    }).then(function (result) {
+      return result.data;
+    });
+  }
+
+  function getClassroom(classroomId) {
+    var id = parseInt(classroomId, 10);
+    if (!isFinite(id) || id <= 0) {
+      return Promise.resolve(null);
+    }
+    return request("/api/classrooms/" + id).then(function (result) {
+      return result.data;
+    });
+  }
+
+  function updateClassroom(classroomId, payload) {
+    var id = parseInt(classroomId, 10);
+    if (!isFinite(id) || id <= 0) {
+      return Promise.resolve(null);
+    }
+    return request("/api/classrooms/" + id, {
+      method: "PATCH",
+      body: payload
+    }).then(function (result) {
+      return result.data;
+    });
+  }
+
+  function listWordLists() {
+    return request("/api/word-lists").then(function (result) {
+      return Array.isArray(result.data) ? result.data : [];
+    });
+  }
+
+  function listClassroomLists(classroomId) {
+    var id = parseInt(classroomId, 10);
+    if (!isFinite(id) || id <= 0) {
+      return Promise.resolve([]);
+    }
+    return request("/api/classrooms/" + id + "/lists").then(function (result) {
+      return Array.isArray(result.data) ? result.data : [];
+    });
+  }
+
+  function assignClassroomLists(classroomId, wordListIds) {
+    var id = parseInt(classroomId, 10);
+    var ids = Array.isArray(wordListIds) ? wordListIds : [];
+    if (!isFinite(id) || id <= 0 || !ids.length) {
+      return Promise.resolve([]);
+    }
+    return request("/api/classrooms/" + id + "/lists", {
+      method: "POST",
+      body: { word_list_ids: ids }
+    }).then(function (result) {
+      return Array.isArray(result.data) ? result.data : [];
+    });
+  }
+
+  function unassignClassroomList(classroomId, listId) {
+    var id = parseInt(classroomId, 10);
+    var list = parseInt(listId, 10);
+    if (!isFinite(id) || id <= 0 || !isFinite(list) || list <= 0) {
+      return Promise.resolve(null);
+    }
+    return request("/api/classrooms/" + id + "/lists/" + list, {
+      method: "DELETE"
+    }).then(function () {
+      return true;
+    });
+  }
+
+  function listClassroomPuzzles(classroomId) {
+    var id = parseInt(classroomId, 10);
+    if (!isFinite(id) || id <= 0) {
+      return Promise.resolve([]);
+    }
+    return request("/api/puzzles?classroom_id=" + encodeURIComponent(String(id)), {
+      auth: false
+    }).then(function (result) {
+      return Array.isArray(result.data) ? result.data : [];
+    });
+  }
+
+  function getClassroomProgress(classroomId) {
+    var id = parseInt(classroomId, 10);
+    if (!isFinite(id) || id <= 0) {
+      return Promise.resolve(null);
+    }
+    return request("/api/classrooms/" + id + "/progress").then(function (result) {
+      return result.data;
+    });
+  }
+
   function enqueueProgress(puzzleId, payload) {
     if (!store()) {
       return null;
@@ -193,36 +327,55 @@
       store().saveProgress(String(id), { answers: finalAnswers, synced: false });
     }
 
-    if (!navigator.onLine || !getToken()) {
+    var sync = window.CruciProgressSync;
+    var board = window.CruciBoard;
+    if (!sync || typeof sync.syncCompletion !== "function") {
       enqueueProgress(id, payload);
       syncStatus("Progreso guardado aquí. Se enviará al entrar o al volver la conexión.");
       return Promise.resolve({ queued: true });
     }
 
-    return request("/api/puzzles/" + id + "/progress", {
-      method: "POST",
-      body: payload
-    })
+    var syncPayload = board && typeof board.buildSyncPayload === "function"
+      ? board.buildSyncPayload()
+      : {
+          puzzleId: id,
+          achievementScore: 0,
+          achievement: null,
+          learnedWords: [],
+          hintMetrics: { totalHints: 0, byWord: {} },
+          answers: finalAnswers,
+          hintsByWord: {},
+          backendPayload: payload
+        };
+    syncPayload.puzzleId = id;
+    syncPayload.backendPayload = payload;
+
+    return sync
+      .syncCompletion(syncPayload, {
+        token: getToken(),
+        onLine: navigator.onLine,
+        request: request
+      })
       .then(function (result) {
+        var synced = !!(result && result.entry && result.entry.synced === true);
         if (store()) {
           store().saveProgress(String(id), {
             answers: finalAnswers,
-            synced: true,
-            result: result.data
+            synced: synced,
+            result: result && result.data ? result.data : null
           });
         }
-        if (window.CruciBoard && typeof window.CruciBoard.applyProgress === "function") {
-          window.CruciBoard.applyProgress(result.data);
+        if (synced && result.data && board && typeof board.applyProgress === "function") {
+          board.applyProgress(result.data);
         }
-        syncStatus("Progreso sincronizado. " + (result.data.message || ""));
-        return { queued: false, data: result.data };
+        syncStatus(
+          synced
+            ? "Progreso sincronizado. " + ((result.data && result.data.message) || "")
+            : "Progreso guardado aquí. Se enviará al entrar o al volver la conexión."
+        );
+        return { queued: !synced, data: synced ? result.data : null };
       })
-      .catch(function (error) {
-        if (error.status === 401 || !navigator.onLine) {
-          enqueueProgress(id, payload);
-          syncStatus("Progreso guardado aquí. Se enviará al entrar o al volver la conexión.");
-          return { queued: true };
-        }
+      .catch(function () {
         syncStatus("No se pudo enviar ahora; tus respuestas siguen guardadas aquí.");
         return { queued: true, persisted: true };
       });
@@ -275,6 +428,22 @@
     return next(0);
   }
 
+  function flushPending() {
+    var sync = window.CruciProgressSync;
+    if (sync && typeof sync.syncPending === "function") {
+      return sync
+        .syncPending({
+          token: getToken(),
+          onLine: navigator.onLine,
+          request: request
+        })
+        .catch(function () {
+          return flushQueue();
+        });
+    }
+    return flushQueue();
+  }
+
   function loadPuzzles() {
     var select = document.querySelector("[data-puzzle-select]");
     if (!select) {
@@ -314,8 +483,7 @@
             : "login";
         var credentials = {
           username: form.elements.username.value.trim(),
-          password: form.elements.password.value,
-          role: "student"
+          password: form.elements.password.value
         };
         var buttons = form.querySelectorAll("button");
 
@@ -330,7 +498,7 @@
             form.reset();
             authStatus(mode === "register" ? "Cuenta creada y sesión iniciada." : "Sesión iniciada.");
             updateAuthUI();
-            return flushQueue();
+            return flushPending();
           })
           .catch(function (error) {
             authStatus(error && error.message ? error.message : "No se pudo completar el acceso.");
@@ -365,7 +533,7 @@
       });
     }
 
-    restoreSession().then(flushQueue);
+    restoreSession().then(flushPending);
     loadPuzzles();
   }
 
@@ -380,6 +548,19 @@
     login: login,
     register: register,
     restoreSession: restoreSession,
+    currentUser: currentUser,
+    currentRole: currentRole,
+    listClassrooms: listClassrooms,
+    createClassroom: createClassroom,
+    joinClassroom: joinClassroom,
+    getClassroom: getClassroom,
+    updateClassroom: updateClassroom,
+    listWordLists: listWordLists,
+    listClassroomLists: listClassroomLists,
+    assignClassroomLists: assignClassroomLists,
+    unassignClassroomList: unassignClassroomList,
+    listClassroomPuzzles: listClassroomPuzzles,
+    getClassroomProgress: getClassroomProgress,
     checkAnswers: checkAnswers,
     submitProgress: submitProgress,
     loadPuzzles: loadPuzzles,

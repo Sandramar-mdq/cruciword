@@ -168,6 +168,22 @@
     );
   }
 
+  function summaryDialogOpen() {
+    if (typeof document === "undefined" || typeof document.querySelector !== "function") {
+      return false;
+    }
+    var dialog = document.querySelector("[data-summary-dialog][open]");
+    if (!dialog) {
+      return false;
+    }
+    if (dialog.open === true) {
+      return true;
+    }
+    return (
+      typeof dialog.hasAttribute === "function" && dialog.hasAttribute("open")
+    );
+  }
+
   function move(direction) {
     var nav = navigation();
     if (nav) {
@@ -248,6 +264,9 @@
   });
 
   document.addEventListener("keydown", function (event) {
+    if (summaryDialogOpen()) {
+      return;
+    }
     if (event.ctrlKey || event.metaKey || event.altKey) {
       return;
     }

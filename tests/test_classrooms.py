@@ -5,8 +5,9 @@ from fastapi.testclient import TestClient
 from sqlalchemy import select
 from sqlalchemy.orm import Session, sessionmaker
 
+from app.api.routes import classrooms as classrooms_module
 from app.services.classroom_service import JOIN_CODE_ALPHABET, generate_join_code
-from models import Classroom, User, student_classrooms
+from models import Classroom, ClassroomStatus, User, student_classrooms
 
 TEACHER_EMAIL = "profe@example.com"
 STUDENT_EMAIL = "ana@example.com"
@@ -18,12 +19,22 @@ def _auth_headers(
     client: TestClient,
     email: str,
     role: str = "student",
+    admin_auth: dict[str, str] | None = None,
 ) -> dict[str, str]:
-    registered = client.post(
-        "/api/auth/register",
-        json={"username": email, "password": PASSWORD, "role": role},
-    )
-    assert registered.status_code == 201
+    if role == "teacher":
+        assert admin_auth is not None
+        created = client.post(
+            "/api/admin/users",
+            headers=admin_auth,
+            json={"username": email, "password": PASSWORD, "role": "teacher"},
+        )
+        assert created.status_code == 201
+    else:
+        registered = client.post(
+            "/api/auth/register",
+            json={"username": email, "password": PASSWORD, "role": "student"},
+        )
+        assert registered.status_code == 201
 
     token = client.post(
         "/api/auth/login",
@@ -61,9 +72,10 @@ def test_generate_join_code_uses_safe_alphabet() -> None:
 
 def test_teacher_creates_classroom(
     test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
 ) -> None:
     client, session_factory = test_env
-    headers = _auth_headers(client, TEACHER_EMAIL, "teacher")
+    headers = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_auth=admin_headers)
 
     response = client.post(
         "/api/classrooms",
@@ -115,10 +127,13 @@ def test_create_classroom_requires_auth(
 
 def test_teacher_lists_only_own_classrooms(
     test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
 ) -> None:
     client, _ = test_env
-    teacher_headers = _auth_headers(client, TEACHER_EMAIL, "teacher")
-    other_headers = _auth_headers(client, OTHER_TEACHER_EMAIL, "teacher")
+    teacher_headers = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_auth=admin_headers)
+    other_headers = _auth_headers(
+        client, OTHER_TEACHER_EMAIL, "teacher", admin_auth=admin_headers
+    )
     own = _create_classroom(client, teacher_headers, "Propias")
     _create_classroom(client, other_headers, "Ajena")
 
@@ -130,9 +145,10 @@ def test_teacher_lists_only_own_classrooms(
 
 def test_student_lists_only_joined_classrooms(
     test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
 ) -> None:
     client, _ = test_env
-    teacher_headers = _auth_headers(client, TEACHER_EMAIL, "teacher")
+    teacher_headers = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_auth=admin_headers)
     student_headers = _auth_headers(client, STUDENT_EMAIL)
     joined = _create_classroom(client, teacher_headers, "Unida")
     _create_classroom(client, teacher_headers, "No unida")
@@ -152,9 +168,10 @@ def test_student_lists_only_joined_classrooms(
 
 def test_join_classroom_normalizes_code_and_persists_membership(
     test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
 ) -> None:
     client, session_factory = test_env
-    teacher_headers = _auth_headers(client, TEACHER_EMAIL, "teacher")
+    teacher_headers = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_auth=admin_headers)
     student_headers = _auth_headers(client, STUDENT_EMAIL)
     classroom = _create_classroom(client, teacher_headers, "Frutas")
 
@@ -165,7 +182,7 @@ def test_join_classroom_normalizes_code_and_persists_membership(
     )
 
     assert response.status_code == 200
-    assert response.json() == classroom
+    assert response.json() == {**classroom, "student_count": 1}
 
     with session_factory() as db:
         student = db.scalar(select(User).where(User.email == STUDENT_EMAIL))
@@ -181,9 +198,10 @@ def test_join_classroom_normalizes_code_and_persists_membership(
 
 def test_join_classroom_is_idempotent(
     test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
 ) -> None:
     client, session_factory = test_env
-    teacher_headers = _auth_headers(client, TEACHER_EMAIL, "teacher")
+    teacher_headers = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_auth=admin_headers)
     student_headers = _auth_headers(client, STUDENT_EMAIL)
     classroom = _create_classroom(client, teacher_headers, "Idempotente")
 
@@ -198,9 +216,12 @@ def test_join_classroom_is_idempotent(
         json={"join_code": classroom["join_code"]},
     )
 
+    expected = {**classroom, "student_count": 1}
+
     assert first.status_code == 200
     assert second.status_code == 200
-    assert second.json() == classroom
+    assert first.json() == expected
+    assert second.json() == expected
 
     with session_factory() as db:
         student = db.scalar(select(User).where(User.email == STUDENT_EMAIL))
@@ -233,9 +254,10 @@ def test_join_unknown_or_invalid_code_returns_404(
 
 def test_join_classroom_requires_auth(
     test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
 ) -> None:
     client, _ = test_env
-    teacher_headers = _auth_headers(client, TEACHER_EMAIL, "teacher")
+    teacher_headers = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_auth=admin_headers)
     classroom = _create_classroom(client, teacher_headers, "Privada")
 
     response = client.post(
@@ -244,3 +266,292 @@ def test_join_classroom_requires_auth(
     )
 
     assert response.status_code == 401
+
+
+def test_classroom_detail_is_visible_to_owner_and_enrolled_student(
+    test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
+) -> None:
+    client, _ = test_env
+    teacher_headers = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_auth=admin_headers)
+    student_headers = _auth_headers(client, STUDENT_EMAIL)
+    classroom = _create_classroom(client, teacher_headers, "Detalle")
+    joined = client.post(
+        "/api/classrooms/join",
+        headers=student_headers,
+        json={"join_code": classroom["join_code"]},
+    )
+    assert joined.status_code == 200
+
+    for headers in (teacher_headers, student_headers):
+        response = client.get(f"/api/classrooms/{classroom['id']}", headers=headers)
+        assert response.status_code == 200
+        body = response.json()
+        assert body["id"] == classroom["id"]
+        assert body["student_count"] == 1
+        assert [student["username"] for student in body["students"]] == [STUDENT_EMAIL]
+
+
+def test_classroom_detail_is_hidden_from_outsider(
+    test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
+) -> None:
+    client, _ = test_env
+    teacher_headers = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_auth=admin_headers)
+    outsider_headers = _auth_headers(client, "outsider@example.com")
+    classroom = _create_classroom(client, teacher_headers, "Oculta")
+
+    response = client.get(f"/api/classrooms/{classroom['id']}", headers=outsider_headers)
+
+    assert response.status_code == 404
+
+
+def test_admin_can_read_and_patch_foreign_classroom(
+    test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
+) -> None:
+    client, session_factory = test_env
+    teacher_headers = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_auth=admin_headers)
+    classroom = _create_classroom(client, teacher_headers, "Global")
+
+    patched = client.patch(
+        f"/api/classrooms/{classroom['id']}",
+        headers=admin_headers,
+        json={"name": "Renombrada por admin", "status": "archived"},
+    )
+    detail = client.get(f"/api/classrooms/{classroom['id']}", headers=admin_headers)
+
+    assert patched.status_code == 200
+    assert patched.json()["name"] == "Renombrada por admin"
+    assert patched.json()["status"] == "archived"
+    assert detail.status_code == 200
+
+    with session_factory() as db:
+        stored = db.get(Classroom, classroom["id"])
+        assert stored is not None
+        assert stored.name == "Renombrada por admin"
+        assert stored.status == ClassroomStatus.ARCHIVED
+
+
+def test_teacher_cannot_patch_foreign_classroom(
+    test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
+) -> None:
+    client, _ = test_env
+    teacher_headers = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_auth=admin_headers)
+    other_headers = _auth_headers(
+        client, OTHER_TEACHER_EMAIL, "teacher", admin_auth=admin_headers
+    )
+    foreign = _create_classroom(client, other_headers, "Ajena")
+
+    response = client.patch(
+        f"/api/classrooms/{foreign['id']}",
+        headers=teacher_headers,
+        json={"name": "Invasivo"},
+    )
+
+    assert response.status_code == 404
+
+
+def test_student_cannot_patch_classroom(
+    test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
+) -> None:
+    client, _ = test_env
+    teacher_headers = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_auth=admin_headers)
+    student_headers = _auth_headers(client, STUDENT_EMAIL)
+    classroom = _create_classroom(client, teacher_headers, "Protegida")
+
+    response = client.patch(
+        f"/api/classrooms/{classroom['id']}",
+        headers=student_headers,
+        json={"name": "Prohibido"},
+    )
+
+    assert response.status_code == 403
+
+
+def test_patch_regenerates_join_code(
+    test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
+) -> None:
+    client, session_factory = test_env
+    teacher_headers = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_auth=admin_headers)
+    classroom = _create_classroom(client, teacher_headers, "Rotación")
+
+    response = client.patch(
+        f"/api/classrooms/{classroom['id']}",
+        headers=teacher_headers,
+        json={"regenerate_code": True},
+    )
+    new_code = response.json()["join_code"]
+
+    assert response.status_code == 200
+    assert new_code != classroom["join_code"]
+    assert len(new_code) == 6
+    assert set(str(new_code)) <= set(JOIN_CODE_ALPHABET)
+
+    with session_factory() as db:
+        stored = db.get(Classroom, classroom["id"])
+        assert stored is not None
+        assert stored.invite_code == new_code
+
+
+def test_patch_can_archive_and_reactivate_classroom(
+    test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
+) -> None:
+    client, _ = test_env
+    teacher_headers = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_auth=admin_headers)
+    student_headers = _auth_headers(client, STUDENT_EMAIL)
+    classroom = _create_classroom(client, teacher_headers, "Archivo")
+
+    archived = client.patch(
+        f"/api/classrooms/{classroom['id']}",
+        headers=teacher_headers,
+        json={"status": "archived"},
+    )
+    rejected = client.post(
+        "/api/classrooms/join",
+        headers=student_headers,
+        json={"join_code": classroom["join_code"]},
+    )
+    hidden = client.get("/api/classrooms", headers=teacher_headers)
+    visible = client.get("/api/classrooms?include_archived=true", headers=teacher_headers)
+
+    assert archived.status_code == 200
+    assert archived.json()["status"] == "archived"
+    assert rejected.status_code == 404
+    assert classroom["id"] not in [item["id"] for item in hidden.json()]
+    assert classroom["id"] in [item["id"] for item in visible.json()]
+
+    reactivated = client.patch(
+        f"/api/classrooms/{classroom['id']}",
+        headers=teacher_headers,
+        json={"status": "active"},
+    )
+    joined = client.post(
+        "/api/classrooms/join",
+        headers=student_headers,
+        json={"join_code": classroom["join_code"]},
+    )
+
+    assert reactivated.status_code == 200
+    assert joined.status_code == 200
+
+
+def test_enrolled_endpoint_lists_only_joined_classrooms(
+    test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
+) -> None:
+    client, _ = test_env
+    teacher_headers = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_auth=admin_headers)
+    student_headers = _auth_headers(client, STUDENT_EMAIL)
+    joined = _create_classroom(client, teacher_headers, "Matriculada")
+    _create_classroom(client, teacher_headers, "No matriculada")
+    assert client.post(
+        "/api/classrooms/join",
+        headers=student_headers,
+        json={"join_code": joined["join_code"]},
+    ).status_code == 200
+
+    student_response = client.get("/api/classrooms/enrolled", headers=student_headers)
+    teacher_response = client.get("/api/classrooms/enrolled", headers=teacher_headers)
+
+    assert student_response.status_code == 200
+    assert [item["id"] for item in student_response.json()] == [joined["id"]]
+    assert teacher_response.status_code == 200
+    assert teacher_response.json() == []
+
+
+def test_admin_lists_all_classrooms_with_counts(
+    test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
+) -> None:
+    client, _ = test_env
+    teacher_headers = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_auth=admin_headers)
+    other_headers = _auth_headers(
+        client, OTHER_TEACHER_EMAIL, "teacher", admin_auth=admin_headers
+    )
+    student_headers = _auth_headers(client, STUDENT_EMAIL)
+    own = _create_classroom(client, teacher_headers, "Uno")
+    foreign = _create_classroom(client, other_headers, "Dos")
+    assert client.post(
+        "/api/classrooms/join",
+        headers=student_headers,
+        json={"join_code": own["join_code"]},
+    ).status_code == 200
+
+    response = client.get("/api/classrooms", headers=admin_headers)
+    counts = {item["id"]: item["student_count"] for item in response.json()}
+
+    assert response.status_code == 200
+    assert set(counts) == {own["id"], foreign["id"]}
+    assert counts[own["id"]] == 1
+    assert counts[foreign["id"]] == 0
+
+
+def test_create_classroom_retries_colliding_code(
+    test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    client, _ = test_env
+    teacher_headers = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_headers)
+    existing = _create_classroom(client, teacher_headers, "Primera")
+    codes = iter([str(existing["join_code"]), "M7K2Q9"])
+    monkeypatch.setattr(classrooms_module, "generate_join_code", lambda: next(codes))
+
+    response = client.post(
+        "/api/classrooms",
+        headers=teacher_headers,
+        json={"name": "Segunda"},
+    )
+
+    assert response.status_code == 201
+    assert response.json()["join_code"] == "M7K2Q9"
+
+
+def test_create_classroom_reports_exhausted_codes(
+    test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    client, _ = test_env
+    teacher_headers = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_headers)
+    existing = _create_classroom(client, teacher_headers, "Primera")
+    monkeypatch.setattr(
+        classrooms_module,
+        "generate_join_code",
+        lambda: str(existing["join_code"]),
+    )
+
+    response = client.post(
+        "/api/classrooms",
+        headers=teacher_headers,
+        json={"name": "Sin código"},
+    )
+
+    assert response.status_code == 409
+
+
+def test_patch_regenerate_retries_colliding_code(
+    test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    client, _ = test_env
+    teacher_headers = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_headers)
+    own = _create_classroom(client, teacher_headers, "Propia")
+    foreign = _create_classroom(client, teacher_headers, "Otra propia")
+    codes = iter([str(foreign["join_code"]), "Q8Z4K2"])
+    monkeypatch.setattr(classrooms_module, "generate_join_code", lambda: next(codes))
+
+    response = client.patch(
+        f"/api/classrooms/{own['id']}",
+        headers=teacher_headers,
+        json={"regenerate_code": True},
+    )
+
+    assert response.status_code == 200
+    assert response.json()["join_code"] == "Q8Z4K2"

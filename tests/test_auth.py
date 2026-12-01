@@ -95,15 +95,16 @@ def test_register_student(
         assert verify_password(PASSWORD, user.hashed_password) is True
 
 
-def test_register_teacher(
+def test_register_rejects_teacher_self_assignment(
     test_env: tuple[TestClient, sessionmaker[Session]],
 ) -> None:
-    client, _ = test_env
+    client, session_factory = test_env
 
     response = _register(client, email=TEACHER_EMAIL, role="teacher")
 
-    assert response.status_code == 201
-    assert response.json()["role"] == "teacher"
+    assert response.status_code == 422
+    with session_factory() as db:
+        assert db.scalar(select(User).where(User.email == TEACHER_EMAIL)) is None
 
 
 def test_register_duplicate_is_rejected(
