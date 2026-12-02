@@ -410,3 +410,38 @@ Implementación del componente de fin de partida (modal de éxito al completar e
 ---
 
 
+## Etapa: Integración de Packs Dinámicos y Rediseño de Acción Principal (v21 – v22)
+**Fecha:** 2 de diciembre de 2026
+
+### 1. Resumen Ejecutivo
+Se evolucionó la arquitectura de **CruciWord** para incorporar un sistema modular de **Packs de práctica** a demanda, permitiendo cargar bloques temáticos y minicrucigramas sin depender únicamente del esquema tradicional de niveles en base de datos. Adicionalmente, se optimizó la experiencia de usuario (UX) centralizando la acción de comprobación de respuestas en la interfaz principal.
+
+---
+
+### 2. Arquitectura e Implementación Técnica
+
+#### Backend y Seguridad (`v21`)
+* **Servicio de Packs (`app/services/pack_service.py`):** Implementación del descubrimiento determinista de manifiestos (`pack.json`) bajo `app/data/packs`, validación estricta de identificadores (`pack_id`, `block_id`, `mini_id`) contra *path traversal* y sanitización de cargas útiles (*payloads*) para eliminar los campos `answer` y `solutions` antes de enviarlos al cliente.
+* **Esquemas y API (`app/schemas/pack.py`, `app/api/routes/packs.py`):**
+  * `GET /api/packs`: Listado de manifiestos disponibles con resúmenes de bloques.
+  * `GET /api/packs/{pack_id}/blocks/{block_id}`: Detalle del bloque y minicrucigramas jugables sanitizados.
+  * `POST /api/packs/{pack_id}/blocks/{block_id}/minis/{mini_id}/check`: Validación de respuestas estrictamente del lado del servidor utilizando los archivos JSON crudos internos.
+* **Contenido Pedagógico:** Integración del primer paquete **A1 Starter Pack 1** compuesto por 4 bloques temáticos (*Daily life*, *Food and drinks*, *Animals and nature*, *People and school*) con 6 minicrucigramas cada uno (24 crucigramas en total).
+
+#### Frontend y Experiencia de Usuario (`v21` – `v22`)
+* **Selector Dual (`static/js/packSelector.js`, `templates/partials/game_demo.html`):** Incorporación de un conmutador de fuente (`Crucigrama del curso` vs. `Packs de práctica`) que alterna dinámicamente entre los controles de base de datos y los selectores de Pack, Bloque y Minicrucigrama.
+* **Modo Pack y Persistencia Local (`static/js/board.js`, `static/js/api.js`):** Normalización de minicrucigramas al motor de grilla existente (`grid-engine.js`), restauración automática de foco en la primera celda activa y registro de mejores marcas exclusivamente en `localStorage` para partidas de práctica.
+* **Prominencia de la Acción de Comprobación (`templates/partials/virtual_keyboard.html`, `static/css/themes.css`):** Se retiró el botón de verificación de la esquina del teclado virtual y se creó una barra de acciones principal y central (`.cw-check-bar` / `.cw-button--check`) ubicada entre las pistas y la grilla, mejorando la visibilidad y la retroalimentación inmediata.
+* **Caché Offline:** Actualización del Service Worker (`static/sw.js`) hasta la versión **`cruciword-static-v22`**, precargando los nuevos módulos y estilos.
+
+---
+
+### 3. Verificación y Control de Calidad
+* **Cobertura de Pruebas:** Creación de `tests/test_packs_api.py` y actualización de `tests/test_frontend.py`, `tests/test_grid_navigation.py` y `tests/test_stage4_matrix.py` para validar ausencia de filtración de soluciones, manejo de errores 404, orden del DOM y versión de caché.
+* **Resultados de Ejecución:** Suite completa aprobada (**316 tests pasados** en `pytest` y análisis estático limpio con `ruff`).
+* **Control de Versiones:** Cambios consolidados y publicados en la rama `main` del repositorio remoto en GitHub (`9b6d872..dd8175d`).
+
+
+---
+
+
