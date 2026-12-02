@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 from alembic.config import Config
-from sqlalchemy import JSON, UniqueConstraint, create_engine
+from sqlalchemy import UniqueConstraint, create_engine
 from sqlalchemy import inspect as sa_inspect
 
 import app.db.database as db_module
@@ -16,6 +16,7 @@ from models import (
     ClassroomStatus,
     Level,
     Puzzle,
+    PuzzleWord,
     User,
     UserProgress,
     UserRole,
@@ -30,6 +31,7 @@ EXPECTED_TABLES = {
     "student_classrooms",
     "words",
     "puzzles",
+    "puzzle_words",
     "user_progress",
     "word_lists",
     "word_list_words",
@@ -73,7 +75,28 @@ def test_expected_columns() -> None:
             "is_power",
             "sponsored_by",
         },
-        "puzzles": {"id", "theme", "level", "title", "grid_data", "classroom_id"},
+        "puzzles": {
+            "id",
+            "theme",
+            "level",
+            "title",
+            "rows",
+            "cols",
+            "classroom_id",
+        },
+        "puzzle_words": {
+            "id",
+            "puzzle_id",
+            "word_id",
+            "answer",
+            "clue_text",
+            "static_hint",
+            "audio_url",
+            "number",
+            "direction",
+            "row",
+            "col",
+        },
         "user_progress": {
             "id",
             "user_id",
@@ -109,6 +132,8 @@ def _ondelete(table_name: str, column_name: str) -> str | None:
 def test_foreign_keys_use_cascade() -> None:
     assert _ondelete("classrooms", "teacher_id") == "CASCADE"
     assert _ondelete("puzzles", "classroom_id") == "CASCADE"
+    assert _ondelete("puzzle_words", "puzzle_id") == "CASCADE"
+    assert _ondelete("puzzle_words", "word_id") == "SET NULL"
     assert _ondelete("student_classrooms", "student_id") == "CASCADE"
     assert _ondelete("student_classrooms", "classroom_id") == "CASCADE"
     assert _ondelete("user_progress", "user_id") == "CASCADE"
@@ -126,7 +151,10 @@ def test_relationships_are_configured() -> None:
     assert {"teacher", "students", "puzzles", "word_lists", "assigned_word_lists"} <= set(
         sa_inspect(Classroom).relationships.keys()
     )
-    assert {"classroom", "progress"} <= set(sa_inspect(Puzzle).relationships.keys())
+    assert {"classroom", "puzzle_words", "progress"} <= set(
+        sa_inspect(Puzzle).relationships.keys()
+    )
+    assert {"puzzle", "word"} <= set(sa_inspect(PuzzleWord).relationships.keys())
     assert {"user", "puzzle"} <= set(sa_inspect(UserProgress).relationships.keys())
     assert set(sa_inspect(Word).relationships.keys()) == {"word_lists"}
     assert {"teacher", "classroom", "words", "assigned_classrooms"} <= set(
@@ -134,12 +162,17 @@ def test_relationships_are_configured() -> None:
     )
 
 
-def test_json_column_and_progress_uniqueness() -> None:
-    assert isinstance(Puzzle.__table__.c.grid_data.type, JSON)
+def test_relational_grid_columns_and_progress_uniqueness() -> None:
+    assert {"rows", "cols"} <= set(Puzzle.__table__.c.keys())
     assert any(
         isinstance(constraint, UniqueConstraint)
         and set(constraint.columns.keys()) == {"user_id", "puzzle_id"}
         for constraint in UserProgress.__table__.constraints
+    )
+    assert any(
+        isinstance(constraint, UniqueConstraint)
+        and set(constraint.columns.keys()) == {"puzzle_id", "number", "direction"}
+        for constraint in PuzzleWord.__table__.constraints
     )
 
 

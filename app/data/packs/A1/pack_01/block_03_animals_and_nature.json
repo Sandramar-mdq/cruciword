@@ -1,0 +1,1574 @@
+{
+  "block_id": "A1-P01-B03",
+  "title": "Animals and nature",
+  "theme": "Nature",
+  "order": 3,
+  "description": "Familiar animals, plants, and weather.",
+  "level": "A1",
+  "minis": [
+    {
+      "mini_id": "A1-P01-B03-M01",
+      "title": "Animals and nature 1",
+      "level": "A1",
+      "theme": "Nature",
+      "grid_size": {
+        "rows": 7,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 1,
+          "col": 1,
+          "length": 5,
+          "answer": "HORSE",
+          "clue": "A large animal that people can ride.",
+          "example": "The horse runs fast.",
+          "source": "Oxford 3000",
+          "static_hint": "A large animal that people can ride."
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 4,
+          "length": 5,
+          "answer": "SNAKE",
+          "clue": "A long animal with no legs that moves on the ground.",
+          "example": "The snake is long.",
+          "source": "Oxford 3000",
+          "static_hint": "A long animal with no legs that moves on the ground."
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 3,
+          "col": 2,
+          "length": 4,
+          "answer": "BEAR",
+          "clue": "A big strong animal with thick fur.",
+          "example": "The bear sleeps in winter.",
+          "source": "Oxford 3000",
+          "static_hint": "A big strong animal with thick fur."
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "across",
+          "clue_text": "A large animal that people can ride.",
+          "static_hint": "A large animal that people can ride.",
+          "audio_url": null,
+          "length": 5
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "A long animal with no legs that moves on the ground.",
+          "static_hint": "A long animal with no legs that moves on the ground.",
+          "audio_url": null,
+          "length": 5
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "A big strong animal with thick fur.",
+          "static_hint": "A big strong animal with thick fur.",
+          "audio_url": null,
+          "length": 4
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_across",
+          "row": 1,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 1,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 3,
+          "col": 2,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_across": "HORSE",
+        "2_down": "SNAKE",
+        "3_across": "BEAR"
+      }
+    },
+    {
+      "mini_id": "A1-P01-B03-M02",
+      "title": "Animals and nature 2",
+      "level": "A1",
+      "theme": "Nature",
+      "grid_size": {
+        "rows": 7,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 5,
+          "length": 4,
+          "answer": "TREE",
+          "clue": "A tall plant with a trunk and leaves.",
+          "example": "The tree is very old.",
+          "source": "Oxford 3000",
+          "static_hint": "A tall plant with a trunk and leaves."
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 3,
+          "col": 2,
+          "length": 3,
+          "answer": "DOG",
+          "clue": "A friendly animal that often lives with people.",
+          "example": "My dog likes to run.",
+          "source": "Oxford 3000",
+          "static_hint": "A friendly animal that often lives with people."
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 1,
+          "length": 5,
+          "answer": "HORSE",
+          "clue": "A large animal that people can ride.",
+          "example": "The horse runs fast.",
+          "source": "Oxford 3000",
+          "static_hint": "A large animal that people can ride."
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "A tall plant with a trunk and leaves.",
+          "static_hint": "A tall plant with a trunk and leaves.",
+          "audio_url": null,
+          "length": 4
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "A friendly animal that often lives with people.",
+          "static_hint": "A friendly animal that often lives with people.",
+          "audio_url": null,
+          "length": 3
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "A large animal that people can ride.",
+          "static_hint": "A large animal that people can ride.",
+          "audio_url": null,
+          "length": 5
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 5,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 3,
+          "col": 2,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 4,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "TREE",
+        "2_down": "DOG",
+        "3_across": "HORSE"
+      }
+    },
+    {
+      "mini_id": "A1-P01-B03-M03",
+      "title": "Animals and nature 3",
+      "level": "A1",
+      "theme": "Nature",
+      "grid_size": {
+        "rows": 7,
+        "cols": 6
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 4,
+          "length": 4,
+          "answer": "FROG",
+          "clue": "A small green animal that jumps and lives near water.",
+          "example": "The frog jumps well.",
+          "source": "Oxford 3000",
+          "static_hint": "A small green animal that jumps and lives near water."
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 2,
+          "col": 1,
+          "length": 4,
+          "answer": "STAR",
+          "clue": "A small light that shines in the night sky.",
+          "example": "One star is very bright.",
+          "source": "Oxford 3000",
+          "static_hint": "A small light that shines in the night sky."
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 2,
+          "col": 2,
+          "length": 4,
+          "answer": "TREE",
+          "clue": "A tall plant with a trunk and leaves.",
+          "example": "The tree is very old.",
+          "source": "Oxford 3000",
+          "static_hint": "A tall plant with a trunk and leaves."
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "A small green animal that jumps and lives near water.",
+          "static_hint": "A small green animal that jumps and lives near water.",
+          "audio_url": null,
+          "length": 4
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "clue_text": "A small light that shines in the night sky.",
+          "static_hint": "A small light that shines in the night sky.",
+          "audio_url": null,
+          "length": 4
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "clue_text": "A tall plant with a trunk and leaves.",
+          "static_hint": "A tall plant with a trunk and leaves.",
+          "audio_url": null,
+          "length": 4
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_across",
+          "row": 2,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "3_down",
+          "row": 2,
+          "col": 2,
+          "direction": "down"
+        }
+      ],
+      "solutions": {
+        "1_down": "FROG",
+        "2_across": "STAR",
+        "3_down": "TREE"
+      }
+    },
+    {
+      "mini_id": "A1-P01-B03-M04",
+      "title": "Animals and nature 4",
+      "level": "A1",
+      "theme": "Nature",
+      "grid_size": {
+        "rows": 8,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 2,
+          "length": 4,
+          "answer": "WOLF",
+          "clue": "A wild animal like a dog that lives in groups.",
+          "example": "The wolf is in the forest.",
+          "source": "Oxford 3000",
+          "static_hint": "A wild animal like a dog that lives in groups."
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 2,
+          "col": 1,
+          "length": 5,
+          "answer": "HORSE",
+          "clue": "A large animal that people can ride.",
+          "example": "The horse runs fast.",
+          "source": "Oxford 3000",
+          "static_hint": "A large animal that people can ride."
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 2,
+          "col": 4,
+          "length": 5,
+          "answer": "SNAKE",
+          "clue": "A long animal with no legs that moves on the ground.",
+          "example": "The snake is long.",
+          "source": "Oxford 3000",
+          "static_hint": "A long animal with no legs that moves on the ground."
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "A wild animal like a dog that lives in groups.",
+          "static_hint": "A wild animal like a dog that lives in groups.",
+          "audio_url": null,
+          "length": 4
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "clue_text": "A large animal that people can ride.",
+          "static_hint": "A large animal that people can ride.",
+          "audio_url": null,
+          "length": 5
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "clue_text": "A long animal with no legs that moves on the ground.",
+          "static_hint": "A long animal with no legs that moves on the ground.",
+          "audio_url": null,
+          "length": 5
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 2,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_across",
+          "row": 2,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "3_down",
+          "row": 2,
+          "col": 4,
+          "direction": "down"
+        }
+      ],
+      "solutions": {
+        "1_down": "WOLF",
+        "2_across": "HORSE",
+        "3_down": "SNAKE"
+      }
+    },
+    {
+      "mini_id": "A1-P01-B03-M05",
+      "title": "Animals and nature 5",
+      "level": "A1",
+      "theme": "Nature",
+      "grid_size": {
+        "rows": 7,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 3,
+          "length": 4,
+          "answer": "STAR",
+          "clue": "A small light that shines in the night sky.",
+          "example": "One star is very bright.",
+          "source": "Oxford 3000",
+          "static_hint": "A small light that shines in the night sky."
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 5,
+          "length": 5,
+          "answer": "SHEEP",
+          "clue": "A farm animal with thick wool.",
+          "example": "The sheep is white.",
+          "source": "Oxford 3000",
+          "static_hint": "A farm animal with thick wool."
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 1,
+          "length": 5,
+          "answer": "HORSE",
+          "clue": "A large animal that people can ride.",
+          "example": "The horse runs fast.",
+          "source": "Oxford 3000",
+          "static_hint": "A large animal that people can ride."
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "A small light that shines in the night sky.",
+          "static_hint": "A small light that shines in the night sky.",
+          "audio_url": null,
+          "length": 4
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "A farm animal with thick wool.",
+          "static_hint": "A farm animal with thick wool.",
+          "audio_url": null,
+          "length": 5
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "A large animal that people can ride.",
+          "static_hint": "A large animal that people can ride.",
+          "audio_url": null,
+          "length": 5
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 3,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 1,
+          "col": 5,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 4,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "STAR",
+        "2_down": "SHEEP",
+        "3_across": "HORSE"
+      }
+    },
+    {
+      "mini_id": "A1-P01-B03-M06",
+      "title": "Animals and nature 6",
+      "level": "A1",
+      "theme": "Nature",
+      "grid_size": {
+        "rows": 8,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 2,
+          "length": 4,
+          "answer": "MOON",
+          "clue": "The bright object that shines in the night sky.",
+          "example": "The moon is full.",
+          "source": "Oxford 3000",
+          "static_hint": "The bright object that shines in the night sky."
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 1,
+          "length": 5,
+          "answer": "SNAKE",
+          "clue": "A long animal with no legs that moves on the ground.",
+          "example": "The snake is long.",
+          "source": "Oxford 3000",
+          "static_hint": "A long animal with no legs that moves on the ground."
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 4,
+          "col": 1,
+          "length": 3,
+          "answer": "SUN",
+          "clue": "The bright star that gives us light during the day.",
+          "example": "The sun is hot today.",
+          "source": "Oxford 3000",
+          "static_hint": "The bright star that gives us light during the day."
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "The bright object that shines in the night sky.",
+          "static_hint": "The bright object that shines in the night sky.",
+          "audio_url": null,
+          "length": 4
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "clue_text": "A long animal with no legs that moves on the ground.",
+          "static_hint": "A long animal with no legs that moves on the ground.",
+          "audio_url": null,
+          "length": 5
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "The bright star that gives us light during the day.",
+          "static_hint": "The bright star that gives us light during the day.",
+          "audio_url": null,
+          "length": 3
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 2,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_across",
+          "row": 4,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 4,
+          "col": 1,
+          "direction": "down"
+        }
+      ],
+      "solutions": {
+        "1_down": "MOON",
+        "2_across": "SNAKE",
+        "2_down": "SUN"
+      }
+    }
+  ]
+}

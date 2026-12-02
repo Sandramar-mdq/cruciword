@@ -8,7 +8,7 @@ from pydantic import ValidationError
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.schemas.classroom import ClassroomProgressResponse
-from models import Level, Puzzle, Word
+from models import Level, Puzzle, PuzzleDirection, PuzzleWord, Word
 
 TEACHER_EMAIL = "profe-progreso@example.com"
 OTHER_TEACHER_EMAIL = "otra-progreso@example.com"
@@ -61,25 +61,6 @@ def _create_classroom(
     return body
 
 
-def _grid_data() -> dict[str, object]:
-    return {
-        "grid_size": {"rows": 5, "cols": 5},
-        "blocked_cells": [],
-        "clues": [
-            {
-                "number": 1,
-                "direction": "across",
-                "clue_text": "Fruit",
-                "static_hint": "A red fruit",
-                "audio_url": None,
-                "length": 5,
-                "answer": "APPLE",
-            }
-        ],
-        "solutions": {"1_across": "APPLE"},
-    }
-
-
 def _seed_puzzle(
     session_factory: sessionmaker[Session],
     title: str,
@@ -90,8 +71,21 @@ def _seed_puzzle(
             title=title,
             theme="Día Soleado",
             level=Level.A1,
-            grid_data=_grid_data(),
+            rows=5,
+            cols=5,
             classroom_id=classroom_id,
+            puzzle_words=[
+                PuzzleWord(
+                    answer="APPLE",
+                    clue_text="Fruit",
+                    static_hint="A red fruit",
+                    audio_url=None,
+                    number=1,
+                    direction=PuzzleDirection.ACROSS,
+                    row=0,
+                    col=0,
+                )
+            ],
         )
         db.add(puzzle)
         db.commit()

@@ -19,6 +19,8 @@
 
   var state = {
     puzzleId: parseInt(board.getAttribute("data-puzzle-id"), 10) || 1,
+    mode: "puzzle",
+    packContext: null,
     detail: null,
     puzzles: [],
     completionPlayed: false,
@@ -172,6 +174,9 @@
   }
 
   function persistSummary(summary) {
+    if (state.mode === "pack") {
+      return Promise.resolve(null);
+    }
     var sync = window.CruciProgressSync;
     if (!sync || typeof sync.syncCompletion !== "function") {
       return Promise.resolve(null);
@@ -501,8 +506,21 @@
       setCheckStatus(neutralStatus);
       return Promise.resolve(null);
     }
-    return api()
-      .checkAnswers(state.puzzleId, answers)
+    var check;
+    if (state.mode === "pack" && state.packContext) {
+      if (typeof api().checkPackMini !== "function") {
+        return Promise.resolve(null);
+      }
+      check = api().checkPackMini(
+        state.packContext.packId,
+        state.packContext.blockId,
+        state.packContext.miniId,
+        answers
+      );
+    } else {
+      check = api().checkAnswers(state.puzzleId, answers);
+    }
+    return check
       .then(function (result) {
         applyCheck(result);
         return result;
@@ -533,7 +551,7 @@
     });
   }
 
-  function render(detail) {
+  function render(detail, options) {
     if (!grid || !detail || !detail.grid_size) {
       return;
     }
@@ -541,9 +559,13 @@
     if (!engine) {
       return;
     }
+    var config = options || {};
+    var isPack = !!detail.pack_context;
     var model = engine.buildGridModel(detail);
     state.detail = detail;
     state.puzzleId = detail.id;
+    state.mode = isPack ? "pack" : "puzzle";
+    state.packContext = isPack ? detail.pack_context : null;
     state.completionPlayed = false;
     state.summaryShown = false;
     state.activeClueKey = "";
@@ -565,6 +587,47 @@
     if (window.CruciKeyboard && typeof window.CruciKeyboard.refresh === "function") {
       window.CruciKeyboard.refresh();
     }
+    if (config.focusGrid) {
+      if (
+        window.CruciNavigation &&
+        typeof window.CruciNavigation.selectClue === "function" &&
+        state.activeClueKey
+      ) {
+        window.CruciNavigation.selectClue(state.activeClueKey);
+      } else if (
+        window.CruciKeyboard &&
+        typeof window.CruciKeyboard.focusCell === "function"
+      ) {
+        window.CruciKeyboard.focusCell(0);
+      }
+    }
+  }
+
+  function loadPackMini(mini, context) {
+    if (!mini || !mini.mini_id || !context) {
+      return null;
+    }
+    var packId = context.packId || context.pack_id;
+    var blockId = context.blockId || context.block_id;
+    if (!packId || !blockId) {
+      return null;
+    }
+    var detail = {
+      id: mini.mini_id,
+      title: mini.title || "Minicrucigrama",
+      cefr_level: mini.level || "A1",
+      grid_size: mini.grid_size,
+      blocked_cells: mini.blocked_cells || [],
+      clues: mini.clues || [],
+      placements: mini.placements || [],
+      pack_context: {
+        packId: String(packId),
+        blockId: String(blockId),
+        miniId: String(mini.mini_id)
+      }
+    };
+    render(detail, { focusGrid: true });
+    return detail;
   }
 
   function loadPuzzle(id) {
@@ -682,13 +745,24 @@
   window.CruciBoard = {
     getAnswers: getAnswers,
     getWord: getWord,
+    getPuzzleId: function () {
+      return state.puzzleId;
+    },
+    getMode: function () {
+      return state.mode;
+    },
+    getPackContext: function () {
+      return state.packContext ? Object.assign({}, state.packContext) : null;
+    },
     getHintCounts: function () {
       return Object.assign({}, state.hintsByWord);
     },
     buildSyncPayload: buildSyncPayload,
     setClue: setClue,
     applyProgress: applyProgress,
-    checkNow: checkNow
+    checkNow: checkNow,
+    loadPuzzle: loadPuzzle,
+    loadPackMini: loadPackMini
   };
 
   if (document.readyState === "loading") {

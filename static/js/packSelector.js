@@ -1,0 +1,248 @@
+(function () {
+  "use strict";
+
+  var board = document.querySelector("[data-demo-board]");
+  if (!board) {
+    return;
+  }
+
+  var sourceSelect = board.querySelector("[data-source-select]");
+  var packControls = board.querySelector("[data-pack-controls]");
+  var puzzleControls = board.querySelector("[data-puzzle-controls]");
+  var packSelect = board.querySelector("[data-pack-select]");
+  var blockSelect = board.querySelector("[data-block-select]");
+  var miniSelect = board.querySelector("[data-mini-select]");
+  var packStatus = board.querySelector("[data-pack-status]");
+  var puzzleSelect = board.querySelector("[data-puzzle-select]");
+
+  var state = {
+    packs: [],
+    packsLoaded: false,
+    block: null,
+    blockRequest: 0
+  };
+
+  function api() {
+    return window.CruciApi;
+  }
+
+  function setStatus(message, kind) {
+    if (!packStatus) {
+      return;
+    }
+    packStatus.className = "cw-feedback" + (kind ? " cw-feedback--" + kind : "");
+    packStatus.textContent = message;
+  }
+
+  function setVisible(element, visible) {
+    if (element) {
+      element.hidden = !visible;
+    }
+  }
+
+  function findById(items, field, value) {
+    for (var index = 0; index < items.length; index += 1) {
+      if (String(items[index][field]) === String(value)) {
+        return items[index];
+      }
+    }
+    return null;
+  }
+
+  function fillSelect(select, items, field, label, previous) {
+    if (!select) {
+      return null;
+    }
+    var list = Array.isArray(items) ? items : [];
+    select.innerHTML = "";
+    if (!list.length) {
+      return null;
+    }
+    list.forEach(function (item) {
+      var option = document.createElement("option");
+      option.value = String(item[field]);
+      option.textContent = label(item);
+      select.appendChild(option);
+    });
+    var selected = list.some(function (item) {
+      return String(item[field]) === String(previous);
+    })
+      ? String(previous)
+      : String(list[0][field]);
+    select.value = selected;
+    return selected;
+  }
+
+  function currentPack() {
+    if (!packSelect) {
+      return null;
+    }
+    return findById(state.packs, "pack_id", packSelect.value);
+  }
+
+  function showMini(miniId) {
+    if (!state.block || !window.CruciBoard || typeof window.CruciBoard.loadPackMini !== "function") {
+      return null;
+    }
+    var mini = findById(state.block.minis || [], "mini_id", miniId);
+    if (!mini) {
+      return null;
+    }
+    var detail = window.CruciBoard.loadPackMini(mini, {
+      packId: state.block.pack_id,
+      blockId: state.block.block_id
+    });
+    setStatus("Minicrucigrama listo. Escribe a tu ritmo.", "");
+    return detail;
+  }
+
+  function fetchBlock(packId, blockId, preferredMiniId) {
+    var client = api();
+    if (!client || typeof client.getPackBlock !== "function") {
+      setStatus("Los packs no están disponibles ahora; sigue con tu crucigrama.", "review");
+      return Promise.resolve(null);
+    }
+    var request = state.blockRequest + 1;
+    state.blockRequest = request;
+    setStatus("Cargando bloque...", "");
+    return client
+      .getPackBlock(packId, blockId)
+      .then(function (block) {
+        if (request !== state.blockRequest || !block) {
+          return null;
+        }
+        state.block = block;
+        var miniId = fillSelect(
+          miniSelect,
+          block.minis || [],
+          "mini_id",
+          function (mini) {
+            return mini.title + " · " + String((mini.clues || []).length) + " palabras";
+          },
+          preferredMiniId || (miniSelect ? miniSelect.value : "")
+        );
+        if (!miniId) {
+          setStatus("Este bloque todavía no tiene minis disponibles.", "review");
+          return null;
+        }
+        return showMini(miniId);
+      })
+      .catch(function () {
+        if (request === state.blockRequest) {
+          setStatus("No pudimos cargar el bloque; elige otro o sigue con tu crucigrama.", "review");
+        }
+        return null;
+      });
+  }
+
+  function selectPack(packId, preferredBlockId, preferredMiniId) {
+    var pack = findById(state.packs, "pack_id", packId);
+    if (!pack) {
+      return Promise.resolve(null);
+    }
+    var blockId = fillSelect(
+      blockSelect,
+      pack.blocks || [],
+      "block_id",
+      function (block) {
+        return block.title + " · " + String(block.mini_count) + " minis";
+      },
+      preferredBlockId || (blockSelect ? blockSelect.value : "")
+    );
+    if (!blockId) {
+      state.block = null;
+      if (miniSelect) {
+        miniSelect.innerHTML = "";
+      }
+      setStatus("Este pack todavía no tiene bloques disponibles.", "review");
+      return Promise.resolve(null);
+    }
+    return fetchBlock(pack.pack_id, blockId, preferredMiniId);
+  }
+
+  function loadPacks() {
+    var client = api();
+    if (!client || typeof client.listPacks !== "function") {
+      setStatus("Los packs no están disponibles ahora; sigue con tu crucigrama.", "review");
+      return Promise.resolve(null);
+    }
+    if (state.packsLoaded) {
+      return selectPack(packSelect ? packSelect.value : "");
+    }
+    setStatus("Cargando packs...", "");
+    return client
+      .listPacks()
+      .then(function (packs) {
+        state.packs = Array.isArray(packs) ? packs : [];
+        state.packsLoaded = state.packs.length > 0;
+        if (!state.packs.length) {
+          setStatus("Todavía no hay packs disponibles.", "review");
+          return null;
+        }
+        var packId = fillSelect(
+          packSelect,
+          state.packs,
+          "pack_id",
+          function (pack) {
+            return pack.title + " · " + pack.level;
+          },
+          packSelect ? packSelect.value : ""
+        );
+        return selectPack(packId);
+      })
+      .catch(function () {
+        setStatus("No pudimos cargar los packs; sigue con tu crucigrama.", "review");
+        return null;
+      });
+  }
+
+  function showPuzzles() {
+    if (!window.CruciBoard || typeof window.CruciBoard.loadPuzzle !== "function") {
+      return Promise.resolve(null);
+    }
+    var puzzleId = puzzleSelect ? puzzleSelect.value : "1";
+    setStatus("", "");
+    return window.CruciBoard.loadPuzzle(puzzleId);
+  }
+
+  function setSource(source) {
+    var packsMode = source === "packs";
+    setVisible(packControls, packsMode);
+    setVisible(puzzleControls, !packsMode);
+    if (packsMode) {
+      return loadPacks();
+    }
+    return showPuzzles();
+  }
+
+  function wire() {
+    if (sourceSelect) {
+      sourceSelect.addEventListener("change", function () {
+        setSource(sourceSelect.value);
+      });
+    }
+    if (packSelect) {
+      packSelect.addEventListener("change", function () {
+        selectPack(packSelect.value);
+      });
+    }
+    if (blockSelect) {
+      blockSelect.addEventListener("change", function () {
+        var pack = currentPack();
+        if (pack) {
+          fetchBlock(pack.pack_id, blockSelect.value);
+        }
+      });
+    }
+    if (miniSelect) {
+      miniSelect.addEventListener("change", function () {
+        showMini(miniSelect.value);
+      });
+    }
+  }
+
+  wire();
+  if (sourceSelect && sourceSelect.value === "packs") {
+    setSource("packs");
+  }
+}());

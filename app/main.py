@@ -2,15 +2,22 @@ from __future__ import annotations
 
 import mimetypes
 from pathlib import Path
+from typing import Annotated
 
-from fastapi import FastAPI, Request
+from fastapi import Depends, FastAPI, Request
 from fastapi.responses import FileResponse, HTMLResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+from sqlalchemy import select
+from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.orm import Session
 
-from app.api.routes import admin, auth, classrooms, puzzles, users, word_lists
+from app.api.routes import admin, auth, classrooms, packs, puzzles, users, word_lists
 from app.core.themes import DEFAULT_THEME, THEMES
-from app.data.grids import GRID_SPECS, build_grid_data
+from app.db.database import get_db
+from app.db.seed import SEED_PUZZLES
+from app.services.grid_service import GridEntry, build_grid_data, puzzle_grid_data
+from models import Level, Puzzle
 
 BASE_DIR = Path(__file__).resolve().parents[1]
 STATIC_DIR = BASE_DIR / "static"
@@ -27,6 +34,7 @@ app.include_router(auth.router, prefix="/api/auth", tags=["auth"])
 app.include_router(admin.router, prefix="/api/admin", tags=["admin"])
 app.include_router(users.router, prefix="/api/users", tags=["users"])
 app.include_router(puzzles.router, prefix="/api/puzzles", tags=["puzzles"])
+app.include_router(packs.router, prefix="/api/packs", tags=["packs"])
 app.include_router(classrooms.router, prefix="/api/classrooms", tags=["classrooms"])
 app.include_router(word_lists.router, prefix="/api", tags=["word-lists"])
 
@@ -40,14 +48,53 @@ async def service_worker() -> Response:
     )
 
 
+def _seed_preview_grid() -> dict[str, object]:
+    """Construye la portada con la primera grilla semilla cuando no hay datos."""
+    preview = SEED_PUZZLES[0]
+    ordered = sorted(preview.words, key=lambda word: (word.row, word.col))
+    entries = [
+        GridEntry(
+            answer=word.word,
+            clue_text=word.clue_text,
+            static_hint=word.static_hint,
+            audio_url=None,
+            number=number,
+            direction=word.direction.value,
+            row=word.row,
+            col=word.col,
+        )
+        for number, word in enumerate(ordered, start=1)
+    ]
+    return {**build_grid_data(preview.rows, preview.cols, entries), "puzzle_id": 1}
+
+
+def _preview_grid(db: Session) -> dict[str, object]:
+    """Carga la primera grilla A1 disponible y usa la semilla como respaldo."""
+    try:
+        puzzle = db.scalar(
+            select(Puzzle)
+            .where(Puzzle.level == Level.A1)
+            .order_by(Puzzle.id)
+            .limit(1)
+        )
+        if puzzle is not None:
+            return {**puzzle_grid_data(puzzle), "puzzle_id": puzzle.id}
+    except (SQLAlchemyError, ValueError):
+        db.rollback()
+    return _seed_preview_grid()
+
+
 @app.get("/", response_class=HTMLResponse, include_in_schema=False)
-async def index(request: Request) -> Response:
+async def index(
+    request: Request,
+    db: Annotated[Session, Depends(get_db)],
+) -> Response:
     return templates.TemplateResponse(
         request=request,
         name="index.html",
         context={
             "themes": THEMES,
             "default_theme": DEFAULT_THEME,
-            "preview_grid": build_grid_data(GRID_SPECS[0]),
+            "preview_grid": _preview_grid(db),
         },
     )

@@ -4,7 +4,12 @@ from typing import Any
 
 from fastapi.testclient import TestClient
 from test_frontend import _contrast, _token
-from test_grid_navigation import crossing_puzzle, gapped_puzzle, run_navigation
+from test_grid_navigation import (
+    a1_crossing_puzzle,
+    crossing_puzzle,
+    gapped_puzzle,
+    run_navigation,
+)
 from test_instant_check import run_check
 from test_virtual_keyboard import run_keyboard
 
@@ -72,6 +77,54 @@ def test_matrix_intersection_and_direction_toggle() -> None:
         ("1_across", "horizontal"),
     ]
     assert positions(result["states"]) == [(0, 0), (0, 0), (0, 0)]
+
+
+def test_matrix_a1_crossing_preserves_sequential_vectors() -> None:
+    apple_then_cat = run_navigation(
+        a1_crossing_puzzle(),
+        [
+            {"type": "selectClue", "key": "4_across"},
+            {"type": "write", "letter": "A"},
+            {"type": "write", "letter": "P"},
+            {"type": "write", "letter": "P"},
+            {"type": "write", "letter": "L"},
+            {"type": "write", "letter": "E"},
+            {"type": "selectClue", "key": "3_down"},
+            {"type": "write", "letter": "C"},
+            {"type": "write", "letter": "A"},
+            {"type": "write", "letter": "T"},
+        ],
+    )
+    cat_then_apple = run_navigation(
+        a1_crossing_puzzle(),
+        [
+            {"type": "selectClue", "key": "3_down"},
+            {"type": "write", "letter": "C"},
+            {"type": "write", "letter": "A"},
+            {"type": "write", "letter": "T"},
+            {"type": "selectClue", "key": "4_across"},
+            {"type": "write", "letter": "A"},
+            {"type": "write", "letter": "P"},
+            {"type": "write", "letter": "P"},
+            {"type": "write", "letter": "L"},
+            {"type": "write", "letter": "E"},
+        ],
+    )
+
+    assert positions(apple_then_cat["states"][7:]) == [
+        (2, 0),
+        (3, 0),
+        (3, 0),
+    ]
+    assert positions(cat_then_apple["states"][1:4]) == [
+        (2, 0),
+        (3, 0),
+        (3, 0),
+    ]
+    assert apple_then_cat["answers"]["3_down"] == "CAT"
+    assert apple_then_cat["answers"]["4_across"] == "APPLE"
+    assert cat_then_apple["answers"]["3_down"] == "CAT"
+    assert cat_then_apple["answers"]["4_across"] == "APPLE"
 
 
 def test_matrix_grid_edges_and_blocked_cells() -> None:
@@ -159,20 +212,22 @@ def test_matrix_feedback_states_are_aaa_and_not_red() -> None:
         assert red not in feedback.lower()
 
 
-def test_stage4_smoke_assets_and_exposed_apis() -> None:
+def test_stage4_smoke_assets_and_exposed_apis(
+    test_env: tuple[TestClient, object],
+) -> None:
     modules = ("grid-engine.js", "board.js", "navigation.js", "keyboard.js")
+    client, _ = test_env
 
-    with TestClient(app) as client:
-        html = client.get("/").text
-        css = client.get("/static/css/themes.css").text
-        service_worker = client.get("/static/sw.js").text
-        scripts = {name: client.get("/static/js/" + name).text for name in modules}
+    html = client.get("/").text
+    css = client.get("/static/css/themes.css").text
+    service_worker = client.get("/static/sw.js").text
+    scripts = {name: client.get("/static/js/" + name).text for name in modules}
 
-        assert client.get("/").status_code == 200
-        assert client.get("/static/css/themes.css").status_code == 200
-        assert client.get("/static/sw.js").status_code == 200
-        for name in modules:
-            assert client.get("/static/js/" + name).status_code == 200
+    assert client.get("/").status_code == 200
+    assert client.get("/static/css/themes.css").status_code == 200
+    assert client.get("/static/sw.js").status_code == 200
+    for name in modules:
+        assert client.get("/static/js/" + name).status_code == 200
 
     for name in modules:
         assert 'src="/static/js/' + name + '"' in html
@@ -180,7 +235,7 @@ def test_stage4_smoke_assets_and_exposed_apis() -> None:
     assert html.index('src="/static/js/board.js"') < html.index('src="/static/js/navigation.js"')
     assert html.index('src="/static/js/navigation.js"') < html.index('src="/static/js/keyboard.js"')
 
-    assert "cruciword-static-v13" in service_worker
+    assert "cruciword-static-v22" in service_worker
     for name in modules:
         assert "/static/js/" + name in service_worker
 

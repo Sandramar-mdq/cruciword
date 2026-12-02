@@ -1,0 +1,45 @@
+{
+  "pack_id": "A1-P01",
+  "level": "A1",
+  "title": "A1 Starter Pack 1",
+  "version": 1,
+  "seed": 2026,
+  "blocks": [
+    {
+      "block_id": "A1-P01-B01",
+      "title": "Daily life",
+      "theme": "Daily life",
+      "order": 1,
+      "description": "Everyday objects and rooms at home.",
+      "file": "block_01_daily_life.json",
+      "mini_count": 6
+    },
+    {
+      "block_id": "A1-P01-B02",
+      "title": "Food and drinks",
+      "theme": "Food",
+      "order": 2,
+      "description": "Common foods and drinks for beginners.",
+      "file": "block_02_food_and_drinks.json",
+      "mini_count": 6
+    },
+    {
+      "block_id": "A1-P01-B03",
+      "title": "Animals and nature",
+      "theme": "Nature",
+      "order": 3,
+      "description": "Familiar animals, plants, and weather.",
+      "file": "block_03_animals_and_nature.json",
+      "mini_count": 6
+    },
+    {
+      "block_id": "A1-P01-B04",
+      "title": "People and school",
+      "theme": "School",
+      "order": 4,
+      "description": "People, school objects, and classroom words.",
+      "file": "block_04_people_and_school.json",
+      "mini_count": 6
+    }
+  ]
+}

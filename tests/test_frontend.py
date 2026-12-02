@@ -6,15 +6,13 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from app.main import app
-
 STATIC_DIR = Path(__file__).resolve().parents[1] / "static"
 
 
 @pytest.fixture
-def client() -> TestClient:
-    with TestClient(app) as test_client:
-        yield test_client
+def client(test_env: tuple[TestClient, object]) -> TestClient:
+    test_client, _ = test_env
+    return test_client
 
 
 def test_root_serves_modular_layout(client: TestClient) -> None:
@@ -43,6 +41,7 @@ def test_root_serves_modular_layout(client: TestClient) -> None:
         "/static/js/audio.js",
         "/static/js/board.js",
         "/static/js/keyboard.js",
+        "/static/js/packSelector.js",
     ):
         assert path in html
     assert html.index('src="/static/js/storage.js"') < html.index(
@@ -68,6 +67,12 @@ def test_root_serves_modular_layout(client: TestClient) -> None:
     )
     assert html.index('src="/static/js/postGameSummary.js"') < html.index(
         'src="/static/js/board.js"'
+    )
+    assert html.index('src="/static/js/keyboard.js"') < html.index(
+        'src="/static/js/packSelector.js"'
+    )
+    assert html.index('src="/static/js/packSelector.js"') < html.index(
+        'src="/static/js/app.js"'
     )
 
 
@@ -111,6 +116,7 @@ def test_manifest_metadata_and_icons(client: TestClient) -> None:
         ("/static/js/postGameSummary.js", "data-summary-replay"),
         ("/static/js/board.js", "cruciword:boardchange"),
         ("/static/js/keyboard.js", "data-key-action"),
+        ("/static/js/packSelector.js", "data-pack-select"),
         ("/static/js/app.js", "serviceWorker"),
         ("/static/sw.js", "CACHE_NAME"),
         ("/static/icons/icon.svg", "<svg"),
@@ -187,11 +193,18 @@ def test_layout_exposes_keyboard_clue_audio_and_auth_controls(
     assert html.count('inputmode="none"') == 2
     for glyph in ("⌫", "⇄", "✓"):
         assert glyph in html
-    assert html.count('data-cell-index="') == 7
-    assert html.count('class="cw-cell cw-cell--blocked"') == 18
+    assert html.count('data-cell-index="') == 16
+    assert html.count('class="cw-cell cw-cell--blocked"') == 9
     assert "data-demo-board" in html
     assert "data-board-grid" in html
     assert "data-level-select" in html
+    assert "data-source-select" in html
+    assert "data-pack-controls" in html
+    assert "data-pack-select" in html
+    assert "data-block-select" in html
+    assert "data-mini-select" in html
+    assert "data-pack-status" in html
+    assert "data-puzzle-controls" in html
     assert "data-clue-list" in html
     assert "data-check-status" in html
     assert "Escribe y pulsa ✓ cuando quieras ver tu avance." in html
@@ -199,9 +212,9 @@ def test_layout_exposes_keyboard_clue_audio_and_auth_controls(
     assert "data-clue-text=" in html
     assert "data-clue-definition=" in html
     assert "data-clue-example=" in html
-    assert 'data-clue-audio-text="A small animal that often lives with people. pet that meows"' in html
+    assert 'data-clue-audio-text="A small container with a handle that you drink from. drinking container"' in html
     assert "Ejemplo:" in html
-    assert "pet that meows" in html
+    assert "drinking container" in html
     assert "definición y ejemplo en inglés" in html
     assert "Escuchar la definición y el ejemplo en voz alta" in html
     assert len(re.findall(r"data-clue-audio(?![-\w])", html)) == 1
@@ -274,6 +287,25 @@ def test_css_keyboard_is_touch_friendly_and_fluid(client: TestClient) -> None:
     assert "[hidden]" in css
 
 
+def test_check_button_is_central_and_prominent(client: TestClient) -> None:
+    html = client.get("/").text
+    css = client.get("/static/css/themes.css").text
+
+    assert html.count('data-key-action="check"') == 1
+    assert "data-check-bar" in html
+    assert "COMPROBAR MIS RESPUESTAS" in html
+    assert 'aria-describedby="cw-check-status"' in html
+    assert html.index("data-clue-list") < html.index("data-check-bar")
+    assert html.index("data-check-bar") < html.index("data-board-grid")
+    assert html.index("data-check-bar") < html.index("data-check-status")
+    assert "cw-key--check" not in html
+    assert ".cw-check-bar {" in css
+    assert ".cw-button--check {" in css
+    assert "min-height: 64px;" in css
+    assert ".cw-check-button__glyph" in css
+    assert ".cw-check-bar .cw-feedback" in css
+
+
 def test_storage_keeps_session_audio_and_sync_queue(client: TestClient) -> None:
     script = client.get("/static/js/storage.js").text
 
@@ -317,7 +349,12 @@ def test_api_client_uses_only_current_backend_endpoints(client: TestClient) -> N
     assert "cruciword:authchange" in script
     assert '"/api/puzzles/" + puzzleId + "/progress"' in script
     assert '"/api/puzzles/" + id + "/check"' in script
+    assert '"/api/packs"' in script
     assert "loadPuzzles: loadPuzzles" in script
+    assert "listPacks: listPacks" in script
+    assert "getPackBlock: getPackBlock" in script
+    assert "checkPackMini: checkPackMini" in script
+    assert "localOnly" in script
     assert "power_mode_used: false" in script
     assert "navigator.onLine" in script
     assert "flushQueue" in script
@@ -405,6 +442,21 @@ def test_keyboard_supports_touch_and_physical_input(client: TestClient) -> None:
     assert 'document.querySelector("[data-summary-dialog][open]")' in script
 
 
+def test_pack_selector_loads_blocks_and_minis_on_demand(client: TestClient) -> None:
+    script = client.get("/static/js/packSelector.js").text
+
+    assert "data-source-select" in script
+    assert "data-pack-controls" in script
+    assert "data-puzzle-controls" in script
+    assert "listPacks" in script
+    assert "getPackBlock" in script
+    assert "loadPackMini" in script
+    assert "blockRequest" in script
+    assert "state.packsLoaded" in script
+    assert "hidden" in script
+    assert "navigator.onLine" not in script
+
+
 def test_audio_uses_local_speech_service_only(client: TestClient) -> None:
     script = client.get("/static/js/audio.js").text
     service = client.get("/static/js/localSpeechService.js").text
@@ -442,7 +494,7 @@ def test_ambient_sound_control_is_accessible_and_local(client: TestClient) -> No
 def test_service_worker_precaches_new_frontend_modules(client: TestClient) -> None:
     script = client.get("/static/sw.js").text
 
-    assert "cruciword-static-v13" in script
+    assert "cruciword-static-v22" in script
     for path in (
         "api.js",
         "classroomPanel.js",
@@ -457,6 +509,7 @@ def test_service_worker_precaches_new_frontend_modules(client: TestClient) -> No
         "board.js",
         "navigation.js",
         "keyboard.js",
+        "packSelector.js",
     ):
         assert f"/static/js/{path}" in script
 
@@ -470,7 +523,7 @@ def test_service_worker_is_served_at_root_with_allowed_scope(
     assert script.status_code == 200
     assert script.headers["service-worker-allowed"] == "/"
     assert script.headers["content-type"].startswith("application/javascript")
-    assert "cruciword-static-v13" in script.text
+    assert "cruciword-static-v22" in script.text
     assert '.register("/sw.js", { scope: "/" })' in app
 
 
@@ -491,6 +544,7 @@ def test_no_external_runtime_sources(client: TestClient) -> None:
         "/static/js/postGameSummary.js",
         "/static/js/board.js",
         "/static/js/keyboard.js",
+        "/static/js/packSelector.js",
         "/static/js/app.js",
         "/static/sw.js",
         "/static/manifest.json",
@@ -507,7 +561,8 @@ def test_level_selector_and_dynamic_board_are_rendered(client: TestClient) -> No
         assert f'value="{level}"' in html
     assert "--cw-grid-cols: 5" in html
     assert 'data-focus-clue="1_down"' in html
-    assert 'data-focus-clue="2_across"' in html
+    assert 'data-focus-clue="2_down"' in html
+    assert 'data-focus-clue="5_across"' in html
     assert "Tu mejor marca" in html
 
 
@@ -525,6 +580,10 @@ def test_board_client_uses_check_and_letter_feedback(client: TestClient) -> None
     assert "saveProgress" in script
     assert "getAnswers: getAnswers" in script
     assert "loadPuzzle" in script
+    assert "loadPackMini" in script
+    assert "checkPackMini" in script
+    assert "getPuzzleId" in script
+    assert "packContext" in script
     assert "showSummaryIfNeeded" in script
     assert "registerHintUse" in script
     assert "startedAt" in script

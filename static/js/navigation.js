@@ -25,9 +25,22 @@
     );
   }
 
+  function coordinate(value) {
+    if (value === null || value === undefined || value === "") {
+      return null;
+    }
+    var numeric = Number(value);
+    if (!isFinite(numeric) || !Number.isInteger(numeric) || numeric < 0) {
+      return null;
+    }
+    return numeric;
+  }
+
   function describe(cell, value) {
-    var row = parseInt(cell.getAttribute("data-row"), 10) + 1;
-    var col = parseInt(cell.getAttribute("data-col"), 10) + 1;
+    var rawRow = coordinate(cell.getAttribute("data-row"));
+    var rawCol = coordinate(cell.getAttribute("data-col"));
+    var row = rawRow === null ? "?" : rawRow + 1;
+    var col = rawCol === null ? "?" : rawCol + 1;
     var label = "Fila " + row + ", columna " + col;
     var number = cell.getAttribute("data-clue-number");
     if (number) {
@@ -79,8 +92,13 @@
     var rows = 0;
     var cols = 0;
     list("[data-row][data-col]").forEach(function (cell) {
-      rows = Math.max(rows, parseInt(cell.getAttribute("data-row"), 10) + 1);
-      cols = Math.max(cols, parseInt(cell.getAttribute("data-col"), 10) + 1);
+      var row = coordinate(cell.getAttribute("data-row"));
+      var col = coordinate(cell.getAttribute("data-col"));
+      if (row === null || col === null) {
+        return;
+      }
+      rows = Math.max(rows, row + 1);
+      cols = Math.max(cols, col + 1);
     });
     return { rows: rows, cols: cols };
   }
@@ -88,8 +106,11 @@
   function modelFromDom() {
     var byKey = {};
     list("[data-cell-index]").forEach(function (cell) {
-      var row = parseInt(cell.getAttribute("data-row"), 10);
-      var col = parseInt(cell.getAttribute("data-col"), 10);
+      var row = coordinate(cell.getAttribute("data-row"));
+      var col = coordinate(cell.getAttribute("data-col"));
+      if (row === null || col === null) {
+        return;
+      }
       var keys = (cell.getAttribute("data-clue-keys") || "").split(/\s+/);
       keys.forEach(function (key) {
         if (!key) {
@@ -220,11 +241,12 @@
     if (!navigator || !cell) {
       return null;
     }
-    var state = navigator.selectCell(
-      parseInt(cell.getAttribute("data-row"), 10),
-      parseInt(cell.getAttribute("data-col"), 10),
-      { toggle: true }
-    );
+    var row = coordinate(cell.getAttribute("data-row"));
+    var col = coordinate(cell.getAttribute("data-col"));
+    if (row === null || col === null) {
+      return null;
+    }
+    var state = navigator.selectCell(row, col, { toggle: true });
     applyState(state, true);
     return state;
   }
@@ -276,11 +298,15 @@
     if (cell) {
       writeLetterToCell(cell, result.written.letter);
     }
-    applyState(result.state, false);
+    applyState(result.state, true);
     notify();
     if (status) {
       status.textContent =
-        "Letra " + result.written.letter + " escrita. Sigue cuando quieras.";
+        "Letra " +
+        result.written.letter +
+        " escrita en " +
+        (result.state.direction === "horizontal" ? "horizontal" : "vertical") +
+        ". Sigue cuando quieras.";
     }
     return result;
   }
@@ -299,7 +325,7 @@
         writeLetterToCell(cell, "");
       }
     }
-    applyState(result.state, false);
+    applyState(result.state, true);
     if (result.changed) {
       notify();
       if (status) {
@@ -333,6 +359,9 @@
 
   grid.addEventListener("click", function (event) {
     var target = event.target;
+    if (target && target.nodeType === 3) {
+      target = target.parentElement;
+    }
     if (!target || typeof target.closest !== "function") {
       return;
     }

@@ -311,12 +311,58 @@
     });
   }
 
+  function listPacks() {
+    return request("/api/packs", { auth: false }).then(function (result) {
+      return Array.isArray(result.data) ? result.data : [];
+    });
+  }
+
+  function packBlockPath(packId, blockId) {
+    if (!packId || !blockId) {
+      return null;
+    }
+    return (
+      "/api/packs/" +
+      encodeURIComponent(String(packId)) +
+      "/blocks/" +
+      encodeURIComponent(String(blockId))
+    );
+  }
+
+  function getPackBlock(packId, blockId) {
+    var path = packBlockPath(packId, blockId);
+    if (!path) {
+      return Promise.resolve(null);
+    }
+    return request(path, { auth: false }).then(function (result) {
+      return result.data;
+    });
+  }
+
+  function checkPackMini(packId, blockId, miniId, answers) {
+    var path = packBlockPath(packId, blockId);
+    if (!path || !miniId || !navigator.onLine) {
+      return Promise.resolve(null);
+    }
+    return request(
+      path + "/minis/" + encodeURIComponent(String(miniId)) + "/check",
+      {
+        method: "POST",
+        body: { answers: answers || {} },
+        auth: false
+      }
+    ).then(function (result) {
+      return result.data;
+    });
+  }
+
   function submitProgress(puzzleId, letters, answers) {
-    var id = parseInt(puzzleId, 10);
-    if (!isFinite(id) || id <= 0) {
+    if (!puzzleId) {
       return Promise.resolve({ queued: false, error: "Crucigrama no válido." });
     }
 
+    var id = parseInt(puzzleId, 10);
+    var localOnly = !isFinite(id) || id <= 0;
     var word = String(letters || "")
       .toUpperCase()
       .replace(/[^A-Z]/g, "");
@@ -324,7 +370,12 @@
     var payload = { answers: finalAnswers, power_mode_used: false, hints_used: 0 };
 
     if (store()) {
-      store().saveProgress(String(id), { answers: finalAnswers, synced: false });
+      store().saveProgress(String(puzzleId), { answers: finalAnswers, synced: false });
+    }
+
+    if (localOnly) {
+      syncStatus("Progreso de práctica guardado en este dispositivo.");
+      return Promise.resolve({ queued: false, localOnly: true });
     }
 
     var sync = window.CruciProgressSync;
@@ -524,10 +575,16 @@
     if (save) {
       save.addEventListener("click", function () {
         var select = document.querySelector("[data-puzzle-select]");
-        var puzzleId = select ? select.value : "1";
+        var board = window.CruciBoard;
+        var puzzleId =
+          board && typeof board.getPuzzleId === "function"
+            ? board.getPuzzleId()
+            : select
+              ? select.value
+              : "1";
         var word = window.CruciKeyboard ? window.CruciKeyboard.getWord() : "";
-        var answers = window.CruciBoard
-          ? window.CruciBoard.getAnswers()
+        var answers = board
+          ? board.getAnswers()
           : { "1_across": word };
         submitProgress(puzzleId, word, answers);
       });
@@ -562,6 +619,9 @@
     listClassroomPuzzles: listClassroomPuzzles,
     getClassroomProgress: getClassroomProgress,
     checkAnswers: checkAnswers,
+    listPacks: listPacks,
+    getPackBlock: getPackBlock,
+    checkPackMini: checkPackMini,
     submitProgress: submitProgress,
     loadPuzzles: loadPuzzles,
     flushQueue: flushQueue,

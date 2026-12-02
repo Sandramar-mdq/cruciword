@@ -7,9 +7,9 @@ from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
 from app.core.security import hash_password, verify_password
-from app.data.grids import GRID_SPECS, build_grid_data
+from app.data.grids import GRID_SPECS
 from app.db.database import SessionLocal
-from models import Level, Puzzle, User, UserRole, Word
+from models import Level, Puzzle, PuzzleDirection, PuzzleWord, User, UserRole, Word
 
 
 @dataclass(frozen=True)
@@ -24,11 +24,23 @@ class SeedWord:
 
 
 @dataclass(frozen=True)
+class SeedPuzzleWord:
+    word: str
+    clue_text: str
+    static_hint: str
+    row: int
+    col: int
+    direction: PuzzleDirection
+
+
+@dataclass(frozen=True)
 class SeedPuzzle:
     title: str
     theme: str
     level: Level
-    grid_data: dict[str, object]
+    rows: int
+    cols: int
+    words: tuple[SeedPuzzleWord, ...]
 
 
 @dataclass(frozen=True)
@@ -45,6 +57,9 @@ SEED_WORDS: tuple[SeedWord, ...] = (
     SeedWord("SUN", "sol", Level.A1, "Nature", "The bright star that gives light during the day.", "daylight star"),
     SeedWord("WATER", "agua", Level.A1, "Daily life", "A clear liquid people drink.", "clear drink"),
     SeedWord("CAT", "gato", Level.A1, "Animals", "A small animal that often lives with people.", "pet that meows"),
+    SeedWord("BREAD", "pan", Level.A1, "Food", "A food made from flour and baked in an oven.", "loaf food"),
+    SeedWord("CUP", "taza", Level.A1, "Daily life", "A small container with a handle that you drink from.", "drinking container"),
+    SeedWord("HAND", "mano", Level.A1, "Body", "The part of your body at the end of your arm with five fingers.", "body part with fingers"),
     SeedWord("HOUSE", "casa", Level.A2, "Home", "A building where people live.", "home building"),
     SeedWord("FRIEND", "amigo", Level.A2, "People", "A person you like and trust.", "close pal"),
     SeedWord("CITY", "ciudad", Level.A2, "Places", "A large town with many people and streets.", "large town"),
@@ -70,10 +85,22 @@ SEED_WORDS: tuple[SeedWord, ...] = (
 
 SEED_PUZZLES: tuple[SeedPuzzle, ...] = tuple(
     SeedPuzzle(
-        title=spec.title,
-        theme=spec.theme,
-        level=spec.level,
-        grid_data=build_grid_data(spec),
+        spec.title,
+        spec.theme,
+        spec.level,
+        spec.rows,
+        spec.cols,
+        tuple(
+            SeedPuzzleWord(
+                word.answer,
+                word.clue_text,
+                word.static_hint,
+                word.row,
+                word.col,
+                PuzzleDirection(word.direction),
+            )
+            for word in spec.words
+        ),
     )
     for spec in GRID_SPECS
 )
@@ -133,6 +160,12 @@ def seed(db: Session) -> SeedResult:
             )
             words_added += 1
 
+        db.flush()
+        word_ids = {
+            (word.word.upper(), getattr(word.level, "value", word.level)): word.id
+            for word in db.scalars(select(Word)).all()
+        }
+
         for item in SEED_PUZZLES:
             existing = db.scalar(
                 select(Puzzle.id).where(
@@ -143,14 +176,35 @@ def seed(db: Session) -> SeedResult:
             if existing is not None:
                 puzzles_skipped += 1
                 continue
-            db.add(
-                Puzzle(
-                    title=item.title,
-                    theme=item.theme,
-                    level=item.level,
-                    grid_data=item.grid_data,
-                )
+
+            ordered_words = sorted(item.words, key=lambda word: (word.row, word.col))
+            puzzle = Puzzle(
+                title=item.title,
+                theme=item.theme,
+                level=item.level,
+                rows=item.rows,
+                cols=item.cols,
             )
+            for number, word in enumerate(ordered_words, start=1):
+                puzzle.puzzle_words.append(
+                    PuzzleWord(
+                        word_id=word_ids.get(
+                            (
+                                word.word.upper(),
+                                getattr(item.level, "value", item.level),
+                            )
+                        ),
+                        answer=word.word,
+                        clue_text=word.clue_text,
+                        static_hint=word.static_hint,
+                        audio_url=None,
+                        number=number,
+                        direction=word.direction,
+                        row=word.row,
+                        col=word.col,
+                    )
+                )
+            db.add(puzzle)
             puzzles_added += 1
 
         settings = get_settings()

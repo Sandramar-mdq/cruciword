@@ -1,0 +1,1750 @@
+{
+  "block_id": "A1-P01-B04",
+  "title": "People and school",
+  "theme": "School",
+  "order": 4,
+  "description": "People, school objects, and classroom words.",
+  "level": "A1",
+  "minis": [
+    {
+      "mini_id": "A1-P01-B04-M01",
+      "title": "People and school 1",
+      "level": "A1",
+      "theme": "School",
+      "grid_size": {
+        "rows": 9,
+        "cols": 8
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          8,
+          7
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 4,
+          "length": 5,
+          "answer": "TABLE",
+          "clue": "Furniture with a flat top and legs.",
+          "example": "Our books are on the table.",
+          "source": "Oxford 3000",
+          "static_hint": "Furniture with a flat top and legs."
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 3,
+          "col": 2,
+          "length": 5,
+          "answer": "CLASS",
+          "clue": "A group of students who learn together.",
+          "example": "Our class is small.",
+          "source": "Oxford 3000",
+          "static_hint": "A group of students who learn together."
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 3,
+          "col": 4,
+          "length": 3,
+          "answer": "BOY",
+          "clue": "A young male person.",
+          "example": "The boy is playing.",
+          "source": "Oxford 3000",
+          "static_hint": "A young male person."
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 5,
+          "col": 1,
+          "length": 5,
+          "answer": "PAPER",
+          "clue": "A thin material used for writing or printing.",
+          "example": "I need some paper and a pen.",
+          "source": "Oxford 3000",
+          "static_hint": "A thin material used for writing or printing."
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "Furniture with a flat top and legs.",
+          "static_hint": "Furniture with a flat top and legs.",
+          "audio_url": null,
+          "length": 5
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "A group of students who learn together.",
+          "static_hint": "A group of students who learn together.",
+          "audio_url": null,
+          "length": 5
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "A young male person.",
+          "static_hint": "A young male person.",
+          "audio_url": null,
+          "length": 3
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "clue_text": "A thin material used for writing or printing.",
+          "static_hint": "A thin material used for writing or printing.",
+          "audio_url": null,
+          "length": 5
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 3,
+          "col": 2,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 3,
+          "col": 4,
+          "direction": "across"
+        },
+        {
+          "clue_key": "4_across",
+          "row": 5,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "TABLE",
+        "2_down": "CLASS",
+        "3_across": "BOY",
+        "4_across": "PAPER"
+      }
+    },
+    {
+      "mini_id": "A1-P01-B04-M02",
+      "title": "People and school 2",
+      "level": "A1",
+      "theme": "School",
+      "grid_size": {
+        "rows": 9,
+        "cols": 8
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          8,
+          7
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 1,
+          "col": 1,
+          "length": 4,
+          "answer": "AUNT",
+          "clue": "The sister of your mother or father.",
+          "example": "My aunt lives near us.",
+          "source": "Oxford 3000",
+          "static_hint": "The sister of your mother or father."
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 4,
+          "length": 4,
+          "answer": "TEAM",
+          "clue": "A group of people who work or play together.",
+          "example": "Our team is ready.",
+          "source": "Oxford 3000",
+          "static_hint": "A group of people who work or play together."
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 3,
+          "col": 2,
+          "length": 5,
+          "answer": "CHALK",
+          "clue": "A soft white stick used for writing on a board.",
+          "example": "The teacher holds chalk.",
+          "source": "teacher-authored",
+          "static_hint": "A soft white stick used for writing on a board."
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 3,
+          "col": 2,
+          "length": 5,
+          "answer": "CHILD",
+          "clue": "A young person.",
+          "example": "The child is happy.",
+          "source": "Oxford 3000",
+          "static_hint": "A young person."
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "across",
+          "clue_text": "The sister of your mother or father.",
+          "static_hint": "The sister of your mother or father.",
+          "audio_url": null,
+          "length": 4
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "A group of people who work or play together.",
+          "static_hint": "A group of people who work or play together.",
+          "audio_url": null,
+          "length": 4
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "A soft white stick used for writing on a board.",
+          "static_hint": "A soft white stick used for writing on a board.",
+          "audio_url": null,
+          "length": 5
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "clue_text": "A young person.",
+          "static_hint": "A young person.",
+          "audio_url": null,
+          "length": 5
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_across",
+          "row": 1,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 1,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 3,
+          "col": 2,
+          "direction": "across"
+        },
+        {
+          "clue_key": "3_down",
+          "row": 3,
+          "col": 2,
+          "direction": "down"
+        }
+      ],
+      "solutions": {
+        "1_across": "AUNT",
+        "2_down": "TEAM",
+        "3_across": "CHALK",
+        "3_down": "CHILD"
+      }
+    },
+    {
+      "mini_id": "A1-P01-B04-M03",
+      "title": "People and school 3",
+      "level": "A1",
+      "theme": "School",
+      "grid_size": {
+        "rows": 6,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 5,
+          "length": 4,
+          "answer": "DESK",
+          "clue": "A table where you write, read, or study.",
+          "example": "My books are on the desk.",
+          "source": "Oxford 3000",
+          "static_hint": "A table where you write, read, or study."
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 2,
+          "col": 3,
+          "length": 3,
+          "answer": "MAN",
+          "clue": "An adult male person.",
+          "example": "The man is tall.",
+          "source": "Oxford 3000",
+          "static_hint": "An adult male person."
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 3,
+          "col": 1,
+          "length": 5,
+          "answer": "CLASS",
+          "clue": "A group of students who learn together.",
+          "example": "Our class is small.",
+          "source": "Oxford 3000",
+          "static_hint": "A group of students who learn together."
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "A table where you write, read, or study.",
+          "static_hint": "A table where you write, read, or study.",
+          "audio_url": null,
+          "length": 4
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "An adult male person.",
+          "static_hint": "An adult male person.",
+          "audio_url": null,
+          "length": 3
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "A group of students who learn together.",
+          "static_hint": "A group of students who learn together.",
+          "audio_url": null,
+          "length": 5
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 5,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 2,
+          "col": 3,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 3,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "DESK",
+        "2_down": "MAN",
+        "3_across": "CLASS"
+      }
+    },
+    {
+      "mini_id": "A1-P01-B04-M04",
+      "title": "People and school 4",
+      "level": "A1",
+      "theme": "School",
+      "grid_size": {
+        "rows": 7,
+        "cols": 8
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 1,
+          "col": 2,
+          "length": 5,
+          "answer": "UNCLE",
+          "clue": "The brother of your mother or father.",
+          "example": "My uncle is kind.",
+          "source": "Oxford 3000",
+          "static_hint": "The brother of your mother or father."
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 4,
+          "length": 5,
+          "answer": "CLASS",
+          "clue": "A group of students who learn together.",
+          "example": "Our class is small.",
+          "source": "Oxford 3000",
+          "static_hint": "A group of students who learn together."
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 3,
+          "col": 1,
+          "length": 5,
+          "answer": "WOMAN",
+          "clue": "An adult female person.",
+          "example": "The woman is a teacher.",
+          "source": "Oxford 3000",
+          "static_hint": "An adult female person."
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "across",
+          "clue_text": "The brother of your mother or father.",
+          "static_hint": "The brother of your mother or father.",
+          "audio_url": null,
+          "length": 5
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "A group of students who learn together.",
+          "static_hint": "A group of students who learn together.",
+          "audio_url": null,
+          "length": 5
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "An adult female person.",
+          "static_hint": "An adult female person.",
+          "audio_url": null,
+          "length": 5
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_across",
+          "row": 1,
+          "col": 2,
+          "direction": "across"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 1,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 3,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_across": "UNCLE",
+        "2_down": "CLASS",
+        "3_across": "WOMAN"
+      }
+    },
+    {
+      "mini_id": "A1-P01-B04-M05",
+      "title": "People and school 5",
+      "level": "A1",
+      "theme": "School",
+      "grid_size": {
+        "rows": 7,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 3,
+          "length": 5,
+          "answer": "UNCLE",
+          "clue": "The brother of your mother or father.",
+          "example": "My uncle is kind.",
+          "source": "Oxford 3000",
+          "static_hint": "The brother of your mother or father."
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 2,
+          "col": 1,
+          "length": 3,
+          "answer": "MAN",
+          "clue": "An adult male person.",
+          "example": "The man is tall.",
+          "source": "Oxford 3000",
+          "static_hint": "An adult male person."
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 1,
+          "length": 5,
+          "answer": "RULER",
+          "clue": "A tool with marks used to measure or draw lines.",
+          "example": "The ruler is on the desk.",
+          "source": "teacher-authored",
+          "static_hint": "A tool with marks used to measure or draw lines."
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "The brother of your mother or father.",
+          "static_hint": "The brother of your mother or father.",
+          "audio_url": null,
+          "length": 5
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "clue_text": "An adult male person.",
+          "static_hint": "An adult male person.",
+          "audio_url": null,
+          "length": 3
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "A tool with marks used to measure or draw lines.",
+          "static_hint": "A tool with marks used to measure or draw lines.",
+          "audio_url": null,
+          "length": 5
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 3,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_across",
+          "row": 2,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 4,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "UNCLE",
+        "2_across": "MAN",
+        "3_across": "RULER"
+      }
+    },
+    {
+      "mini_id": "A1-P01-B04-M06",
+      "title": "People and school 6",
+      "level": "A1",
+      "theme": "School",
+      "grid_size": {
+        "rows": 7,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 2,
+          "length": 5,
+          "answer": "WOMAN",
+          "clue": "An adult female person.",
+          "example": "The woman is a teacher.",
+          "source": "Oxford 3000",
+          "static_hint": "An adult female person."
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 3,
+          "col": 4,
+          "length": 3,
+          "answer": "PEN",
+          "clue": "A tool for writing with ink.",
+          "example": "Can I use your pen?",
+          "source": "Oxford 3000",
+          "static_hint": "A tool for writing with ink."
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 1,
+          "length": 5,
+          "answer": "PAPER",
+          "clue": "A thin material used for writing or printing.",
+          "example": "I need some paper and a pen.",
+          "source": "Oxford 3000",
+          "static_hint": "A thin material used for writing or printing."
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "An adult female person.",
+          "static_hint": "An adult female person.",
+          "audio_url": null,
+          "length": 5
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "A tool for writing with ink.",
+          "static_hint": "A tool for writing with ink.",
+          "audio_url": null,
+          "length": 3
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "A thin material used for writing or printing.",
+          "static_hint": "A thin material used for writing or printing.",
+          "audio_url": null,
+          "length": 5
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 2,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 3,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 4,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "WOMAN",
+        "2_down": "PEN",
+        "3_across": "PAPER"
+      }
+    }
+  ]
+}

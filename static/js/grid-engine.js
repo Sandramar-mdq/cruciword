@@ -190,8 +190,22 @@
     return null;
   }
 
+  function cellAt(model, row, col) {
+    if (!isNonNegativeInteger(row) || !isNonNegativeInteger(col)) {
+      return null;
+    }
+    if (row >= model.cells.length) {
+      return null;
+    }
+    var line = model.cells[row];
+    if (!Array.isArray(line) || col >= line.length) {
+      return null;
+    }
+    return line[col] || null;
+  }
+
   function wordsAt(model, row, col) {
-    var cell = model.cells[row] && model.cells[row][col];
+    var cell = cellAt(model, row, col);
     if (!cell || !cell.playable) {
       return [];
     }
@@ -216,24 +230,29 @@
     return cells;
   }
 
-  function pickWord(words, preferred) {
-    if (preferred) {
-      for (var index = 0; index < words.length; index += 1) {
-        if (words[index].direction === preferred) {
-          return words[index];
-        }
+  function findWordByDirection(words, direction) {
+    if (!direction) {
+      return null;
+    }
+    for (var index = 0; index < words.length; index += 1) {
+      if (words[index].direction === direction) {
+        return words[index];
       }
     }
-    for (var position = 0; position < words.length; position += 1) {
-      if (words[position].direction === "horizontal") {
-        return words[position];
-      }
-    }
-    return words.length ? words[0] : null;
+    return null;
   }
 
-  function offsetFor(word, row, col) {
-    return word.direction === "vertical" ? row - word.row : col - word.col;
+  function indexInWord(model, word, row, col) {
+    if (!word || !isNonNegativeInteger(row) || !isNonNegativeInteger(col)) {
+      return -1;
+    }
+    var wordCells = cellsForWord(model, word);
+    for (var index = 0; index < wordCells.length; index += 1) {
+      if (wordCells[index].row === row && wordCells[index].col === col) {
+        return index;
+      }
+    }
+    return -1;
   }
 
   function movementFor(key) {
@@ -262,12 +281,9 @@
     var config = options || {};
     var letters =
       config.letters && typeof config.letters === "object" ? config.letters : {};
-    var activeKey = null;
-    var position = 0;
-
-    function activeWord() {
-      return activeKey ? wordByKey(model, activeKey) : null;
-    }
+    var activeWord = null;
+    var activeDirection = null;
+    var currentIndex = 0;
 
     function letterAt(row, col) {
       var value = letters[positionKey(row, col)];
@@ -275,83 +291,111 @@
     }
 
     function snapshot() {
-      var word = activeWord();
-      if (!word) {
+      if (!activeWord) {
         return null;
       }
-      var cells = cellsForWord(model, word);
-      var index = Math.max(0, Math.min(position, cells.length - 1));
+      var cells = cellsForWord(model, activeWord);
+      if (!cells.length) {
+        return null;
+      }
+      var limit = Math.max(
+        0,
+        Math.min(activeWord.length - 1, cells.length - 1)
+      );
+      var index = Math.max(0, Math.min(currentIndex, limit));
+      currentIndex = index;
+      var cell = cells[index];
       return {
-        key: word.key,
-        word: word.word,
-        clue: word.clue,
-        clueNumber: word.clueNumber,
-        direction: word.direction,
+        key: activeWord.key,
+        word: activeWord.word,
+        clue: activeWord.clue,
+        clueNumber: activeWord.clueNumber,
+        direction: activeDirection || activeWord.direction,
         index: index,
-        length: word.length,
-        row: cells[index].row,
-        col: cells[index].col,
-        letter: letterAt(cells[index].row, cells[index].col),
-        cells: cells.map(function (cell) {
+        length: activeWord.length,
+        row: cell.row,
+        col: cell.col,
+        letter: letterAt(cell.row, cell.col),
+        cells: cells.map(function (item) {
           return {
-            row: cell.row,
-            col: cell.col,
-            letter: letterAt(cell.row, cell.col)
+            row: item.row,
+            col: item.col,
+            letter: letterAt(item.row, item.col)
           };
         })
       };
     }
 
-    function assign(word, index) {
+    function activate(word, index) {
       if (!word) {
         return null;
       }
-      activeKey = word.key;
-      position = Math.max(0, Math.min(index, word.length - 1));
+      var cells = cellsForWord(model, word);
+      if (!cells.length) {
+        return null;
+      }
+      activeWord = word;
+      activeDirection = word.direction;
+      var limit = Math.max(0, Math.min(word.length - 1, cells.length - 1));
+      var numeric = typeof index === "number" && isFinite(index) ? index : 0;
+      currentIndex = Math.max(0, Math.min(Math.floor(numeric), limit));
       return snapshot();
     }
 
-    function isCrossing(words) {
-      var directions = {};
-      words.forEach(function (word) {
-        directions[word.direction] = true;
-      });
-      return Object.keys(directions).length > 1;
-    }
-
     function selectCell(row, col, optionsForSelection) {
-      if (
-        !isNonNegativeInteger(row) ||
-        !isNonNegativeInteger(col) ||
-        !model.cells[row] ||
-        !model.cells[row][col] ||
-        !model.cells[row][col].playable
-      ) {
+      var cell = cellAt(model, row, col);
+      if (!cell || !cell.playable) {
         return null;
       }
       var candidates = wordsAt(model, row, col);
       if (!candidates.length) {
         return null;
       }
+
       var settings = optionsForSelection || {};
-      var current = activeWord();
-      var currentCells = current ? cellsForWord(model, current) : [];
-      var sameCell =
-        current &&
-        currentCells[position] &&
-        currentCells[position].row === row &&
-        currentCells[position].col === col;
-      var preferred = settings.direction || (sameCell ? current.direction : null);
-      if (settings.toggle !== false && sameCell && isCrossing(candidates)) {
-        preferred = opposite(current.direction);
+      var explicit = findWordByDirection(candidates, settings.direction);
+      if (settings.direction && explicit) {
+        var explicitIndex = indexInWord(model, explicit, row, col);
+        if (explicitIndex >= 0) {
+          return activate(explicit, explicitIndex);
+        }
       }
-      var word = pickWord(candidates, preferred);
-      return assign(word, offsetFor(word, row, col));
+
+      var activeOffset = activeWord
+        ? indexInWord(model, activeWord, row, col)
+        : -1;
+      var sameCell = activeOffset >= 0 && activeOffset === currentIndex;
+
+      if (settings.toggle !== false && sameCell && candidates.length > 1) {
+        var toggled = findWordByDirection(
+          candidates,
+          opposite(activeDirection || activeWord.direction)
+        );
+        if (toggled) {
+          var toggledIndex = indexInWord(model, toggled, row, col);
+          if (toggledIndex >= 0) {
+            return activate(toggled, toggledIndex);
+          }
+        }
+      }
+
+      var preferred = findWordByDirection(candidates, activeDirection);
+      if (!preferred) {
+        preferred = candidates[0];
+      }
+      var preferredIndex = indexInWord(model, preferred, row, col);
+      if (preferredIndex < 0) {
+        return null;
+      }
+      return activate(preferred, preferredIndex);
     }
 
     function selectCellIndex(index) {
-      var numeric = parseInt(index, 10);
-      if (!isFinite(numeric) || numeric < 0) {
+      if (index === null || index === undefined || index === "") {
+        return null;
+      }
+      var numeric = Number(index);
+      if (!isFinite(numeric) || !Number.isInteger(numeric) || numeric < 0) {
         return null;
       }
       var cells = [];
@@ -369,7 +413,7 @@
     }
 
     function selectClue(key) {
-      return assign(wordByKey(model, key), 0);
+      return activate(wordByKey(model, key), 0);
     }
 
     function toggleDirection() {
@@ -378,25 +422,18 @@
         return null;
       }
       var candidates = wordsAt(model, current.row, current.col);
-      if (!isCrossing(candidates)) {
+      if (candidates.length < 2) {
         return current;
       }
-      var other = pickWord(candidates, opposite(current.direction));
+      var other = findWordByDirection(candidates, opposite(current.direction));
       if (!other || other.key === current.key) {
         return current;
       }
-      return assign(other, offsetFor(other, current.row, current.col));
-    }
-
-    function nextEmptyIndex(word, from) {
-      for (var offset = 1; offset < word.length; offset += 1) {
-        var forward = (from + offset) % word.length;
-        var forwardCells = cellsForWord(model, word);
-        if (!letterAt(forwardCells[forward].row, forwardCells[forward].col)) {
-          return forward;
-        }
+      var index = indexInWord(model, other, current.row, current.col);
+      if (index < 0) {
+        return current;
       }
-      return null;
+      return activate(other, index);
     }
 
     function writeLetter(letter) {
@@ -404,17 +441,22 @@
       if (!/^[A-Z]$/.test(value)) {
         return null;
       }
-      var word = activeWord();
-      if (!word) {
+      if (!activeWord) {
         return null;
       }
-      var cells = cellsForWord(model, word);
-      var target = cells[position];
-      letters[positionKey(target.row, target.col)] = value;
-      var next = nextEmptyIndex(word, position);
-      if (next !== null) {
-        position = next;
+      var cells = cellsForWord(model, activeWord);
+      if (!cells.length) {
+        return null;
       }
+      var limit = Math.max(
+        0,
+        Math.min(activeWord.length - 1, cells.length - 1)
+      );
+      var targetIndex = Math.max(0, Math.min(currentIndex, limit));
+      currentIndex = targetIndex;
+      var target = cells[targetIndex];
+      letters[positionKey(target.row, target.col)] = value;
+      currentIndex = Math.min(targetIndex + 1, limit);
       return {
         state: snapshot(),
         written: { row: target.row, col: target.col, letter: value }
@@ -422,12 +464,20 @@
     }
 
     function eraseLetter() {
-      var word = activeWord();
-      if (!word) {
+      if (!activeWord) {
         return null;
       }
-      var cells = cellsForWord(model, word);
-      var target = cells[position];
+      var cells = cellsForWord(model, activeWord);
+      if (!cells.length) {
+        return null;
+      }
+      var limit = Math.max(
+        0,
+        Math.min(activeWord.length - 1, cells.length - 1)
+      );
+      var targetIndex = Math.max(0, Math.min(currentIndex, limit));
+      currentIndex = targetIndex;
+      var target = cells[targetIndex];
       var key = positionKey(target.row, target.col);
       if (letterAt(target.row, target.col)) {
         delete letters[key];
@@ -437,9 +487,9 @@
           changed: true
         };
       }
-      if (position > 0) {
-        position -= 1;
-        var previous = cells[position];
+      if (targetIndex > 0) {
+        currentIndex = targetIndex - 1;
+        var previous = cells[currentIndex];
         delete letters[positionKey(previous.row, previous.col)];
         return {
           state: snapshot(),

@@ -4,38 +4,10 @@ from fastapi.testclient import TestClient
 from sqlalchemy import select
 from sqlalchemy.orm import Session, sessionmaker
 
-from models import Puzzle, UserProgress
+from models import Level, Puzzle, PuzzleDirection, PuzzleWord, UserProgress
 
 STUDENT_EMAIL = "ana-retencion@example.com"
 PASSWORD = "secreto"
-
-
-def _grid_data() -> dict[str, object]:
-    return {
-        "grid_size": {"rows": 5, "cols": 5},
-        "blocked_cells": [],
-        "clues": [
-            {
-                "number": 1,
-                "direction": "across",
-                "clue_text": "Fruit",
-                "static_hint": "red fruit",
-                "audio_url": None,
-                "length": 5,
-                "answer": "APPLE",
-            },
-            {
-                "number": 2,
-                "direction": "down",
-                "clue_text": "Orbit",
-                "static_hint": None,
-                "audio_url": None,
-                "length": 7,
-                "answer": "GIVE UP",
-            },
-        ],
-        "solutions": {"1_across": "APPLE", "2_down": "GIVE UP"},
-    }
 
 
 def _seed_puzzle(session_factory: sessionmaker[Session]) -> int:
@@ -43,8 +15,31 @@ def _seed_puzzle(session_factory: sessionmaker[Session]) -> int:
         puzzle = Puzzle(
             title="Repaso",
             theme="Daily life",
-            level="A1",
-            grid_data=_grid_data(),
+            level=Level.A1,
+            rows=5,
+            cols=5,
+            puzzle_words=[
+                PuzzleWord(
+                    answer="APPLE",
+                    clue_text="Fruit",
+                    static_hint="red fruit",
+                    audio_url=None,
+                    number=1,
+                    direction=PuzzleDirection.ACROSS,
+                    row=0,
+                    col=0,
+                ),
+                PuzzleWord(
+                    answer="PIANO",
+                    clue_text="Instrument",
+                    static_hint=None,
+                    audio_url=None,
+                    number=2,
+                    direction=PuzzleDirection.DOWN,
+                    row=0,
+                    col=2,
+                ),
+            ],
         )
         db.add(puzzle)
         db.commit()
@@ -86,7 +81,7 @@ def test_retention_records_score_without_overwriting_normal_progress(
     response = client.post(
         f"/api/puzzles/{puzzle_id}/retention",
         headers=headers,
-        json={"answers": {"1_across": " apple ", "2_down": "give   up"}},
+        json={"answers": {"1_across": " apple ", "2_down": "piano"}},
     )
     body = response.json()
 
@@ -121,7 +116,7 @@ def test_retention_is_repeatable_and_keeps_one_progress_row(
     second = client.post(
         f"/api/puzzles/{puzzle_id}/retention",
         headers=headers,
-        json={"answers": {"1_across": "APPLE", "2_down": "GIVE UP"}},
+        json={"answers": {"1_across": "APPLE", "2_down": "PIANO"}},
     )
 
     assert first.status_code == 200

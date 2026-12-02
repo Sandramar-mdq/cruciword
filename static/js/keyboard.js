@@ -227,6 +227,9 @@
 
   board.addEventListener("click", function (event) {
     var target = event.target;
+    if (target && target.nodeType === 3) {
+      target = target.parentElement;
+    }
     if (!target || typeof target.closest !== "function") {
       return;
     }
@@ -234,7 +237,8 @@
     var cell = target.closest("[data-cell-index]");
     if (cell) {
       if (!navigation()) {
-        setActive(parseInt(cell.getAttribute("data-cell-index"), 10) || 0, true);
+        var index = parseInt(cell.getAttribute("data-cell-index"), 10);
+        setActive(Number.isInteger(index) && index >= 0 ? index : 0, true);
       }
       return;
     }

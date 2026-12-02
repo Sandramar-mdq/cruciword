@@ -1,0 +1,1658 @@
+{
+  "block_id": "A1-P01-B02",
+  "title": "Food and drinks",
+  "theme": "Food",
+  "order": 2,
+  "description": "Common foods and drinks for beginners.",
+  "level": "A1",
+  "minis": [
+    {
+      "mini_id": "A1-P01-B02-M01",
+      "title": "Food and drinks 1",
+      "level": "A1",
+      "theme": "Food",
+      "grid_size": {
+        "rows": 6,
+        "cols": 8
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 3,
+          "length": 4,
+          "answer": "CAKE",
+          "clue": "A sweet food made with flour, eggs, and sugar.",
+          "example": "We eat cake at parties.",
+          "source": "Oxford 3000",
+          "static_hint": "A sweet food made with flour, eggs, and sugar."
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 2,
+          "col": 1,
+          "length": 3,
+          "answer": "TEA",
+          "clue": "A hot drink made from leaves.",
+          "example": "She drinks tea at five.",
+          "source": "Oxford 3000",
+          "static_hint": "A hot drink made from leaves."
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 2,
+          "length": 5,
+          "answer": "LEMON",
+          "clue": "A yellow fruit with a sour taste.",
+          "example": "The lemon is very sour.",
+          "source": "Oxford 3000",
+          "static_hint": "A yellow fruit with a sour taste."
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "A sweet food made with flour, eggs, and sugar.",
+          "static_hint": "A sweet food made with flour, eggs, and sugar.",
+          "audio_url": null,
+          "length": 4
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "clue_text": "A hot drink made from leaves.",
+          "static_hint": "A hot drink made from leaves.",
+          "audio_url": null,
+          "length": 3
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "A yellow fruit with a sour taste.",
+          "static_hint": "A yellow fruit with a sour taste.",
+          "audio_url": null,
+          "length": 5
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 3,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_across",
+          "row": 2,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 4,
+          "col": 2,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "CAKE",
+        "2_across": "TEA",
+        "3_across": "LEMON"
+      }
+    },
+    {
+      "mini_id": "A1-P01-B02-M02",
+      "title": "Food and drinks 2",
+      "level": "A1",
+      "theme": "Food",
+      "grid_size": {
+        "rows": 6,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 5,
+          "length": 4,
+          "answer": "CORN",
+          "clue": "A yellow vegetable that grows on a tall plant.",
+          "example": "We cook corn in water.",
+          "source": "Oxford 3000",
+          "static_hint": "A yellow vegetable that grows on a tall plant."
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 2,
+          "col": 2,
+          "length": 3,
+          "answer": "JAM",
+          "clue": "A sweet food made from fruit, spread on bread.",
+          "example": "Put jam on the toast.",
+          "source": "teacher-authored",
+          "static_hint": "A sweet food made from fruit, spread on bread."
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 3,
+          "col": 1,
+          "length": 5,
+          "answer": "WATER",
+          "clue": "A clear liquid that people drink.",
+          "example": "Please drink some water.",
+          "source": "Oxford 3000",
+          "static_hint": "A clear liquid that people drink."
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "A yellow vegetable that grows on a tall plant.",
+          "static_hint": "A yellow vegetable that grows on a tall plant.",
+          "audio_url": null,
+          "length": 4
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "A sweet food made from fruit, spread on bread.",
+          "static_hint": "A sweet food made from fruit, spread on bread.",
+          "audio_url": null,
+          "length": 3
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "A clear liquid that people drink.",
+          "static_hint": "A clear liquid that people drink.",
+          "audio_url": null,
+          "length": 5
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 5,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 2,
+          "col": 2,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 3,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "CORN",
+        "2_down": "JAM",
+        "3_across": "WATER"
+      }
+    },
+    {
+      "mini_id": "A1-P01-B02-M03",
+      "title": "Food and drinks 3",
+      "level": "A1",
+      "theme": "Food",
+      "grid_size": {
+        "rows": 7,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 1,
+          "col": 1,
+          "length": 5,
+          "answer": "TOAST",
+          "clue": "Bread that is heated until it is brown.",
+          "example": "I eat toast with jam.",
+          "source": "teacher-authored",
+          "static_hint": "Bread that is heated until it is brown."
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 4,
+          "length": 5,
+          "answer": "SALAD",
+          "clue": "A cold dish of vegetables, often with leaves.",
+          "example": "We have salad with lunch.",
+          "source": "teacher-authored",
+          "static_hint": "A cold dish of vegetables, often with leaves."
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 2,
+          "length": 4,
+          "answer": "BEAN",
+          "clue": "A seed from a plant that you can eat.",
+          "example": "I like green beans.",
+          "source": "teacher-authored",
+          "static_hint": "A seed from a plant that you can eat."
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "across",
+          "clue_text": "Bread that is heated until it is brown.",
+          "static_hint": "Bread that is heated until it is brown.",
+          "audio_url": null,
+          "length": 5
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "A cold dish of vegetables, often with leaves.",
+          "static_hint": "A cold dish of vegetables, often with leaves.",
+          "audio_url": null,
+          "length": 5
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "A seed from a plant that you can eat.",
+          "static_hint": "A seed from a plant that you can eat.",
+          "audio_url": null,
+          "length": 4
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_across",
+          "row": 1,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 1,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 4,
+          "col": 2,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_across": "TOAST",
+        "2_down": "SALAD",
+        "3_across": "BEAN"
+      }
+    },
+    {
+      "mini_id": "A1-P01-B02-M04",
+      "title": "Food and drinks 4",
+      "level": "A1",
+      "theme": "Food",
+      "grid_size": {
+        "rows": 10,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          9,
+          5
+        ],
+        [
+          9,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 4,
+          "length": 5,
+          "answer": "JUICE",
+          "clue": "A drink made from fruit.",
+          "example": "I like orange juice.",
+          "source": "teacher-authored",
+          "static_hint": "A drink made from fruit."
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 2,
+          "col": 2,
+          "length": 5,
+          "answer": "BREAD",
+          "clue": "A food made from flour and baked in an oven.",
+          "example": "She buys fresh bread.",
+          "source": "Oxford 3000",
+          "static_hint": "A food made from flour and baked in an oven."
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 5,
+          "col": 1,
+          "length": 5,
+          "answer": "WATER",
+          "clue": "A clear liquid that people drink.",
+          "example": "Please drink some water.",
+          "source": "Oxford 3000",
+          "static_hint": "A clear liquid that people drink."
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 5,
+          "col": 5,
+          "length": 4,
+          "answer": "RICE",
+          "clue": "Small white grains that you cook and eat.",
+          "example": "Rice is ready.",
+          "source": "Oxford 3000",
+          "static_hint": "Small white grains that you cook and eat."
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "A drink made from fruit.",
+          "static_hint": "A drink made from fruit.",
+          "audio_url": null,
+          "length": 5
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "A food made from flour and baked in an oven.",
+          "static_hint": "A food made from flour and baked in an oven.",
+          "audio_url": null,
+          "length": 5
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "A clear liquid that people drink.",
+          "static_hint": "A clear liquid that people drink.",
+          "audio_url": null,
+          "length": 5
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "clue_text": "Small white grains that you cook and eat.",
+          "static_hint": "Small white grains that you cook and eat.",
+          "audio_url": null,
+          "length": 4
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 2,
+          "col": 2,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 5,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "4_down",
+          "row": 5,
+          "col": 5,
+          "direction": "down"
+        }
+      ],
+      "solutions": {
+        "1_down": "JUICE",
+        "2_down": "BREAD",
+        "3_across": "WATER",
+        "4_down": "RICE"
+      }
+    },
+    {
+      "mini_id": "A1-P01-B02-M05",
+      "title": "Food and drinks 5",
+      "level": "A1",
+      "theme": "Food",
+      "grid_size": {
+        "rows": 7,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 2,
+          "length": 4,
+          "answer": "PEAR",
+          "clue": "A sweet fruit that is green or yellow.",
+          "example": "The pear is soft.",
+          "source": "teacher-authored",
+          "static_hint": "A sweet fruit that is green or yellow."
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 2,
+          "col": 1,
+          "length": 3,
+          "answer": "TEA",
+          "clue": "A hot drink made from leaves.",
+          "example": "She drinks tea at five.",
+          "source": "Oxford 3000",
+          "static_hint": "A hot drink made from leaves."
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 3,
+          "col": 4,
+          "length": 3,
+          "answer": "JAM",
+          "clue": "A sweet food made from fruit, spread on bread.",
+          "example": "Put jam on the toast.",
+          "source": "teacher-authored",
+          "static_hint": "A sweet food made from fruit, spread on bread."
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 1,
+          "length": 5,
+          "answer": "BREAD",
+          "clue": "A food made from flour and baked in an oven.",
+          "example": "She buys fresh bread.",
+          "source": "Oxford 3000",
+          "static_hint": "A food made from flour and baked in an oven."
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "A sweet fruit that is green or yellow.",
+          "static_hint": "A sweet fruit that is green or yellow.",
+          "audio_url": null,
+          "length": 4
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "clue_text": "A hot drink made from leaves.",
+          "static_hint": "A hot drink made from leaves.",
+          "audio_url": null,
+          "length": 3
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "clue_text": "A sweet food made from fruit, spread on bread.",
+          "static_hint": "A sweet food made from fruit, spread on bread.",
+          "audio_url": null,
+          "length": 3
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "clue_text": "A food made from flour and baked in an oven.",
+          "static_hint": "A food made from flour and baked in an oven.",
+          "audio_url": null,
+          "length": 5
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 2,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_across",
+          "row": 2,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "3_down",
+          "row": 3,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "clue_key": "4_across",
+          "row": 4,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "PEAR",
+        "2_across": "TEA",
+        "3_down": "JAM",
+        "4_across": "BREAD"
+      }
+    },
+    {
+      "mini_id": "A1-P01-B02-M06",
+      "title": "Food and drinks 6",
+      "level": "A1",
+      "theme": "Food",
+      "grid_size": {
+        "rows": 8,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 1,
+          "length": 4,
+          "answer": "FISH",
+          "clue": "An animal that lives in water and can be eaten.",
+          "example": "Fish is good for dinner.",
+          "source": "Oxford 3000",
+          "static_hint": "An animal that lives in water and can be eaten."
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 2,
+          "col": 4,
+          "length": 5,
+          "answer": "WATER",
+          "clue": "A clear liquid that people drink.",
+          "example": "Please drink some water.",
+          "source": "Oxford 3000",
+          "static_hint": "A clear liquid that people drink."
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 3,
+          "col": 1,
+          "length": 5,
+          "answer": "SALAD",
+          "clue": "A cold dish of vegetables, often with leaves.",
+          "example": "We have salad with lunch.",
+          "source": "teacher-authored",
+          "static_hint": "A cold dish of vegetables, often with leaves."
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "An animal that lives in water and can be eaten.",
+          "static_hint": "An animal that lives in water and can be eaten.",
+          "audio_url": null,
+          "length": 4
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "A clear liquid that people drink.",
+          "static_hint": "A clear liquid that people drink.",
+          "audio_url": null,
+          "length": 5
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "A cold dish of vegetables, often with leaves.",
+          "static_hint": "A cold dish of vegetables, often with leaves.",
+          "audio_url": null,
+          "length": 5
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 1,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 2,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 3,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "FISH",
+        "2_down": "WATER",
+        "3_across": "SALAD"
+      }
+    }
+  ]
+}

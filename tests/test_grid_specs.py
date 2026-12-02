@@ -51,9 +51,57 @@ def test_grid_specs_cover_all_cefr_levels() -> None:
     assert {spec.level for spec in GRID_SPECS} == set(Level)
 
 
+def test_a1_grid_has_five_clean_connected_words() -> None:
+    data = build_grid_data(GRID_SPECS[0])
+    placements = data["placements"]
+    solutions = data["solutions"]
+
+    assert solutions == {
+        "1_down": "CUP",
+        "2_down": "BREAD",
+        "3_down": "CAT",
+        "4_across": "APPLE",
+        "5_across": "HAND",
+    }
+    assert sorted(len(answer) for answer in solutions.values()) == [3, 3, 4, 5, 5]
+
+    word_cells: dict[str, set[tuple[int, int]]] = {}
+    for placement in placements:
+        key = placement["clue_key"]
+        answer = solutions[key]
+        word_cells[key] = {
+            (
+                placement["row"] + (index if placement["direction"] == "down" else 0),
+                placement["col"] + (index if placement["direction"] == "across" else 0),
+            )
+            for index in range(len(answer))
+        }
+
+    occupied = set().union(*word_cells.values())
+    assert len(occupied) == 16
+    for row, col in occupied:
+        for row_offset, col_offset in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            neighbor = (row + row_offset, col + col_offset)
+            if neighbor in occupied:
+                assert any(
+                    (row, col) in cells and neighbor in cells
+                    for cells in word_cells.values()
+                )
+
+    connected = {next(iter(word_cells))}
+    pending = list(connected)
+    while pending:
+        key = pending.pop()
+        for other, cells in word_cells.items():
+            if other not in connected and word_cells[key] & cells:
+                connected.add(other)
+                pending.append(other)
+    assert connected == set(word_cells)
+
+
 def test_validator_rejects_incompatible_crossings() -> None:
     data = build_grid_data(GRID_SPECS[0])
-    data["solutions"] = {"1_down": "CAT", "2_across": "BANANA"}
+    data["solutions"]["4_across"] = "APPLX"
 
     with pytest.raises(ValueError, match="Cruce incompatible"):
         validate_grid_data(data)

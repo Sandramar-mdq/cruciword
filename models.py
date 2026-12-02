@@ -4,7 +4,6 @@ from datetime import datetime
 from enum import Enum
 
 from sqlalchemy import (
-    JSON,
     Boolean,
     CheckConstraint,
     Column,
@@ -49,6 +48,11 @@ class Level(str, Enum):
     B1 = "B1"
     B2 = "B2"
     C1 = "C1"
+
+
+class PuzzleDirection(str, Enum):
+    ACROSS = "across"
+    DOWN = "down"
 
 
 def _enum_values(enum_cls: type[Enum]) -> list[str]:
@@ -311,7 +315,8 @@ class Puzzle(Base):
         nullable=False,
     )
     title: Mapped[str] = mapped_column(String(120), nullable=False)
-    grid_data: Mapped[dict[str, object]] = mapped_column(JSON, default=dict, nullable=False)
+    rows: Mapped[int] = mapped_column(Integer, nullable=False)
+    cols: Mapped[int] = mapped_column(Integer, nullable=False)
     classroom_id: Mapped[int | None] = mapped_column(
         Integer,
         ForeignKey("classrooms.id", ondelete="CASCADE"),
@@ -320,11 +325,65 @@ class Puzzle(Base):
     )
 
     classroom: Mapped[Classroom | None] = relationship(back_populates="puzzles")
+    puzzle_words: Mapped[list[PuzzleWord]] = relationship(
+        back_populates="puzzle",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
+        order_by="PuzzleWord.number",
+    )
     progress: Mapped[list[UserProgress]] = relationship(
         back_populates="puzzle",
         cascade="all, delete-orphan",
         passive_deletes=True,
     )
+
+
+class PuzzleWord(Base):
+    __tablename__ = "puzzle_words"
+    __table_args__ = (
+        UniqueConstraint(
+            "puzzle_id",
+            "number",
+            "direction",
+            name="uq_puzzle_word_number_direction",
+        ),
+        CheckConstraint("number >= 1", name="ck_puzzle_word_number_positive"),
+        CheckConstraint("row >= 0", name="ck_puzzle_word_row_non_negative"),
+        CheckConstraint("col >= 0", name="ck_puzzle_word_col_non_negative"),
+        CheckConstraint("answer <> ''", name="ck_puzzle_word_answer_not_empty"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    puzzle_id: Mapped[int] = mapped_column(
+        Integer,
+        ForeignKey("puzzles.id", ondelete="CASCADE"),
+        index=True,
+        nullable=False,
+    )
+    word_id: Mapped[int | None] = mapped_column(
+        Integer,
+        ForeignKey("words.id", ondelete="SET NULL"),
+        index=True,
+        nullable=True,
+    )
+    answer: Mapped[str] = mapped_column(String(80), nullable=False)
+    clue_text: Mapped[str] = mapped_column(Text, nullable=False)
+    static_hint: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    audio_url: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    number: Mapped[int] = mapped_column(Integer, nullable=False)
+    direction: Mapped[PuzzleDirection] = mapped_column(
+        SAEnum(
+            PuzzleDirection,
+            name="puzzle_direction",
+            values_callable=_enum_values,
+        ),
+        nullable=False,
+    )
+    row: Mapped[int] = mapped_column(Integer, nullable=False)
+    col: Mapped[int] = mapped_column(Integer, nullable=False)
+
+    puzzle: Mapped[Puzzle] = relationship(back_populates="puzzle_words")
+    word: Mapped[Word | None] = relationship()
 
 
 class UserProgress(Base):

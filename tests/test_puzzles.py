@@ -4,36 +4,32 @@ from fastapi.testclient import TestClient
 from sqlalchemy import select
 from sqlalchemy.orm import Session, sessionmaker
 
-from app.data.grids import GRID_SPECS, build_grid_data
-from models import Level, Puzzle, UserProgress
+from models import Level, Puzzle, PuzzleDirection, PuzzleWord, UserProgress
 
 
-def _grid_data() -> dict[str, object]:
-    return {
-        "grid_size": {"rows": 5, "cols": 5},
-        "blocked_cells": [[0, 1], [2, 3]],
-        "clues": [
-            {
-                "number": 1,
-                "direction": "across",
-                "clue_text": "Fruit",
-                "static_hint": "A red fruit",
-                "audio_url": None,
-                "length": 5,
-                "answer": "APPLE",
-            },
-            {
-                "number": 2,
-                "direction": "down",
-                "clue_text": "Orbit",
-                "static_hint": None,
-                "audio_url": None,
-                "length": 7,
-                "answer": "GIVE UP",
-            },
-        ],
-        "solutions": {"1_across": "APPLE", "2_down": "GIVE UP"},
-    }
+def _puzzle_words() -> list[PuzzleWord]:
+    return [
+        PuzzleWord(
+            answer="APPLE",
+            clue_text="Fruit",
+            static_hint="A red fruit",
+            audio_url=None,
+            number=1,
+            direction=PuzzleDirection.ACROSS,
+            row=0,
+            col=0,
+        ),
+        PuzzleWord(
+            answer="PIANO",
+            clue_text="Instrument",
+            static_hint=None,
+            audio_url=None,
+            number=2,
+            direction=PuzzleDirection.DOWN,
+            row=0,
+            col=2,
+        ),
+    ]
 
 
 def _seed_puzzle(
@@ -42,15 +38,17 @@ def _seed_puzzle(
     title: str = "Frutas",
     level: Level = Level.A1,
     classroom_id: int | None = None,
-    grid_data: dict[str, object] | None = None,
+    words: list[PuzzleWord] | None = None,
 ) -> int:
     with session_factory() as db:
         puzzle = Puzzle(
             title=title,
             theme="Día Soleado",
             level=level,
-            grid_data=grid_data or _grid_data(),
+            rows=5,
+            cols=5,
             classroom_id=classroom_id,
+            puzzle_words=words or _puzzle_words(),
         )
         db.add(puzzle)
         db.commit()
@@ -122,7 +120,9 @@ def test_puzzle_detail_hides_answers(
 
     assert response.status_code == 200
     assert body["grid_size"] == {"rows": 5, "cols": 5}
-    assert body["blocked_cells"] == [[0, 1], [2, 3]]
+    assert len(body["blocked_cells"]) == 16
+    assert [0, 0] not in body["blocked_cells"]
+    assert [1, 0] in body["blocked_cells"]
     assert len(body["clues"]) == 2
     assert body["clues"][0]["static_hint"] == "A red fruit"
     assert all("answer" not in clue for clue in body["clues"])
@@ -148,7 +148,7 @@ def test_progress_requires_auth(
     response = client.post(
         f"/api/puzzles/{puzzle_id}/progress",
         json={
-            "answers": {"1_across": "APPLE", "2_down": "GIVE UP"},
+            "answers": {"1_across": "APPLE", "2_down": "PIANO"},
             "power_mode_used": False,
             "hints_used": 1,
         },
@@ -168,7 +168,7 @@ def test_progress_normal_mode_persists(
         f"/api/puzzles/{puzzle_id}/progress",
         headers=headers,
         json={
-            "answers": {"1_across": "APPLE", "2_down": "GIVE UP"},
+            "answers": {"1_across": "APPLE", "2_down": "PIANO"},
             "power_mode_used": False,
             "hints_used": 1,
         },
@@ -200,7 +200,7 @@ def test_progress_power_mode_earns_badge(
         f"/api/puzzles/{puzzle_id}/progress",
         headers=headers,
         json={
-            "answers": {"1_across": "APPLE", "2_down": "GIVE UP"},
+            "answers": {"1_across": "APPLE", "2_down": "PIANO"},
             "power_mode_used": True,
             "hints_used": 0,
         },
@@ -247,7 +247,6 @@ def test_puzzle_detail_exposes_placements_without_answers(
     puzzle_id = _seed_puzzle(
         session_factory,
         title="Primeras palabras",
-        grid_data=build_grid_data(GRID_SPECS[0]),
     )
 
     body = client.get(f"/api/puzzles/{puzzle_id}").json()
@@ -266,7 +265,7 @@ def test_check_is_open_and_does_not_persist(
 
     response = client.post(
         f"/api/puzzles/{puzzle_id}/check",
-        json={"answers": {"1_across": "APXLE", "2_down": "GIVE UP"}},
+        json={"answers": {"1_across": "APXLE", "2_down": "PIANO"}},
     )
     body = response.json()
 
@@ -284,7 +283,7 @@ def test_progress_keeps_personal_best_and_completion(
     headers = _auth_headers(client)
     puzzle_id = _seed_puzzle(session_factory)
     url = f"/api/puzzles/{puzzle_id}/progress"
-    complete = {"answers": {"1_across": "APPLE", "2_down": "GIVE UP"}}
+    complete = {"answers": {"1_across": "APPLE", "2_down": "PIANO"}}
 
     first = client.post(url, headers=headers, json={**complete, "power_mode_used": False})
     second = client.post(

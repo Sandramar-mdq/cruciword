@@ -21,6 +21,7 @@ from app.schemas.puzzle import (
     RetentionResultResponse,
     RetentionSubmit,
 )
+from app.services.grid_service import puzzle_grid_data
 from app.services.puzzle_service import check_answers, evaluate_progress
 from models import Level, Puzzle, User, UserProgress
 
@@ -28,7 +29,7 @@ router = APIRouter()
 
 
 def _grid_size(grid_data: dict[str, object]) -> dict[str, int]:
-    """Extrae rows y cols del JSON del crucigrama."""
+    """Extrae rows y cols del resumen de grilla."""
     raw = grid_data.get("grid_size")
     if isinstance(raw, dict):
         rows = raw.get("rows")
@@ -126,8 +127,8 @@ def _get_puzzle_or_404(db: Session, puzzle_id: int) -> Puzzle:
 
 
 def _to_detail(puzzle: Puzzle) -> PuzzleDetailResponse:
-    """Convierte el modelo ORM a la respuesta detallada."""
-    grid_data = puzzle.grid_data or {}
+    """Convierte las palabras relacionales a la respuesta detallada."""
+    grid_data = puzzle_grid_data(puzzle)
     return PuzzleDetailResponse(
         id=puzzle.id,
         title=puzzle.title,
@@ -196,7 +197,7 @@ def check_puzzle(
 ) -> CheckResultResponse:
     """Verifica letras y palabras sin iniciar sesión ni guardar respuestas."""
     puzzle = _get_puzzle_or_404(db, puzzle_id)
-    return check_answers(puzzle.grid_data, payload.answers)
+    return check_answers(puzzle_grid_data(puzzle), payload.answers)
 
 
 @router.post("/{puzzle_id}/progress", response_model=ProgressResultResponse)
@@ -212,7 +213,7 @@ def submit_progress(
     previous_best = progress.score or 0
 
     result = evaluate_progress(
-        puzzle.grid_data,
+        puzzle_grid_data(puzzle),
         payload.answers,
         payload.hints_used,
         payload.power_mode_used,
@@ -237,7 +238,7 @@ def submit_retention(
 ) -> RetentionResultResponse:
     """Registra un repaso sin pistas sin alterar el progreso normal."""
     puzzle = _get_puzzle_or_404(db, puzzle_id)
-    result = evaluate_progress(puzzle.grid_data, payload.answers)
+    result = evaluate_progress(puzzle_grid_data(puzzle), payload.answers)
     score = len(result.correct_words)
 
     progress = _get_or_create_progress(db, current_user.id, puzzle_id)
