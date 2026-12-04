@@ -5,24 +5,15 @@
   data-clue-text="{{ clue.clue_text }}"
   data-clue-definition="{{ clue.clue_text }}"
   data-clue-example="{{ example }}"
+  data-clue-hint-text="{{ example }}"
+  data-clue-key="{{ clue.number }}_{{ clue.direction }}"
   data-clue-audio-text="{{ clue.clue_text | trim('.') }}.{% if example %} {{ example | trim('.') }}{% endif %}"
 >
-  <div class="cw-speech-head">
-    <span class="cw-kicker" data-clue-number>
-      Pista {{ clue.number }} · definición y ejemplo en inglés
-    </span>
-    <button
-      type="button"
-      class="cw-button cw-audio-button"
-      data-clue-audio
-      aria-pressed="false"
-      aria-label="Escuchar la definición y el ejemplo en voz alta"
-    >
-      ESCUCHAR PISTA
-    </button>
-  </div>
+  <span class="cw-kicker" data-clue-number>
+    Pista {{ clue.number }} · definición y ejemplo en inglés
+  </span>
   <p class="cw-clue-copy" id="cw-clue-copy" data-clue-copy>{{ clue.clue_text }}</p>
-  <p class="cw-clue-example" id="cw-clue-example" data-clue-example{% if not example %} hidden{% endif %}>
+  <p class="cw-clue-example" id="cw-clue-hint" data-clue-example hidden aria-live="polite">
     {% if example %}<strong>Ejemplo:</strong> {{ example }}{% endif %}
   </p>
 </div>

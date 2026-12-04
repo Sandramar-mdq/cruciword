@@ -244,6 +244,29 @@ def test_layout_exposes_keyboard_clue_audio_and_auth_controls(
     assert "ESCUCHAR PALABRAS" in html
 
 
+def test_home_navigation_hint_and_responsive_layout(client: TestClient) -> None:
+    html = client.get("/").text
+    css = client.get("/static/css/themes.css").text
+    theme = client.get("/static/js/theme.js").text
+    board = client.get("/static/js/board.js").text
+
+    assert 'id="temas"' in html
+    assert 'id="pista-ejemplo"' in html
+    assert "data-clue-hint" in html
+    assert 'aria-controls="cw-clue-hint"' in html
+    assert 'id="cw-clue-hint"' in html
+    assert "data-clue-hint-text=" in html
+    assert "PEDIR PISTA" in html
+    assert "PISTA VISIBLE" in board
+    assert ".cw-header__inner" in css
+    assert ".cw-card .cw-title" in css
+    assert "font-size: clamp(1.75rem, 10vw, 4.5rem);" in css
+    assert "overflow-wrap: normal;" in css
+    assert ".cw-demo-tools" in css
+    assert 'a[href="#temas"]' in theme
+    assert "scrollIntoView" in theme
+
+
 def test_layout_exposes_role_aware_classroom_controls(client: TestClient) -> None:
     html = client.get("/").text
 
@@ -494,7 +517,7 @@ def test_ambient_sound_control_is_accessible_and_local(client: TestClient) -> No
 def test_service_worker_precaches_new_frontend_modules(client: TestClient) -> None:
     script = client.get("/static/sw.js").text
 
-    assert "cruciword-static-v22" in script
+    assert "cruciword-static-v23" in script
     for path in (
         "api.js",
         "classroomPanel.js",
@@ -523,7 +546,7 @@ def test_service_worker_is_served_at_root_with_allowed_scope(
     assert script.status_code == 200
     assert script.headers["service-worker-allowed"] == "/"
     assert script.headers["content-type"].startswith("application/javascript")
-    assert "cruciword-static-v22" in script.text
+    assert "cruciword-static-v23" in script.text
     assert '.register("/sw.js", { scope: "/" })' in app
 
 

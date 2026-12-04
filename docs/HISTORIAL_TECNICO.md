@@ -441,6 +441,56 @@ Se evolucionó la arquitectura de **CruciWord** para incorporar un sistema modul
 * **Resultados de Ejecución:** Suite completa aprobada (**316 tests pasados** en `pytest` y análisis estático limpio con `ruff`).
 * **Control de Versiones:** Cambios consolidados y publicados en la rama `main` del repositorio remoto en GitHub (`9b6d872..dd8175d`).
 
+---
+
+## Etapa: Iteración y Corrección de Errores de UI/UX (v23)
+**Fecha:** 4 de diciembre de 2026  
+**Versión del Service Worker:** `v23`  
+**Estado de Validación:** 318 pruebas unitarias y de integración superadas exitosamente (`pytest`)
+
+### 1. Resumen Ejecutivo
+En esta fase de desarrollo se abordó la resolución integral de cinco incidencias críticas reportadas en la interfaz de usuario (UI) y la experiencia de usuario (UX), enfocándose en la estabilidad visual, la accesibilidad de las herramientas de juego, la navegación fluida y la correcta gestión de la versión de la Aplicación Web Progresiva (PWA). Todas las soluciones se implementaron respetando estrictamente la arquitectura *offline-first*, la validación estricta de grillas en el servidor (FastAPI), el mantenimiento de cero costos de ejecución y la ausencia de llamadas a APIs externas de Inteligencia Artificial en tiempo de ejecución.
+
+---
+
+### 2. Detalle Técnico de los Cambios Implementados
+
+#### A. Corrección de Solapamiento en el Encabezado (Header)
+* **Incidencia:** Los controles superiores de estilos/temas (*Papel crema*, *Edición domingo*, *Pizarra nocturna*, *Sonido silenciado*) colisionaban visualmente y se solapaban con el logotipo y el contenedor principal del encabezado.
+* **Solución Técnica:** Se reestructuró el diseño utilizando un modelo flexible (*flexbox*) optimizado en el archivo de estilos y partials (`header.html` y `themes.css`). Se implementó la clase contenedora `.cw-header__inner` para garantizar una distribución responsiva y limpia del espacio en pantallas de diferentes anchos.
+
+#### B. Corrección de Desbordamiento del Título "CRUCIWORD"
+* **Incidencia:** La palabra clave `"CRUCIWORD"` en la tarjeta de bienvenida principal excedía los límites del contenedor, provocando cortes tipográficos y desbordamiento horizontal.
+* **Solución Técnica:** Se ajustó la regla tipográfica implementando `font-size: clamp(1.75rem, 10vw, 4.5rem);`. Además, para contrarrestar la cascada global de envoltura (`overflow-wrap: anywhere` aplicada en `.cw-card` y `.cw-lead`), se añadió un bloque de anulación específica (`.cw-card .cw-title`) con `overflow-wrap: normal` y `word-break: keep-all`, logrando que el título se adapte de manera fluida sin deformarse.
+
+#### C. Implementación del Enlace y Comportamiento del Botón "VER TEMAS"
+* **Incidencia:** El botón inferior / enlace anclado a `#temas` no realizaba ninguna acción de desplazamiento ni activaba de forma interactiva el selector de temas de la aplicación.
+* **Solución Técnica:**
+  * Se asignó el identificador `id="temas"` en el componente correspondiente (`theme_switcher.html` / `index.html`).
+  * Se programó en el script de gestión (`theme.js`) un interceptor para los hipervínculos con destino `#temas`, habilitando un desplazamiento suave (*smooth scroll*), enfoque de accesibilidad (`focus()`) y un efecto visual de resaltado temporal sobre el selector de temas.
+
+#### D. Reincorporación y Gestión del Botón de Pistas / Sinónimos
+* **Incidencia:** La funcionalidad interactiva para solicitar pistas o sinónimos adicionales durante el desarrollo de la partida se encontraba ausente en la interfaz de juego.
+* **Solución Técnica:**
+  * Se restauró el componente interactivo en la cabecera de juego (`game_demo.html` y `clue_speech_bubble.html`).
+  * Se conectó la lógica del botón de pistas directamente con la propiedad existente `static_hint` provista por el backend, evitando modificar rutas o crear nuevos endpoints innecesarios.
+  * Se implementó en `board.js` el control de estado de pistas (`resetHint()`, `showHint()` y `registerHintUse()`) junto con un mecanismo de respaldo (*fallback*) offline basado en atributos de datos (`data-clue-hint-text`), asegurando el conteo y la restricción por palabra sin duplicar eventos de emisión.
+
+#### E. Recuperación del Botón de Audio / Text-to-Speech
+* **Incidencia:** Se había perdido el acceso directo para reproducir la síntesis de voz de las definiciones, pistas o palabras en curso.
+* **Solución Técnica:**
+  * Se reincorporó el botón de audio conectándolo a la API nativa del navegador (`window.speechSynthesis`).
+  * Se reubicó el control de audio (`data-clue-audio`) de manera limpia dentro de la cabecera de la demostración (`.cw-demo-head`), eliminando bloques obsoletos y asegurando el cumplimiento estricto de los contratos de prueba unitaria de unicidad de elementos.
+
+#### F. Actualización del Service Worker y Versión de Caché
+* **Incidencia:** Era necesario invalidar las cachés previas del navegador para reflejar de manera inmediata los cambios de estilos y scripts en los dispositivos de los usuarios.
+* **Solución Técnica:** Se incrementó la versión del Service Worker de `cruciword-static-v22` a `cruciword-static-v23` (`sw.js`) y se actualizaron de forma sincronizada las aserciones correspondientes en la suite de pruebas del frontend (`tests/test_frontend.py`).
+
+---
+
+### 3. Validación y Control de Calidad
+* **Pruebas Automatizadas:** Se ejecutó la suite completa de pruebas con `pytest`, obteniendo un resultado de **318 pruebas pasadas exitosamente** (`318 passed`) sin errores ni advertencias de regresión.
+* **Verificación de Estilo y Sintaxis:** Se realizaron las validaciones de sintaxis y linter correspondientes (`node --check`), confirmando la integridad del código JavaScript modificado.
 
 ---
 

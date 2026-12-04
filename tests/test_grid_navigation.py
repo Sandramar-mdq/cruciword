@@ -868,7 +868,7 @@ def test_navigation_assets_are_served_and_registered(
     assert ".cw-cell--word" in css
     assert "/static/js/grid-engine.js" in script
     assert "/static/js/navigation.js" in script
-    assert "cruciword-static-v22" in script
+    assert "cruciword-static-v23" in script
     assert "createNavigator" in engine
     assert "cruciword:gridchange" in navigation
     assert "applyState(result.state, true)" in navigation

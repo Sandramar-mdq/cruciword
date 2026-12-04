@@ -14,6 +14,7 @@
   var clueNumber = board.querySelector("[data-clue-number]");
   var clueCopy = board.querySelector("[data-clue-copy]");
   var clueExample = board.querySelector("[data-clue-example]");
+  var hintButton = board.querySelector("[data-clue-hint]");
   var checkStatus = board.querySelector("[data-check-status]");
   var scoreStatus = board.querySelector("[data-score-status]");
 
@@ -346,6 +347,58 @@
     return parts.length ? parts.join(". ") + "." : "";
   }
 
+  function resetHint() {
+    if (clueExample) {
+      clueExample.textContent = "";
+      clueExample.hidden = true;
+    }
+    if (hintButton) {
+      hintButton.disabled = false;
+      hintButton.setAttribute("aria-expanded", "false");
+      hintButton.textContent = "PEDIR PISTA";
+    }
+  }
+
+  function hintMessage(item) {
+    var hint = normalizedPart(item && item.static_hint);
+    if (hint) {
+      return "Ejemplo: " + hint;
+    }
+    return item && item.length
+      ? "La palabra tiene " + item.length + " letras."
+      : "";
+  }
+
+  function showHint() {
+    var item = findClue(state.activeClueKey);
+    var message = hintMessage(item);
+
+    if (!message && clue) {
+      var fallback = normalizedPart(clue.getAttribute("data-clue-hint-text"));
+      message = fallback ? "Ejemplo: " + fallback : "";
+    }
+
+    if (!message) {
+      message = "Escucha la definición y fíjate en la palabra activa.";
+    }
+
+    if (clueExample) {
+      clueExample.textContent = message;
+      clueExample.hidden = false;
+    }
+
+    if (hintButton) {
+      hintButton.setAttribute("aria-expanded", "true");
+      hintButton.textContent = "PISTA VISIBLE";
+      hintButton.disabled = true;
+    }
+
+    registerHintUse(
+      state.activeClueKey || (clue ? clue.getAttribute("data-clue-key") : "")
+    );
+    playAmbient("playClueClick");
+  }
+
   function setClue(clueKey, focus) {
     var item = findClue(clueKey);
     if (!item) {
@@ -357,6 +410,7 @@
       clue.setAttribute("data-clue-text", item.clue_text);
       clue.setAttribute("data-clue-definition", item.clue_text);
       clue.setAttribute("data-clue-example", example);
+      clue.setAttribute("data-clue-hint-text", example);
       clue.setAttribute("data-clue-audio-text", speechText(item));
       clue.setAttribute("data-clue-key", state.activeClueKey);
     }
@@ -367,10 +421,7 @@
     if (clueCopy) {
       clueCopy.textContent = item.clue_text;
     }
-    if (clueExample) {
-      clueExample.textContent = example ? "Ejemplo: " + example : "";
-      clueExample.hidden = !example;
-    }
+    resetHint();
     if (clueList) {
       Array.prototype.forEach.call(
         clueList.querySelectorAll("[data-focus-clue]"),
@@ -692,6 +743,10 @@
       document.addEventListener("cruciword:hintused", function (event) {
         registerHintUse(event && event.detail ? event.detail.clueKey : "");
       });
+    }
+
+    if (hintButton) {
+      hintButton.addEventListener("click", showHint);
     }
 
     if (puzzleSelect) {
