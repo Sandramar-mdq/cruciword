@@ -494,4 +494,55 @@ En esta fase de desarrollo se abordó la resolución integral de cinco incidenci
 
 ---
 
+## Etapa 8: Experiencia Contextual Visual y Accesibilidad Móvil (v24.1)
+**Fecha:** 5 de diciembre de 2026  
+**Módulo:** Experiencia Contextual Visual y Accesibilidad Móvil  
+**Versión de Caché:** `cruciword-static-v25`
+
+### 1. Resumen Ejecutivo
+La Etapa 8 (`v24.1`) se centró en enriquecer la experiencia de comprensión lectora y apoyo visual de la aplicación mediante la introducción del sistema de **"Palabras en Contexto"**. Esta funcionalidad sustituyó componentes obsoletos en la interfaz principal por un panel desplegable optimizado para dispositivos móviles (*mobile-first*), garantizando la persistencia del modelo de arquitectura *offline-first* y preservando de forma estricta la restricción de cero costo de ejecución y ausencia de llamadas a APIs externas de Inteligencia Artificial en tiempo de ejecución.
+
+---
+
+### 2. Alcance y Modificaciones Arquitectónicas
+
+#### 2.1. Interfaz de Usuario y Estructura HTML (`templates/index.html`)
+* **Retirada de elementos obsoletos:** Se eliminó por completo el botón e hipervínculo de navegación `VER TEMAS` (`<a class="cw-button" href="#temas">`), centralizando dicha función en el encabezado superior.
+* **Incorporación de controles de contexto:** Se añadió un botón interactivo secundario (`PALABRAS EN CONTEXTO`) provisto de los atributos de accesibilidad reglamentarios (`type="button"`, `data-context-toggle`, `aria-expanded="false"`, `aria-controls="cw-context-panel"`).
+* **Contenedor desplegable:** Se estructuró un panel de ancho completo (`id="cw-context-panel"`, `data-context-panel`, estado inicial oculto mediante `hidden`), que integra un título descriptivo, un contenedor de estado dinámico (`<p data-context-status role="status" aria-live="polite">`) y una lista vertical optimizada (`<ul data-context-list>`).
+
+#### 2.2. Lógica Frontend y Módulo de Contexto (`static/js/wordContext.js`)
+* Se desarrolló un nuevo módulo estructurado como función autoejecutable IIFE (`window.CruciWordContext`) operando estrictamente en el cliente sin dependencias de red externas (`fetch`, protocolos HTTP externos o APIs de IA).
+* **Diccionarios locales y resolución de datos:**
+  * Se implementó un mapeo estático (`CONTEXT_BY_CLUE`) para cubrir las pistas semilla (*seed*) del sistema.
+  * Se configuró un motor de expresiones regulares (`EMOJI_BY_KEYWORD`) para asociar dinámicamente oraciones y emojis representativos a los paquetes de práctica (*packs*).
+* **Directrices tipográficas y de renderizado:** Se prohibió el uso de marcas tipográficas pesadas (tales como etiquetas `<strong>`, `<b>` o inyección mediante `innerHTML` en las oraciones) empleando exclusivamente nodos de texto seguro (`document.createTextNode` / `textContent`) para garantizar una legibilidad fluida y limpia en pantallas verticales.
+* Se expuso el método `render(detail)` para enlazarse de forma reactiva con el cambio de minicrucigrama y `renderInitial()` para procesar el marcado estático inicial garantizando la resiliencia *offline*.
+
+#### 2.3. Sincronización del Tablero (`static/js/board.js`)
+* Se amplió el método `loadPackMini` para asegurar la propagación correcta del arreglo de entradas (`entries: mini.entries || []`) dentro del objeto de detalle del estado.
+* Se añadió el enlace de control para disparar la actualización contextual (`if (window.CruciWordContext) window.CruciWordContext.render(detail);`) cada vez que se renderiza el tablero.
+
+#### 2.4. Enlaces de Recursos y Estilos Visuales
+* **Plantilla Base (`templates/base.html`):** Se integró la carga del script diferido (`defer`) para `/static/js/wordContext.js` de manera previa a la inicialización de `board.js`.
+* **Hoja de Estilos (`static/css/themes.css`):** Se incorporaron reglas *mobile-first* para los componentes `.cw-context`, la lista vertical `.cw-context__list`, el formateo tipográfico de las oraciones sin negritas con `overflow-wrap: anywhere`, los emojis asociados y los selectores de visibilidad del atributo `[hidden]`, asegurando un área táctil mínima de `48px` para los botones secundarios.
+
+---
+
+### 3. Gestión de Caché y Service Worker (`static/sw.js`)
+* Se incrementó el identificador de caché estático a la versión `cruciword-static-v25` para invalidar de forma limpia las versiones precedentes (`v23`/`v24`).
+* Se añadió el recurso `/static/js/wordContext.js` al arreglo de precarga (`PRECACHE_URLS`), garantizando la disponibilidad inmediata en escenarios sin conexión mediante la estrategia de caché local.
+
+---
+
+### 4. Aseguramiento de Calidad y Pruebas Automatizadas
+* **Suite de Frontend (`tests/test_frontend.py`):**
+  * Se actualizaron las referencias de versión del Service Worker a `v25` e incorporaron aserciones estrictas para validar la ausencia del texto/botón `VER TEMAS`, la presencia del botón `PALABRAS EN CONTEXTO`, la existencia de los atributos de accesibilidad (`aria-controls`, `aria-expanded`, `data-context-*`) y el estado inicial oculto del panel.
+  * Se añadió el nuevo módulo al conjunto de comprobaciones de *assets* estáticos y de restricciones contra fuentes externas en tiempo de ejecución.
+  * Se implementó una prueba unitaria específica para validar la existencia del objeto global `CruciWordContext`, su diccionario y la construcción limpia de las oraciones basadas en nodos de texto.
+* **Validación de Integridad en Módulos Conexos:** Se actualizaron las referencias de versión en las pruebas de navegación de grillas (`tests/test_grid_navigation.py`) y de matrices de estado (`tests/test_stage4_matrix.py`).
+* **Verificación de Sintaxis y Ejecución:** Se validó la correcta ejecución estática de los scripts mediante `node --check` y se certificó el 100% de éxito en la suite integral de pruebas automatizadas mediante `pytest`.
+
+---
+
 

@@ -42,6 +42,7 @@ def test_root_serves_modular_layout(client: TestClient) -> None:
         "/static/js/board.js",
         "/static/js/keyboard.js",
         "/static/js/packSelector.js",
+        "/static/js/wordContext.js",
     ):
         assert path in html
     assert html.index('src="/static/js/storage.js"') < html.index(
@@ -73,6 +74,9 @@ def test_root_serves_modular_layout(client: TestClient) -> None:
     )
     assert html.index('src="/static/js/packSelector.js"') < html.index(
         'src="/static/js/app.js"'
+    )
+    assert html.index('src="/static/js/wordContext.js"') < html.index(
+        'src="/static/js/board.js"'
     )
 
 
@@ -117,6 +121,7 @@ def test_manifest_metadata_and_icons(client: TestClient) -> None:
         ("/static/js/board.js", "cruciword:boardchange"),
         ("/static/js/keyboard.js", "data-key-action"),
         ("/static/js/packSelector.js", "data-pack-select"),
+        ("/static/js/wordContext.js", "CruciWordContext"),
         ("/static/js/app.js", "serviceWorker"),
         ("/static/sw.js", "CACHE_NAME"),
         ("/static/icons/icon.svg", "<svg"),
@@ -265,6 +270,46 @@ def test_home_navigation_hint_and_responsive_layout(client: TestClient) -> None:
     assert ".cw-demo-tools" in css
     assert 'a[href="#temas"]' in theme
     assert "scrollIntoView" in theme
+
+
+def test_home_exposes_words_in_context_panel(client: TestClient) -> None:
+    html = client.get("/").text
+
+    assert "VER TEMAS" not in html
+    assert 'href="#temas"' not in html
+    assert "PALABRAS EN CONTEXTO" in html
+    assert "data-context-toggle" in html
+    assert 'aria-controls="cw-context-panel"' in html
+    assert 'id="cw-context-panel"' in html
+    assert "data-context-panel" in html
+    assert re.search(r"data-context-panel[^>]*\bhidden\b", html) is not None
+    assert 'aria-expanded="false"' in html
+    assert "data-context-list" in html
+    assert "data-context-status" in html
+    assert 'aria-labelledby="cw-context-title"' in html
+
+
+def test_words_in_context_are_local_and_light(client: TestClient) -> None:
+    script = client.get("/static/js/wordContext.js").text
+
+    assert "CruciWordContext" in script
+    assert "CONTEXT_BY_CLUE" in script
+    assert "EMOJI_BY_KEYWORD" in script
+    assert "renderInitial" in script
+    assert "document.createTextNode" in script
+    for phrase in (
+        "I drink tea from a cup.",
+        "I buy bread every day.",
+        "The cat sleeps on the sofa.",
+    ):
+        assert phrase in script
+    for emoji in ("☕", "🍞", "🐱", "🍎"):
+        assert emoji in script
+    assert "fetch(" not in script
+    assert "https://" not in script
+    assert "<strong>" not in script
+    assert "<b>" not in script
+    assert "innerHTML" not in script
 
 
 def test_layout_exposes_role_aware_classroom_controls(client: TestClient) -> None:
@@ -517,7 +562,7 @@ def test_ambient_sound_control_is_accessible_and_local(client: TestClient) -> No
 def test_service_worker_precaches_new_frontend_modules(client: TestClient) -> None:
     script = client.get("/static/sw.js").text
 
-    assert "cruciword-static-v23" in script
+    assert "cruciword-static-v25" in script
     for path in (
         "api.js",
         "classroomPanel.js",
@@ -529,6 +574,7 @@ def test_service_worker_precaches_new_frontend_modules(client: TestClient) -> No
         "audio.js",
         "postGameSummary.js",
         "grid-engine.js",
+        "wordContext.js",
         "board.js",
         "navigation.js",
         "keyboard.js",
@@ -546,7 +592,7 @@ def test_service_worker_is_served_at_root_with_allowed_scope(
     assert script.status_code == 200
     assert script.headers["service-worker-allowed"] == "/"
     assert script.headers["content-type"].startswith("application/javascript")
-    assert "cruciword-static-v23" in script.text
+    assert "cruciword-static-v25" in script.text
     assert '.register("/sw.js", { scope: "/" })' in app
 
 
@@ -568,6 +614,7 @@ def test_no_external_runtime_sources(client: TestClient) -> None:
         "/static/js/board.js",
         "/static/js/keyboard.js",
         "/static/js/packSelector.js",
+        "/static/js/wordContext.js",
         "/static/js/app.js",
         "/static/sw.js",
         "/static/manifest.json",

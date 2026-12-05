@@ -626,6 +626,10 @@
     grid.style.setProperty("--cw-grid-cols", String(detail.grid_size.cols));
     engine.renderGrid(grid, model);
 
+    if (window.CruciWordContext) {
+      window.CruciWordContext.render(detail);
+    }
+
     renderClues(detail);
     showScore(getBest(detail.id), detail.clues.length);
     setCheckStatus(neutralStatus);
@@ -669,6 +673,7 @@
       cefr_level: mini.level || "A1",
       grid_size: mini.grid_size,
       blocked_cells: mini.blocked_cells || [],
+      entries: mini.entries || [],
       clues: mini.clues || [],
       placements: mini.placements || [],
       pack_context: {

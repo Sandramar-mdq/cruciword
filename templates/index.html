@@ -14,7 +14,15 @@
       </p>
       <div class="cw-actions">
         <a class="cw-button" href="#juego">JUGAR AHORA</a>
-        <a class="cw-button" href="#temas">VER TEMAS</a>
+        <button
+          type="button"
+          class="cw-button cw-button--secondary"
+          data-context-toggle
+          aria-expanded="false"
+          aria-controls="cw-context-panel"
+        >
+          PALABRAS EN CONTEXTO
+        </button>
       </div>
     </div>
 
@@ -32,6 +40,22 @@
         <div class="cw-cell">Y</div>
       </div>
     </div>
+  </section>
+
+  <section
+    class="cw-card cw-context"
+    id="cw-context-panel"
+    data-context-panel
+    aria-labelledby="cw-context-title"
+    hidden
+  >
+    <h2 class="cw-subtitle" id="cw-context-title">PALABRAS EN CONTEXTO</h2>
+    <p class="cw-feedback" data-context-status role="status" aria-live="polite"></p>
+    <ul
+      class="cw-context__list"
+      data-context-list
+      aria-label="Oraciones de ejemplo de las palabras activas"
+    ></ul>
   </section>
 
   {% include "partials/game_demo.html" %}

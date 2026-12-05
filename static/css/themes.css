@@ -658,6 +658,41 @@ main,
   padding: 0;
 }
 
+.cw-context[hidden] {
+  display: none;
+}
+
+.cw-context__list {
+  display: grid;
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cw-context__item {
+  background-color: var(--cw-cell);
+  border: 2px solid var(--cw-outline);
+  border-left-width: 6px;
+  border-left-color: var(--cw-accent);
+  border-radius: 4px;
+  padding: 0.75rem 1rem;
+}
+
+.cw-context__sentence {
+  color: var(--cw-cell-ink);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.cw-context__emoji {
+  display: inline-block;
+  margin-left: 0.25rem;
+}
+
 .cw-clue {
   background-color: var(--cw-card);
   border: 2px solid var(--cw-outline);
