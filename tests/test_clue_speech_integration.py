@@ -11,6 +11,7 @@ AUDIO = ROOT / "static" / "js" / "audio.js"
 
 NODE_HARNESS = r"""
 const service = require(process.argv[1]);
+const payload = process.argv[3] ? JSON.parse(process.argv[3]) : {};
 const network = [];
 
 function blocked(name) {
@@ -84,6 +85,25 @@ const clue = {
   }
 };
 
+const status = {
+  attributes: {},
+  hidden: true,
+  textContent: "",
+  setAttribute: function (name, value) {
+    this.attributes[name] = value;
+  },
+  getAttribute: function (name) {
+    return Object.prototype.hasOwnProperty.call(this.attributes, name)
+      ? this.attributes[name]
+      : null;
+  },
+  removeAttribute: function (name) {
+    delete this.attributes[name];
+  }
+};
+
+const help = { open: false };
+
 globalThis.document = {
   querySelector: function (selector) {
     if (selector === "[data-clue-audio]") {
@@ -92,7 +112,16 @@ globalThis.document = {
     if (selector === "[data-clue-text]") {
       return clue;
     }
+    if (selector === "[data-audio-status]") {
+      return status;
+    }
     return null;
+  },
+  querySelectorAll: function (selector) {
+    if (selector === "[data-audio-help]") {
+      return [help];
+    }
+    return [];
   },
   dispatchEvent: function (event) {
     events.push({ type: event.type, detail: event.detail });
@@ -106,6 +135,9 @@ globalThis.window = {
       return [{ name: "American", lang: "en-US" }];
     },
     speak: function (utterance) {
+      if (payload.failSpeech) {
+        throw new Error("fallo de voz simulado");
+      }
       spoken.push({
         text: utterance.text,
         lang: utterance.lang,
@@ -140,6 +172,10 @@ function snapshot() {
     events: events.slice(),
     cancellations: cancellations,
     stored: stored,
+    statusHidden: status.hidden,
+    statusText: status.textContent,
+    statusWarning: status.attributes["data-audio-warning"] || null,
+    helpOpen: help.open,
     clickListeners: listeners.filter(function (item) {
       return item.type === "click";
     }).length,
@@ -166,9 +202,16 @@ console.log(
 """
 
 
-def run_audio_harness() -> dict[str, Any]:
+def run_audio_harness(payload: dict[str, Any] | None = None) -> dict[str, Any]:
     process = subprocess.run(
-        ["node", "-e", NODE_HARNESS, str(SERVICE), str(AUDIO)],
+        [
+            "node",
+            "-e",
+            NODE_HARNESS,
+            str(SERVICE),
+            str(AUDIO),
+            json.dumps(payload or {}),
+        ],
         capture_output=True,
         text=True,
         check=False,
@@ -187,6 +230,8 @@ def test_audio_module_only_speaks_after_explicit_click() -> None:
     assert initial["spoken"] == []
     assert initial["label"] == "ESCUCHAR PISTA"
     assert initial["pressed"] == "false"
+    assert initial["statusHidden"] is True
+    assert initial["helpOpen"] is False
     assert initial["clickListeners"] == 1
     assert result["hasCompletionCallback"] is True
 
@@ -197,6 +242,9 @@ def test_audio_module_only_speaks_after_explicit_click() -> None:
     assert first["label"] == "DETENER LECTURA"
     assert first["pressed"] == "true"
     assert first["stored"] is True
+    assert first["statusHidden"] is True
+    assert first["statusWarning"] is None
+    assert first["helpOpen"] is False
     assert first["events"] == [
         {"type": "cruciword:hintused", "detail": {"clueKey": "1_across"}}
     ]
@@ -207,6 +255,21 @@ def test_audio_module_only_speaks_after_explicit_click() -> None:
     assert second["pressed"] == "false"
     assert second["stored"] is False
     assert second["network"] == []
+
+
+def test_audio_surfaces_warning_and_opens_help_when_speech_fails() -> None:
+    result = run_audio_harness({"failSpeech": True})
+    first = result["afterFirstClick"]
+
+    assert first["spoken"] == []
+    assert first["stored"] is False
+    assert first["label"] == "ESCUCHAR PISTA"
+    assert first["pressed"] == "false"
+    assert first["statusHidden"] is False
+    assert first["statusWarning"] == "true"
+    assert "No se pudo iniciar la voz" in first["statusText"]
+    assert first["helpOpen"] is True
+    assert first["network"] == []
 
 
 def test_selection_modules_never_trigger_speech() -> None:

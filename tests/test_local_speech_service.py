@@ -46,6 +46,8 @@ function FakeUtterance(text) {
 const spoken = [];
 const cancellations = [];
 const events = [];
+const voiceListeners = [];
+let currentVoices = payload.voices || [];
 let lastUtterance = null;
 
 const host = {
@@ -54,7 +56,21 @@ const host = {
     speechSynthesis: {
       getVoices: function () {
         getVoicesCount += 1;
-        return payload.voices || [];
+        return currentVoices;
+      },
+      addEventListener: function (type, handler) {
+        if (type === "voiceschanged") {
+          voiceListeners.push(handler);
+        }
+      },
+      removeEventListener: function (type, handler) {
+        if (type !== "voiceschanged") {
+          return;
+        }
+        const index = voiceListeners.indexOf(handler);
+        if (index >= 0) {
+          voiceListeners.splice(index, 1);
+        }
       },
       speak: function (utterance) {
         spoken.push({
@@ -107,6 +123,13 @@ const results = (payload.calls || []).map(function (call) {
   }
   if (call.method === "error" && lastUtterance && lastUtterance.onerror) {
     lastUtterance.onerror();
+    return true;
+  }
+  if (call.method === "voices") {
+    currentVoices = call.voices || [];
+    voiceListeners.slice().forEach(function (handler) {
+      handler({ type: "voiceschanged" });
+    });
     return true;
   }
   throw new Error("Operación desconocida: " + call.method);
@@ -181,6 +204,75 @@ def test_service_uses_only_en_gb_when_en_us_is_missing() -> None:
     )
 
     assert result["results"] == ["British"]
+
+
+def test_service_falls_back_to_any_english_voice() -> None:
+    result = run_service(
+        {
+            "voices": [{"name": "Australian", "lang": "en-AU"}],
+            "calls": [{"method": "getVoice"}],
+        }
+    )
+
+    assert result["results"] == ["Australian"]
+
+
+def test_service_falls_back_to_first_available_voice() -> None:
+    result = run_service(
+        {
+            "voices": [{"name": "Spanish", "lang": "es-ES"}],
+            "calls": [{"method": "getVoice"}],
+        }
+    )
+
+    assert result["results"] == ["Spanish"]
+
+
+def test_service_waits_for_async_voices_then_speaks_once() -> None:
+    result = run_service(
+        {
+            "voices": [],
+            "calls": [
+                {"method": "speak", "text": "Hello"},
+                {
+                    "method": "voices",
+                    "voices": [{"name": "American", "lang": "en-US"}],
+                },
+                {
+                    "method": "voices",
+                    "voices": [{"name": "British", "lang": "en-GB"}],
+                },
+            ],
+        }
+    )
+
+    assert result["results"] == [True, True, True]
+    assert len(result["spoken"]) == 1
+    assert result["spoken"][0]["voice"] == "American"
+    assert result["spoken"][0]["lang"] == "en-US"
+    assert result["utteranceCount"] == 1
+    assert result["network"] == []
+
+
+def test_service_stop_cancels_pending_async_voices() -> None:
+    result = run_service(
+        {
+            "voices": [],
+            "calls": [
+                {"method": "speak", "text": "Hello"},
+                {"method": "stop"},
+                {
+                    "method": "voices",
+                    "voices": [{"name": "American", "lang": "en-US"}],
+                },
+            ],
+        }
+    )
+
+    assert result["results"] == [True, True, True]
+    assert result["spoken"] == []
+    assert result["cancellations"] == 2
+    assert result["utteranceCount"] == 0
 
 
 def test_service_uses_normal_and_slow_rates() -> None:

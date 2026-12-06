@@ -1,13 +1,17 @@
-<dialog
-  class="cw-summary"
+{% from "partials/icons.html" import arrow, dogear %}
+<section
+  class="cw-view cw-view--resumen cw-summary cw-summary--view"
   id="cw-summary-dialog"
+  data-view-panel="resumen"
+  data-summary-view
   data-summary-dialog
   aria-labelledby="cw-summary-title"
   aria-describedby="cw-summary-message"
-  aria-modal="true"
+  hidden
 >
-  <div class="cw-summary__card">
-    <p class="cw-kicker">Resumen de tu partida</p>
+  <div class="cw-summary__card cw-card--actionable">
+    {{ dogear() }}
+    <p class="cw-kicker">¡Partida completada!</p>
     <h2 class="cw-subtitle" id="cw-summary-title">Lo hiciste muy bien</h2>
     <p class="cw-feedback cw-feedback--success" id="cw-summary-message" data-summary-message role="status" aria-live="polite">
       ¡Qué trabajo tan bonito! Estas palabras ya están contigo.
@@ -32,6 +36,10 @@
       aria-label="Texto para compartir"
     ></textarea>
     <div class="cw-summary__actions">
+      <button type="button" class="cw-button" data-next-mini>
+        SIGUIENTE MINICRUCIGRAMA
+        {{ arrow("right") }}
+      </button>
       <button type="button" class="cw-button" data-summary-replay>
         ESCUCHAR PALABRAS
       </button>
@@ -40,4 +48,4 @@
       </button>
     </div>
   </div>
-</dialog>
+</section>

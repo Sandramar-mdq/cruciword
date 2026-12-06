@@ -169,6 +169,13 @@
   }
 
   function summaryDialogOpen() {
+    if (
+      window.CruciViews &&
+      typeof window.CruciViews.current === "function" &&
+      window.CruciViews.current() === "resumen"
+    ) {
+      return true;
+    }
     if (typeof document === "undefined" || typeof document.querySelector !== "function") {
       return false;
     }

@@ -1,16 +1,20 @@
+{% from "partials/icons.html" import arrow %}
 <section
-  class="cw-card cw-demo"
+  class="cw-view cw-view--tablero"
+  data-view-panel="tablero"
   id="juego"
   aria-labelledby="demo-titulo"
-  data-demo-board
-  data-puzzle-id="{{ preview_grid.puzzle_id }}"
-  inputmode="none"
+  hidden
 >
-  <div class="cw-demo-head">
-    <div>
-      <p class="cw-kicker">Partida de práctica</p>
-      <h2 class="cw-subtitle" id="demo-titulo">Escribe la palabra</h2>
-    </div>
+  <div class="cw-view__toolbar">
+    <button
+      type="button"
+      class="cw-button cw-button--secondary cw-view__back"
+      data-view-go="portada"
+    >
+      {{ arrow("left") }}
+      VOLVER A PORTADA
+    </button>
     <div class="cw-demo-tools">
       <button
         type="button"
@@ -34,122 +38,104 @@
     </div>
   </div>
 
-  <div class="cw-demo-filters">
-    <label class="cw-field-label" for="cw-source-select">Contenido</label>
-    <select id="cw-source-select" data-source-select>
-      <option value="puzzles">Crucigramas del curso</option>
-      <option value="packs">Packs de práctica</option>
-    </select>
-  </div>
+  <p
+    class="cw-audio-status"
+    data-audio-status
+    role="status"
+    aria-live="polite"
+    hidden
+  ></p>
 
-  <div class="cw-demo-filters" data-pack-controls hidden>
-    <label class="cw-field-label" for="cw-pack-select">Pack</label>
-    <select id="cw-pack-select" data-pack-select></select>
-    <label class="cw-field-label" for="cw-block-select">Bloque</label>
-    <select id="cw-block-select" data-block-select></select>
-    <label class="cw-field-label" for="cw-mini-select">Minicrucigrama</label>
-    <select id="cw-mini-select" data-mini-select></select>
-    <p class="cw-feedback" data-pack-status role="status" aria-live="polite"></p>
-  </div>
+  <div class="cw-card cw-card--comic cw-demo">
+    <div class="cw-demo-head">
+      <div>
+        <p class="cw-kicker">Partida de práctica</p>
+        <h2 class="cw-subtitle" id="demo-titulo">Escribe la palabra</h2>
+      </div>
+    </div>
 
-  <div class="cw-demo-filters" data-puzzle-controls>
-    <label class="cw-field-label" for="cw-level-select">Nivel</label>
-    <select id="cw-level-select" data-level-select>
-      <option value="A1">A1 · Primeras palabras</option>
-      <option value="A2">A2 · Hogar y ciudad</option>
-      <option value="B1">B1 · Viaje y memoria</option>
-      <option value="B2">B2 · Logros y retos</option>
-      <option value="C1">C1 · Ideas precisas</option>
-    </select>
-    <label class="cw-field-label" for="cw-puzzle-select">Crucigrama</label>
-    <select id="cw-puzzle-select" data-puzzle-select>
-      <option value="1">Primeras palabras · A1</option>
-    </select>
-  </div>
+    {% include "partials/clue_speech_bubble.html" %}
 
-  {% include "partials/clue_speech_bubble.html" %}
-
-  <ul class="cw-clue-list" data-clue-list aria-label="Pistas del crucigrama">
-    {% for clue in preview_grid.clues %}
-    <li>
-      <button
-        type="button"
-        class="cw-clue"
-        data-focus-clue="{{ clue.number }}_{{ clue.direction }}"
-      >
-        <strong>{{ clue.number }} · {{ "HORIZONTAL" if clue.direction == "across" else "VERTICAL" }}</strong>
-        {{ clue.clue_text }}
-      </button>
-    </li>
-    {% endfor %}
-  </ul>
-
-  <div class="cw-check-bar" data-check-bar role="group" aria-label="Acciones de comprobación">
-    <button
-      type="button"
-      class="cw-button cw-button--check"
-      data-key-action="check"
-      aria-label="Comprobar respuestas"
-      aria-describedby="cw-check-status"
-    >
-      <span class="cw-check-button__glyph" aria-hidden="true">✓</span>
-      <span class="cw-check-button__label">COMPROBAR MIS RESPUESTAS</span>
-    </button>
-    <p id="cw-check-status" class="cw-feedback" data-check-status role="status" aria-live="polite">
-      Escribe y pulsa ✓ cuando quieras ver tu avance.
-    </p>
-  </div>
-
-  {% set ns = namespace(index=0) %}
-  <div
-    class="cw-grid cw-grid--demo cw-grid--dynamic"
-    data-board-grid
-    role="group"
-    aria-label="Celdas del crucigrama"
-    style="--cw-grid-cols: {{ preview_grid.grid_size.cols }}"
-  >
-    {% for row in range(preview_grid.grid_size.rows) %}
-      {% for col in range(preview_grid.grid_size.cols) %}
-        {% set keys = namespace(values=[]) %}
-        {% for placement in preview_grid.placements if placement.row == row and placement.col == col %}
-          {% set keys.values = keys.values + [placement.clue_key] %}
-        {% endfor %}
-        {% if [row, col] in preview_grid.blocked_cells %}
-        <div
-          class="cw-cell cw-cell--blocked"
-          data-row="{{ row }}"
-          data-col="{{ col }}"
-          aria-hidden="true"
-        ></div>
-        {% else %}
+    <ul class="cw-clue-list" data-clue-list aria-label="Pistas del crucigrama">
+      {% for clue in preview_grid.clues %}
+      <li>
         <button
           type="button"
-          class="cw-cell cw-cell--button"
-          data-cell-index="{{ ns.index }}"
-          data-row="{{ row }}"
-          data-col="{{ col }}"
-          data-clue-keys="{{ keys.values|join(' ') }}"
-          aria-label="Fila {{ row + 1 }}, columna {{ col + 1 }}"
-        ></button>
-        {% set ns.index = ns.index + 1 %}
-        {% endif %}
+          class="cw-clue"
+          data-focus-clue="{{ clue.number }}_{{ clue.direction }}"
+        >
+          <strong>{{ clue.number }} · {{ "HORIZONTAL" if clue.direction == "across" else "VERTICAL" }}</strong>
+          {{ clue.clue_text }}
+        </button>
+      </li>
       {% endfor %}
-    {% endfor %}
+    </ul>
+
+    <div class="cw-check-bar" data-check-bar role="group" aria-label="Acciones de comprobación">
+      <button
+        type="button"
+        class="cw-button cw-button--check"
+        data-key-action="check"
+        aria-label="Comprobar respuestas"
+        aria-describedby="cw-check-status"
+      >
+        <span class="cw-check-button__glyph" aria-hidden="true">✓</span>
+        <span class="cw-check-button__label">COMPROBAR MIS RESPUESTAS</span>
+      </button>
+      <p id="cw-check-status" class="cw-feedback" data-check-status role="status" aria-live="polite">
+        Escribe y pulsa ✓ cuando quieras ver tu avance.
+      </p>
+    </div>
+
+    {% set ns = namespace(index=0) %}
+    <div
+      class="cw-grid cw-grid--demo cw-grid--dynamic"
+      data-board-grid
+      role="group"
+      aria-label="Celdas del crucigrama"
+      style="--cw-grid-cols: {{ preview_grid.grid_size.cols }}"
+    >
+      {% for row in range(preview_grid.grid_size.rows) %}
+        {% for col in range(preview_grid.grid_size.cols) %}
+          {% set keys = namespace(values=[]) %}
+          {% for placement in preview_grid.placements if placement.row == row and placement.col == col %}
+            {% set keys.values = keys.values + [placement.clue_key] %}
+          {% endfor %}
+          {% if [row, col] in preview_grid.blocked_cells %}
+          <div
+            class="cw-cell cw-cell--blocked"
+            data-row="{{ row }}"
+            data-col="{{ col }}"
+            aria-hidden="true"
+          ></div>
+          {% else %}
+          <button
+            type="button"
+            class="cw-cell cw-cell--button"
+            data-cell-index="{{ ns.index }}"
+            data-row="{{ row }}"
+            data-col="{{ col }}"
+            data-clue-keys="{{ keys.values|join(' ') }}"
+            aria-label="Fila {{ row + 1 }}, columna {{ col + 1 }}"
+          ></button>
+          {% set ns.index = ns.index + 1 %}
+          {% endif %}
+        {% endfor %}
+      {% endfor %}
+    </div>
+
+    <p id="cw-keyboard-status" class="cw-feedback" role="status" aria-live="polite">
+      Toca una celda y escribe con el teclado QWERTY o con tu teclado físico. ⇄ cambia la dirección y ✓ comprueba sin prisa.
+    </p>
+    <p id="cw-score-status" class="cw-status" data-score-status>
+      Tu mejor marca: 0 de {{ preview_grid.clues|length }} palabras.
+    </p>
+
+    {% include "partials/virtual_keyboard.html" %}
+
+    <div class="cw-demo-actions">
+      <button type="button" class="cw-button" data-save-progress>GUARDAR MI PROGRESO</button>
+      <p id="cw-sync-status" class="cw-feedback" role="status" aria-live="polite"></p>
+    </div>
   </div>
-
-  <p id="cw-keyboard-status" class="cw-feedback" role="status" aria-live="polite">
-    Toca una celda y escribe con el teclado QWERTY o con tu teclado físico. ⇄ cambia la dirección y ✓ comprueba sin prisa.
-  </p>
-  <p id="cw-score-status" class="cw-status" data-score-status>
-    Tu mejor marca: 0 de {{ preview_grid.clues|length }} palabras.
-  </p>
-
-  {% include "partials/virtual_keyboard.html" %}
-
-  <div class="cw-demo-actions">
-    <button type="button" class="cw-button" data-save-progress>GUARDAR MI PROGRESO</button>
-    <p id="cw-sync-status" class="cw-feedback" role="status" aria-live="polite"></p>
-  </div>
-
-  {% include "partials/post_game_summary.html" %}
 </section>

@@ -117,6 +117,7 @@ def test_manifest_metadata_and_icons(client: TestClient) -> None:
         ("/static/js/theme.js", "data-theme-choice"),
         ("/static/js/localSpeechService.js", "CruciLocalSpeech"),
         ("/static/js/audio.js", "speech.speak(spokenText(), {"),
+        ("/static/js/views.js", "CruciViews"),
         ("/static/js/postGameSummary.js", "data-summary-replay"),
         ("/static/js/board.js", "cruciword:boardchange"),
         ("/static/js/keyboard.js", "data-key-action"),
@@ -542,6 +543,27 @@ def test_audio_uses_local_speech_service_only(client: TestClient) -> None:
     assert "slow: 0.65" in service
 
 
+def test_audio_help_and_failure_status_are_accessible(client: TestClient) -> None:
+    html = client.get("/").text
+    css = client.get("/static/css/themes.css").text
+    audio = client.get("/static/js/audio.js").text
+    service = client.get("/static/js/localSpeechService.js").text
+
+    assert "¿No se escucha la voz en inglés sin conexión?" in html
+    assert "data-audio-help" in html
+    assert 'data-audio-status' in html
+    assert 'aria-live="polite"' in html
+    assert "Salida de texto a voz (TTS)" in html
+    assert "English (United States)" in html
+    assert "English (United Kingdom)" in html
+    assert "La voz se activa solo cuando tocás ESCUCHAR PISTA." in html
+    assert ".cw-audio-help" in css
+    assert ".cw-audio-status" in css
+    assert "voiceschanged" in service
+    assert "No se pudo iniciar la voz" in audio
+    assert "data-audio-warning" in audio
+
+
 def test_ambient_sound_control_is_accessible_and_local(client: TestClient) -> None:
     css = client.get("/static/css/themes.css").text
     service = client.get("/static/js/ambientAudioService.js").text
@@ -562,7 +584,7 @@ def test_ambient_sound_control_is_accessible_and_local(client: TestClient) -> No
 def test_service_worker_precaches_new_frontend_modules(client: TestClient) -> None:
     script = client.get("/static/sw.js").text
 
-    assert "cruciword-static-v25" in script
+    assert "cruciword-static-v27" in script
     for path in (
         "api.js",
         "classroomPanel.js",
@@ -572,6 +594,7 @@ def test_service_worker_precaches_new_frontend_modules(client: TestClient) -> No
         "ambientAudioControls.js",
         "localSpeechService.js",
         "audio.js",
+        "views.js",
         "postGameSummary.js",
         "grid-engine.js",
         "wordContext.js",
@@ -592,7 +615,7 @@ def test_service_worker_is_served_at_root_with_allowed_scope(
     assert script.status_code == 200
     assert script.headers["service-worker-allowed"] == "/"
     assert script.headers["content-type"].startswith("application/javascript")
-    assert "cruciword-static-v25" in script.text
+    assert "cruciword-static-v27" in script.text
     assert '.register("/sw.js", { scope: "/" })' in app
 
 
@@ -776,3 +799,69 @@ def test_check_feedback_tokens_meet_aaa_contrast(client: TestClient) -> None:
     assert ".cw-cell--review" in css
     assert ".cw-feedback--review" in css
     assert ".cw-cell--attention" in css
+
+
+def test_frontend_exposes_portada_tablero_and_resumen_views(
+    client: TestClient,
+) -> None:
+    html = client.get("/").text
+
+    assert "data-view-root" in html
+    assert 'data-view="portada"' in html
+    assert html.count('data-view-panel="') == 3
+    for view in ("portada", "tablero", "resumen"):
+        assert 'data-view-panel="' + view + '"' in html
+    assert html.index('data-view-panel="portada"') < html.index(
+        'data-view-panel="tablero"'
+    )
+    assert html.index('data-view-panel="tablero"') < html.index(
+        'data-view-panel="resumen"'
+    )
+    tablero = re.search(r'<section[^>]*data-view-panel="tablero"[^>]*>', html)
+    resumen = re.search(r'<section[^>]*data-view-panel="resumen"[^>]*>', html)
+    portada = re.search(r'<section[^>]*data-view-panel="portada"[^>]*>', html)
+    assert tablero is not None and "hidden" in tablero.group(0)
+    assert resumen is not None and "hidden" in resumen.group(0)
+    assert portada is not None and "hidden" not in portada.group(0)
+    assert 'data-view-go="tablero"' in html
+    assert 'data-view-go="portada"' in html
+    assert "data-next-mini" in html
+    assert "data-summary-view" in html
+    assert 'data-extra="cuenta"' in html
+    assert "/static/js/views.js" in html
+
+
+def test_views_module_switches_exclusive_panels(client: TestClient) -> None:
+    script = client.get("/static/js/views.js").text
+
+    assert "window.CruciViews" in script
+    assert "data-view-root" in script
+    assert "data-view-panel" in script
+    assert "data-view-go" in script
+    assert "cruciword:viewchange" in script
+    assert "CustomEvent" in script
+    assert "hidden" in script
+    assert "preventScroll" in script
+    assert "https://" not in script
+
+
+def test_inline_icons_are_local_and_decorative(client: TestClient) -> None:
+    html = client.get("/").text
+
+    assert "<svg" in html
+    assert "cw-dogear" in html
+    assert "cw-icon--chevron" in html
+    assert 'aria-hidden="true"' in html
+    assert 'focusable="false"' in html
+    assert "currentColor" in html
+
+
+def test_summary_uses_the_view_switcher_without_losing_hooks(
+    client: TestClient,
+) -> None:
+    script = client.get("/static/js/postGameSummary.js").text
+
+    assert "CruciViews" in script
+    assert "cruciword:viewchange" in script
+    assert 'views.show("resumen")' in script
+    assert 'views.show("tablero")' in script

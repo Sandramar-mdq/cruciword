@@ -39,6 +39,15 @@
     return current.CruciLocalSpeech || null;
   }
 
+  function viewsOf(target) {
+    var current = target || root || {};
+    return (
+      current.CruciViews ||
+      (current.window && current.window.CruciViews) ||
+      null
+    );
+  }
+
   function spokenWord(item) {
     if (typeof item === "string") {
       return item.trim();
@@ -247,6 +256,14 @@
   }
 
   function isOpen(target) {
+    var views = viewsOf(target);
+    if (
+      views &&
+      typeof views.current === "function" &&
+      views.current() === "resumen"
+    ) {
+      return true;
+    }
     var dialog = find(target, "[data-summary-dialog]");
     if (!dialog) {
       return false;
@@ -258,19 +275,26 @@
   }
 
   function close(target) {
+    var views = viewsOf(target);
     var dialog = find(target, "[data-summary-dialog]");
     stopSpeech(target);
-    if (!dialog) {
+    var previous = state.lastFocused;
+    state.lastFocused = null;
+    state.words = [];
+    if (
+      views &&
+      typeof views.show === "function" &&
+      typeof views.current === "function" &&
+      views.current() === "resumen"
+    ) {
+      views.show("tablero");
+    } else if (!dialog) {
       return false;
-    }
-    if (typeof dialog.close === "function" && isOpen(target)) {
+    } else if (typeof dialog.close === "function" && isOpen(target)) {
       dialog.close();
     } else if (typeof dialog.removeAttribute === "function") {
       dialog.removeAttribute("open");
     }
-    var previous = state.lastFocused;
-    state.lastFocused = null;
-    state.words = [];
     if (previous && typeof previous.focus === "function") {
       previous.focus();
     }
@@ -332,12 +356,22 @@
     renderWords(words, target);
     setStatus("", target);
 
+    var views = viewsOf(target);
     var dialog = find(target, "[data-summary-dialog]");
     var document = doc(target);
-    if (!dialog) {
+    var viewMode = views && typeof views.show === "function";
+    if (!dialog && !viewMode) {
       return false;
     }
     state.lastFocused = document && document.activeElement ? document.activeElement : null;
+    if (viewMode) {
+      views.show("resumen");
+      var viewReplay = find(target, "[data-summary-replay]");
+      if (viewReplay && typeof viewReplay.focus === "function") {
+        viewReplay.focus();
+      }
+      return true;
+    }
     if (typeof dialog.showModal === "function" && !isOpen(target)) {
       dialog.showModal();
     } else if (typeof dialog.setAttribute === "function") {
@@ -389,6 +423,17 @@
         if (previous && typeof previous.focus === "function") {
           previous.focus();
         }
+      });
+    }
+    if (typeof document.addEventListener === "function") {
+      document.addEventListener("cruciword:viewchange", function (event) {
+        var detail = event && event.detail ? event.detail : {};
+        if (detail.view === "resumen") {
+          return;
+        }
+        stopSpeech(target);
+        state.words = [];
+        state.lastFocused = null;
       });
     }
   }

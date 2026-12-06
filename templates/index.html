@@ -3,63 +3,16 @@
 {% block title %}CruciWord · Vocabulario a tu ritmo{% endblock %}
 
 {% block content %}
-<div class="grid gap-6">
-  <section class="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-    <div class="cw-card">
-      <p class="cw-kicker">Pasatiempo de vocabulario</p>
-      <h1 class="cw-title">CRUCI<strong>WORD</strong></h1>
-      <p class="cw-lead">
-        Aprende palabras en inglés con crucigramas hechos a tu medida. Elige un tema ambiental,
-        siéntate cómodamente y empieza cuando quieras.
-      </p>
-      <div class="cw-actions">
-        <a class="cw-button" href="#juego">JUGAR AHORA</a>
-        <button
-          type="button"
-          class="cw-button cw-button--secondary"
-          data-context-toggle
-          aria-expanded="false"
-          aria-controls="cw-context-panel"
-        >
-          PALABRAS EN CONTEXTO
-        </button>
-      </div>
-    </div>
-
-    <div class="cw-card" id="pista-ejemplo">
-      <h2 class="cw-subtitle">Así se ve una pista</h2>
-      <div class="cw-speech">
-        <span class="cw-kicker">Pista 1 · sinónimo</span>
-        <p><strong>HAPPY</strong> — contento, alegre.</p>
-      </div>
-      <div class="cw-grid" aria-hidden="true">
-        <div class="cw-cell cw-cell--active">H</div>
-        <div class="cw-cell">A</div>
-        <div class="cw-cell">P</div>
-        <div class="cw-cell">P</div>
-        <div class="cw-cell">Y</div>
-      </div>
-    </div>
-  </section>
-
-  <section
-    class="cw-card cw-context"
-    id="cw-context-panel"
-    data-context-panel
-    aria-labelledby="cw-context-title"
-    hidden
-  >
-    <h2 class="cw-subtitle" id="cw-context-title">PALABRAS EN CONTEXTO</h2>
-    <p class="cw-feedback" data-context-status role="status" aria-live="polite"></p>
-    <ul
-      class="cw-context__list"
-      data-context-list
-      aria-label="Oraciones de ejemplo de las palabras activas"
-    ></ul>
-  </section>
-
+<div
+  class="cw-flow"
+  data-demo-board
+  data-puzzle-id="{{ preview_grid.puzzle_id }}"
+  inputmode="none"
+  data-view-root
+  data-view="portada"
+>
+  {% include "partials/view_portada.html" %}
   {% include "partials/game_demo.html" %}
-  {% include "partials/auth_panel.html" %}
-  {% include "partials/classroom_panel.html" %}
+  {% include "partials/post_game_summary.html" %}
 </div>
 {% endblock %}

@@ -1,0 +1,55 @@
+{% macro arrow(direction="right") -%}
+<svg
+  class="cw-icon cw-icon--arrow cw-icon--arrow-{{ direction }}"
+  viewBox="0 0 24 24"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path
+    d="M4 12.4C8.6 12.1 13.9 12.2 19.4 12.1"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2.4"
+    stroke-linecap="round"
+  ></path>
+  <path
+    d="M14.2 6.4C16.2 8.5 17.8 10.3 19.9 12.1C17.8 13.9 16.1 15.7 14.1 17.8"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  ></path>
+</svg>
+{%- endmacro %}
+
+{% macro chevron() -%}
+<svg
+  class="cw-icon cw-icon--chevron"
+  viewBox="0 0 24 24"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path
+    d="M5 8.4C7.8 11.2 10.2 13.7 12.1 16.2C13.9 13.8 16.3 11.3 19.1 8.4"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  ></path>
+</svg>
+{%- endmacro %}
+
+{% macro dogear() -%}
+<svg
+  class="cw-dogear"
+  viewBox="0 0 48 48"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path class="cw-dogear__fold" d="M48 0L48 48L0 0Z"></path>
+  <path class="cw-dogear__edge" d="M0 0L48 48"></path>
+  <path class="cw-dogear__crease" d="M48 0L24 24"></path>
+</svg>
+{%- endmacro %}

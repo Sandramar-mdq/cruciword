@@ -1,4 +1,4 @@
-var CACHE_NAME = "cruciword-static-v25";
+var CACHE_NAME = "cruciword-static-v27";
 var OFFLINE_URL = "/";
 
 var PRECACHE_URLS = [
@@ -16,6 +16,7 @@ var PRECACHE_URLS = [
   "/static/js/theme.js",
   "/static/js/localSpeechService.js",
   "/static/js/audio.js",
+  "/static/js/views.js",
   "/static/js/postGameSummary.js",
   "/static/js/grid-engine.js",
   "/static/js/wordContext.js",

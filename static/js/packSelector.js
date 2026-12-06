@@ -205,6 +205,46 @@
     return window.CruciBoard.loadPuzzle(puzzleId);
   }
 
+  function showView(name) {
+    if (window.CruciViews && typeof window.CruciViews.show === "function") {
+      window.CruciViews.show(name);
+    }
+  }
+
+  function next() {
+    if (state.block && miniSelect && miniSelect.options.length) {
+      var miniIndex = miniSelect.selectedIndex;
+      if (miniIndex >= 0 && miniIndex + 1 < miniSelect.options.length) {
+        miniSelect.value = miniSelect.options[miniIndex + 1].value;
+        showMini(miniSelect.value);
+        showView("tablero");
+        return true;
+      }
+      return false;
+    }
+    if (
+      puzzleSelect &&
+      puzzleSelect.options.length &&
+      puzzleSelect.selectedIndex + 1 < puzzleSelect.options.length
+    ) {
+      puzzleSelect.value =
+        puzzleSelect.options[puzzleSelect.selectedIndex + 1].value;
+      if (window.CruciBoard && typeof window.CruciBoard.loadPuzzle === "function") {
+        window.CruciBoard.loadPuzzle(puzzleSelect.value);
+      }
+      showView("tablero");
+      return true;
+    }
+    return false;
+  }
+
+  function advance() {
+    if (!next()) {
+      showView("portada");
+    }
+    return true;
+  }
+
   function setSource(source) {
     var packsMode = source === "packs";
     setVisible(packControls, packsMode);
@@ -239,9 +279,18 @@
         showMini(miniSelect.value);
       });
     }
+    var nextButton = document.querySelector("[data-next-mini]");
+    if (nextButton) {
+      nextButton.addEventListener("click", function () {
+        advance();
+      });
+    }
   }
 
   wire();
+  window.CruciPacks = {
+    next: advance
+  };
   if (sourceSelect && sourceSelect.value === "packs") {
     setSource("packs");
   }

@@ -1,0 +1,125 @@
+{% from "partials/icons.html" import arrow, chevron, dogear %}
+<section
+  class="cw-view cw-view--portada"
+  data-view-panel="portada"
+  aria-labelledby="portada-titulo"
+>
+  <div class="grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
+    <div class="cw-card cw-card--actionable">
+      {{ dogear() }}
+      <p class="cw-kicker">Pasatiempo de vocabulario</p>
+      <h1 class="cw-title" id="portada-titulo">CRUCI<strong>WORD</strong></h1>
+      <p class="cw-lead">
+        Aprende palabras en inglés con crucigramas hechos a tu medida. Elige un tema ambiental,
+        siéntate cómodamente y empieza cuando quieras.
+      </p>
+      <div class="cw-actions">
+        <button type="button" class="cw-button" data-view-go="tablero">
+          JUGAR AHORA
+          {{ arrow("right") }}
+        </button>
+        <button
+          type="button"
+          class="cw-button cw-button--secondary"
+          data-context-toggle
+          aria-expanded="false"
+          aria-controls="cw-context-panel"
+        >
+          PALABRAS EN CONTEXTO
+          {{ chevron() }}
+        </button>
+      </div>
+    </div>
+
+    <div class="cw-card" id="pista-ejemplo">
+      <h2 class="cw-subtitle">Así se ve una pista</h2>
+      <div class="cw-speech">
+        <span class="cw-kicker">Pista 1 · sinónimo</span>
+        <p><strong>HAPPY</strong> — contento, alegre.</p>
+      </div>
+      <div class="cw-grid" aria-hidden="true">
+        <div class="cw-cell cw-cell--active">H</div>
+        <div class="cw-cell">A</div>
+        <div class="cw-cell">P</div>
+        <div class="cw-cell">P</div>
+        <div class="cw-cell">Y</div>
+      </div>
+    </div>
+  </div>
+
+  {% include "partials/audio_help.html" %}
+
+  <section
+    class="cw-card cw-context"
+    id="cw-context-panel"
+    data-context-panel
+    aria-labelledby="cw-context-title"
+    hidden
+  >
+    <h2 class="cw-subtitle" id="cw-context-title">PALABRAS EN CONTEXTO</h2>
+    <p class="cw-feedback" data-context-status role="status" aria-live="polite"></p>
+    <ul
+      class="cw-context__list"
+      data-context-list
+      aria-label="Oraciones de ejemplo de las palabras activas"
+    ></ul>
+  </section>
+
+  <section class="cw-card cw-card--actionable" aria-labelledby="selector-titulo">
+    {{ dogear() }}
+    <p class="cw-kicker">Elige tu práctica</p>
+    <h2 class="cw-subtitle" id="selector-titulo">PACK Y BLOQUE</h2>
+    <p class="cw-lead">
+      Empieza con un crucigrama del curso o abre un pack de práctica y elige el bloque
+      que quieras entrenar hoy.
+    </p>
+
+    <div class="cw-demo-filters">
+      <label class="cw-field-label" for="cw-source-select">Contenido</label>
+      <select id="cw-source-select" data-source-select>
+        <option value="puzzles">Crucigramas del curso</option>
+        <option value="packs">Packs de práctica</option>
+      </select>
+    </div>
+
+    <div class="cw-demo-filters" data-pack-controls hidden>
+      <label class="cw-field-label" for="cw-pack-select">Pack</label>
+      <select id="cw-pack-select" data-pack-select></select>
+      <label class="cw-field-label" for="cw-block-select">Bloque</label>
+      <select id="cw-block-select" data-block-select></select>
+      <label class="cw-field-label" for="cw-mini-select">Minicrucigrama</label>
+      <select id="cw-mini-select" data-mini-select></select>
+      <p class="cw-feedback" data-pack-status role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="cw-demo-filters" data-puzzle-controls>
+      <label class="cw-field-label" for="cw-level-select">Nivel</label>
+      <select id="cw-level-select" data-level-select>
+        <option value="A1">A1 · Primeras palabras</option>
+        <option value="A2">A2 · Hogar y ciudad</option>
+        <option value="B1">B1 · Viaje y memoria</option>
+        <option value="B2">B2 · Logros y retos</option>
+        <option value="C1">C1 · Ideas precisas</option>
+      </select>
+      <label class="cw-field-label" for="cw-puzzle-select">Crucigrama</label>
+      <select id="cw-puzzle-select" data-puzzle-select>
+        <option value="1">Primeras palabras · A1</option>
+      </select>
+    </div>
+
+    <div class="cw-actions">
+      <button type="button" class="cw-button" data-view-go="tablero">
+        IR AL TABLERO
+        {{ arrow("right") }}
+      </button>
+    </div>
+  </section>
+
+  <details class="cw-card cw-extra" data-extra="cuenta">
+    <summary>MI CUENTA Y MIS AULAS</summary>
+    <div class="cw-extra__body">
+      {% include "partials/auth_panel.html" %}
+      {% include "partials/classroom_panel.html" %}
+    </div>
+  </details>
+</section>
