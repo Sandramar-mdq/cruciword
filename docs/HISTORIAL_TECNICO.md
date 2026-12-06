@@ -546,3 +546,75 @@ La Etapa 8 (`v24.1`) se centró en enriquecer la experiencia de comprensión lec
 ---
 
 
+Informe Técnico: Arquitectura Multipantalla Mobile-First y Resiliencia TTS Offline (CruciWord v25.0)
+
+Fecha: 06 de Diciembre de 2026
+
+Versión de Service Worker: cruciword-static-v27
+
+Estado de Pruebas: 332 passed (Pytest), ruff check . (Sin errores), node --check (Validado)
+
+1. Resumen Ejecutivo
+
+En esta iteración se resolvieron dos desafíos críticos para la experiencia en dispositivos móviles de CruciWord bajo su arquitectura offline-first y de costo operativo cero:
+
+Rediseño de Navegación (Etapa 9 - v25.0): Se eliminó el desplazamiento vertical extenso (scroll infinito) en pantallas móviles mediante la transición hacia una arquitectura de 3 vistas exclusivas (Portada, Tablero y Resumen), adoptando una estética minimalista inspirada en revistas de crucigramas impresas y cómic clásico entintado.
+
+Hardening de Síntesis de Voz Offline (TTS): Se resolvió el fallo silencioso en la reproducción de audio en navegadores móviles y de escritorio mediante el manejo asíncrono del evento voiceschanged, implementación de cascada de respaldo (fallback) de voces y la incorporación de un sistema preventivo de diagnóstico y ayuda para el usuario final.
+
+2. Arquitectura Multipantalla e Identidad Visual
+
+2.1. Separación de Vistas Exclusivas (static/js/views.js y templates/)
+
+Se desacopló la interfaz monolítica en tres paneles independientes controlados mediante el módulo Vanilla ES5 CruciViews (window.CruciViews), sin dependencias externas ni enrutadores pesados:
+
+Vista Portada (templates/partials/view_portada.html): Contiene la presentación, los selectores de Pack/Bloque/Nivel, el desplegable de Palabras en Contexto y un elemento <details> colapsable para las funciones secundarias de Cuenta y Aulas (reduciendo el ruido visual).
+
+Vista Tablero (templates/partials/game_demo.html): Optimizada para el viewport móvil. Incluye una barra de herramientas compacta con acceso directo para volver a la portada, solicitar pista y reproducir audio, junto con un carrusel horizontal con scroll-snap para las pistas en pantallas pequeñas.
+
+Vista Resumen (templates/partials/post_game_summary.html): Reemplaza el comportamiento modal anterior por una vista integrada de cierre de partida con acceso directo al siguiente minicrucigrama ([data-next-mini]), conservando compatibilidad de respaldo con <dialog> para los entornos de prueba automatizados.
+
+2.2. Estética de Revista Impresa y Cómic Entintado
+
+Iconografía SVG Inline (templates/partials/icons.html): Se incorporaron macros Jinja ultraligeras con trazo de tinta artesanal (stroke="currentColor"), destacando el indicador de esquina doblada (dog-ear) en la zona ergonómica inferior derecha para simular el paso de página.
+
+Hojas de Estilo (static/css/themes.css): Se definieron contenedores estilo viñeta con bordes sólidos de tinta (2px–3px), sombras duras desplazadas sin desenfoque (blur: 0) y compatibilidad total con los temas visuales existentes (Papel Crema, Edición Domingo y Pizarra Nocturna).
+
+3. Resiliencia del Motor de Audio Offline (TTS)
+
+3.1. Carga Asíncrona y Cascada de Respaldo (static/js/localSpeechService.js)
+
+Los motores de síntesis de voz nativos del navegador (window.speechSynthesis) suelen devolver un arreglo vacío en la carga inicial en sistemas móviles (especialmente Android/Chrome). Para evitar fallos silenciosos:
+
+Gestión de voiceschanged: Se implementó un mecanismo de espera segura con token de generación y un temporizador de respaldo de ~400 ms si el evento del sistema operativo no se dispara a tiempo.
+
+Selección Jerárquica de Voz (getVoice()): Se estableció una ruta de degradación elegante:
+
+Coincidencia exacta con en-US o en-GB.
+
+Cualquier variante disponible con prefijo en-*.
+
+Primera voz disponible en el sistema operativo (voices[0]).
+
+Limpieza de Cola: Ejecución preventiva de synth.cancel() antes de nuevas locuciones y cancelación limpia de pendientes al invocar stop().
+
+3.2. Diagnóstico Contextual y Guía de Usuario (static/js/audio.js y audio_help.html)
+
+Aviso Inteligente en Tablero: Si la síntesis de voz falla por ausencia de paquetes TTS en el dispositivo, se muestra una notificación accesible (role="status", aria-live="polite") debajo de la barra de herramientas sin interrumpir el flujo de juego, ignorando errores derivados de interrupciones manuales del usuario.
+
+Guía de Solución en Portada (templates/partials/audio_help.html): Al detectarse un fallo real de audio, la aplicación despliega automáticamente la tarjeta de ayuda en la Portada con instrucciones sencillas para descargar los paquetes de voz en inglés en dispositivos Android y computadoras.
+
+4. Caché Offline y Aseguramiento de Calidad (QA)
+
+Service Worker (static/sw.js): Actualizado a la versión cruciword-static-v27, precargando el nuevo módulo views.js y los activos actualizados para garantizar operatividad total sin conexión a internet.
+
+Cobertura de Pruebas:
+
+tests/test_local_speech_service.py: Validación de espera asíncrona, fallback de idiomas y limpieza de temporizadores.
+
+tests/test_clue_speech_integration.py: Simulación de fallos de inicio, reintentos y prevención de falsos positivos al detener manualmente.
+
+tests/test_frontend.py: Verificación de las 3 vistas exclusivas, atributos data-*, iconografía SVG inline, estilos de viñeta y precaché v27.
+
+---
+
