@@ -42,7 +42,7 @@
 
   function disabledService() {
     showWarning(
-      "Este navegador no puede leer en voz alta. Revisá la guía de audio en la Portada."
+      "Este navegador no puede leer en voz alta. Revisá la guía de audio en el Tablero."
     );
     if (button) {
       button.disabled = true;
@@ -109,7 +109,7 @@
 
   function warnStartFailure() {
     showWarning(
-      "No se pudo iniciar la voz. Revisá la guía de audio en la Portada."
+      "No se pudo iniciar la voz. Revisá la guía de audio en el Tablero."
     );
   }
 

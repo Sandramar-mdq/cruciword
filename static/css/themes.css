@@ -218,9 +218,15 @@ h3,
 }
 
 .cw-sound-icon {
+  display: block;
   flex-shrink: 0;
   height: 20px;
   width: 20px;
+}
+
+.cw-sound-icon--on[hidden],
+.cw-sound-icon--muted[hidden] {
+  display: none;
 }
 
 .cw-theme-button,
@@ -772,7 +778,12 @@ main,
 }
 
 .cw-clue--active {
-  border-left-color: var(--cw-accent);
+  background-color: var(--cw-accent);
+  border-color: var(--cw-outline);
+  border-left-width: 8px;
+  box-shadow: 3px 3px 0 var(--cw-shadow);
+  color: var(--cw-accent-contrast);
+  font-weight: 700;
 }
 
 .cw-clue--correct {

@@ -618,3 +618,42 @@ tests/test_frontend.py: Verificación de las 3 vistas exclusivas, atributos data
 
 ---
 
+# Etapa 10: QA Mobile Fixes, Flujo de Usuario y Persistencia por Cuenta
+
+- **Fecha:** 2026-12-07
+- **Proyecto:** CruciWord (PWA educativa de crucigramas en inglés — niveles CEFR)
+- **Arquitectura y restricciones:** FastAPI, Vanilla JS (ES5/ES6 sin frameworks), CSS con variables de tema (*Papel Crema*, *Edición Domingo* y *Pizarra Nocturna*), diseño *offline-first* y cero costo (sin llamadas a APIs externas de IA ni servicios pagos en tiempo de ejecución; `/api/` excluido de caché del Service Worker; 3 vistas exclusivas en `CruciViews`: `portada`, `tablero` y `resumen`; preservación de hooks `data-*` y exactamente 2 ocurrencias de `inputmode="none"`).
+
+## Resumen ejecutivo
+
+En esta etapa se consolidó el flujo de cuenta y persistencia de práctica tanto en local (`localStorage` con aislamiento por alcance `guest` vs. `user:<id>` y cola sincronizada) como en backend (`user_practice_states` y endpoints `GET/PUT /api/users/me/practice`). Asimismo, se reordenó la vista **Portada** para priorizar la cuenta y la selección de partida antes de jugar, se reubicaron **Palabras en Contexto** y la ayuda de voz sin conexión dentro de **Tablero**, se mejoró la usabilidad en móvil (desplazamiento horizontal de pista activa, alto contraste en los 3 temas, iconos SVG de sonido y pistas sin repetir definición) y se actualizó el Service Worker a `cruciword-static-v28`.
+
+## Cambios implementados
+
+### 1. Persistencia local por cuenta, autoguardado y sincronización
+- **`static/js/storage.js`:** incorporación de gestión de alcance (`guest` por defecto y `user:<id>`), migración única de progreso `guest` hacia un scope de usuario vacío sin sobrescribir perfiles existentes, preservación de datos locales al cerrar sesión y etiquetado/filtrado por `owner_id` en la cola de sincronización para evitar mezclar envíos entre cuentas.
+- **`static/js/practiceState.js` (nuevo módulo):** centralización de selección activa, claves de ítem (`puzzle:<id>` y `pack:<packId>:<blockId>:<miniId>`), *snapshots* de progreso (letras, respuestas, pistas usadas, puntaje, palabras resueltas, estado completado y detalle cacheado), fusión por `updated_at` y emisión de `cruciword:practicerestored`.
+- **`static/js/board.js`, `static/js/packSelector.js`, `static/js/api.js` y `static/js/app.js`:** integración de `CruciPractice` con autoguardado con *debounce* (cambios de grilla, pistas, comprobación, resumen, `pagehide` y `visibilitychange`), respaldo *offline* de la última grilla, caché de perfil y restauración resiliente de sesión, y drenado coalescente de colas al reconectar.
+
+### 2. Backend de estado de práctica (`user_practice_states`)
+- **Modelo y migración (`models.py` y migración `8f3d2a1c7b90`):** nueva tabla `user_practice_states` con unicidad `(user_id, item_key)` y relación en cascada desde `users.id` (y referencia opcional a `puzzles.id`), preservando `UserProgress` y las métricas de aulas sin cambios disruptivos.
+- **Esquemas y rutas (`app/schemas/practice.py`, `app/api/routes/practice.py` y `app/main.py`):** endpoints autenticados `GET /api/users/me/practice` y `PUT /api/users/me/practice` con validación estricta de `source` (`puzzle` | `packs`), longitudes de identificadores, coordenadas `row:col`, letras `A-Z`, tamaño máximo de *snapshot*, verificación de existencia de *puzzle* o *pack/bloque/mini* y ausencia de filtración de soluciones.
+
+### 3. Reordenamiento de vistas y reubicación de ayudas
+- **`templates/partials/view_portada.html`:** orden vertical estructurado con **"Mi cuenta y mis aulas"** (`<details class="cw-card cw-extra" data-extra="cuenta" open>`) al inicio, seguido del selector de Nivel/Pack/Bloque y un único botón **"JUGAR AHORA"** (`data-view-go="tablero"`) al pie. Se retiraron de Portada los accesos/paneles de **Palabras en Contexto** y `audio_help.html`, y se ajustó `#pista-ejemplo` para mostrar definición y una oración de ejemplo distinta sin etiquetarla como sinónimo.
+- **`templates/partials/game_demo.html` y `static/js/audio.js`:** reubicación de **Palabras en Contexto** (`#cw-context-panel`, colapsado por defecto) debajo del teclado en Tablero, colocación de `audio_help.html` debajo del control de audio/sonido y actualización de referencias textuales hacia el Tablero.
+
+### 4. Mejoras de interfaz, audio, pistas y Service Worker
+- **Iconos de sonido (`templates/partials/icons.html`, `templates/partials/sound_toggle.html` y `static/js/ambientAudioControls.js`):** macros SVG inline `.cw-sound-icon--on` y `.cw-sound-icon--muted` con `stroke="currentColor"` y alternancia mutuamente excluyente controlada por `sync()` mediante `hidden`.
+- **Pista activa en móvil y temas (`static/js/board.js` y `static/css/themes.css`):** desplazamiento horizontal suave en `[data-clue-list]` alineando `.cw-clue--active` al margen izquierdo (respetando `prefers-reduced-motion` y entornos sin *overflow* o *mocks* Node) y estilo de alto contraste con borde de tinta marcado en *Papel Crema*, *Edición Domingo* y *Pizarra Nocturna*.
+- **Pistas sin repetir definición (`static/js/board.js`):** normalización y comparación de `static_hint` frente a `clue_text` en `hintMessage()` y `showHint()`, recurriendo a ejemplo contextual, longitud de palabra o mensaje guía sin exponer ni inferir respuestas.
+- **Service Worker (`static/sw.js`):** actualización de `CACHE_NAME` a `cruciword-static-v28` y precaché de `static/js/practiceState.js`.
+
+## Verificación y QA
+- **Suite de pruebas (`pytest`):** 345 pruebas en verde, incluyendo cobertura de API de práctica, esquema de base de datos, estructura de vistas/hooks y persistencia/aislamiento por cuenta.
+- **Calidad estática y sintaxis:** `ruff check .`, `compileall`, `node --check` sobre los módulos JS/SW y compilación CSS (`npm run build:css`) completados sin errores.
+
+
+---
+
+

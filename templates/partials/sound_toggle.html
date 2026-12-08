@@ -1,3 +1,4 @@
+{% from "partials/icons.html" import sound_muted, sound_on %}
 <div class="cw-sound-control">
   <button
     type="button"
@@ -6,36 +7,8 @@
     aria-pressed="true"
     aria-label="Activar efectos de sonido"
   >
-    <svg
-      class="cw-sound-icon cw-sound-icon--muted"
-      aria-hidden="true"
-      focusable="false"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-    >
-      <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" stroke="none" />
-      <path d="M17 9l4 6M21 9l-4 6" />
-    </svg>
-    <svg
-      class="cw-sound-icon cw-sound-icon--on"
-      aria-hidden="true"
-      focusable="false"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      hidden
-    >
-      <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" stroke="none" />
-      <path d="M17 8c1.5 1.2 2.2 2.5 2.2 4s-.7 2.8-2.2 4" />
-      <path d="M20 5c2.4 2 3.6 4.3 3.6 7s-1.2 5-3.6 7" />
-    </svg>
+    {{ sound_muted(hidden=false) }}
+    {{ sound_on(hidden=true) }}
     <span class="cw-sound-toggle__label" data-sound-toggle-label>
       SONIDO SILENCIADO
     </span>

@@ -26,6 +26,15 @@
     return window.CruciApi;
   }
 
+  function practice() {
+    return window.CruciPractice;
+  }
+
+  function savedSelection() {
+    var client = practice();
+    return client && typeof client.current === "function" ? client.current() : null;
+  }
+
   function setStatus(message, kind) {
     if (!packStatus) {
       return;
@@ -129,7 +138,11 @@
       })
       .catch(function () {
         if (request === state.blockRequest) {
-          setStatus("No pudimos cargar el bloque; elige otro o sigue con tu crucigrama.", "review");
+          var boardApi = window.CruciBoard;
+          if (boardApi && typeof boardApi.loadCachedDetail === "function") {
+            boardApi.loadCachedDetail();
+          }
+          setStatus("No pudimos cargar el bloque; retomamos tu última partida guardada.", "review");
         }
         return null;
       });
@@ -166,8 +179,17 @@
       setStatus("Los packs no están disponibles ahora; sigue con tu crucigrama.", "review");
       return Promise.resolve(null);
     }
+    var saved = savedSelection();
     if (state.packsLoaded) {
-      return selectPack(packSelect ? packSelect.value : "");
+      return selectPack(
+        saved && saved.source === "packs" && saved.pack_id
+          ? saved.pack_id
+          : packSelect
+            ? packSelect.value
+            : "",
+        saved && saved.source === "packs" ? saved.block_id : null,
+        saved && saved.source === "packs" ? saved.mini_id : null
+      );
     }
     setStatus("Cargando packs...", "");
     return client
@@ -179,6 +201,12 @@
           setStatus("Todavía no hay packs disponibles.", "review");
           return null;
         }
+        var preferredPack =
+          saved && saved.source === "packs" && saved.pack_id
+            ? saved.pack_id
+            : packSelect
+              ? packSelect.value
+              : "";
         var packId = fillSelect(
           packSelect,
           state.packs,
@@ -186,12 +214,20 @@
           function (pack) {
             return pack.title + " · " + pack.level;
           },
-          packSelect ? packSelect.value : ""
+          preferredPack
         );
-        return selectPack(packId);
+        return selectPack(
+          packId,
+          saved && saved.source === "packs" ? saved.block_id : null,
+          saved && saved.source === "packs" ? saved.mini_id : null
+        );
       })
       .catch(function () {
-        setStatus("No pudimos cargar los packs; sigue con tu crucigrama.", "review");
+        var boardApi = window.CruciBoard;
+        if (boardApi && typeof boardApi.loadCachedDetail === "function") {
+          boardApi.loadCachedDetail();
+        }
+        setStatus("No pudimos cargar los packs; retomamos tu última partida guardada.", "review");
         return null;
       });
   }
@@ -255,6 +291,23 @@
     return showPuzzles();
   }
 
+  function applySavedSelection() {
+    var saved = savedSelection();
+    if (!saved) {
+      return false;
+    }
+    if (sourceSelect) {
+      sourceSelect.value = saved.source;
+    }
+    if (saved.source === "packs") {
+      setSource("packs");
+      return true;
+    }
+    setVisible(packControls, false);
+    setVisible(puzzleControls, true);
+    return false;
+  }
+
   function wire() {
     if (sourceSelect) {
       sourceSelect.addEventListener("change", function () {
@@ -288,10 +341,16 @@
   }
 
   wire();
+  if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
+    document.addEventListener("cruciword:practicerestored", applySavedSelection);
+    document.addEventListener("cruciword:practicescopechange", applySavedSelection);
+  }
   window.CruciPacks = {
     next: advance
   };
-  if (sourceSelect && sourceSelect.value === "packs") {
+  if (sourceSelect && savedSelection() && savedSelection().source === "packs") {
+    setSource("packs");
+  } else if (sourceSelect && sourceSelect.value === "packs") {
     setSource("packs");
   }
 }());

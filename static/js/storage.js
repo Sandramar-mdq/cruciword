@@ -4,14 +4,18 @@
   var KEYS = Object.freeze({
     theme: "cruciword:theme",
     progress: "cruciword:progress",
+    practice: "cruciword:practice",
     queue: "cruciword:sync-queue",
     session: "cruciword:session",
+    profile: "cruciword:profile",
     classrooms: "cruciword:classrooms",
     wordLists: "cruciword:classroom-word-lists",
     classroomProgress: "cruciword:classroom-progress",
     audio: "cruciword:clues-audio",
     ambientMuted: "cruciword_audio_muted"
   });
+
+  var activeScope = "guest";
 
   function read(key, fallback) {
     try {
@@ -48,8 +52,92 @@
     return Date.now().toString(36) + Math.random().toString(36).slice(2);
   }
 
+  function normalizeScope(scope) {
+    var value = String(scope || "guest");
+    if (value === "guest") {
+      return "guest";
+    }
+    var id = value.replace(/^user:/, "").replace(/[^A-Za-z0-9_-]/g, "");
+    return id ? "user:" + id : "guest";
+  }
+
+  function scopeSuffix(scope) {
+    var value = normalizeScope(scope || activeScope);
+    return value === "guest" ? "" : ":" + value;
+  }
+
+  function scopedKey(base, scope) {
+    return base + scopeSuffix(scope);
+  }
+
+  function currentOwnerId() {
+    var value = normalizeScope(activeScope);
+    return value === "guest" ? null : value.replace(/^user:/, "");
+  }
+
+  function migrateLegacyProgress(scope) {
+    var value = normalizeScope(scope);
+    if (value === "guest") {
+      return false;
+    }
+    var target = scopedKey(KEYS.progress, value);
+    try {
+      if (window.localStorage.getItem(target) !== null) {
+        return false;
+      }
+    } catch (error) {
+      return false;
+    }
+    var legacy = read(KEYS.progress, null);
+    if (legacy === null || typeof legacy !== "object" || Array.isArray(legacy)) {
+      return false;
+    }
+    if (!Object.keys(legacy).length) {
+      return false;
+    }
+    return write(target, legacy);
+  }
+
+  function migrateLegacyPractice(scope) {
+    var value = normalizeScope(scope);
+    if (value === "guest") {
+      return false;
+    }
+    var target = scopedKey(KEYS.practice, value);
+    try {
+      if (window.localStorage.getItem(target) !== null) {
+        return false;
+      }
+    } catch (error) {
+      return false;
+    }
+    var legacy = read(KEYS.practice, null);
+    if (legacy === null || typeof legacy !== "object" || Array.isArray(legacy)) {
+      return false;
+    }
+    if (!Object.keys(legacy).length) {
+      return false;
+    }
+    return write(target, legacy);
+  }
+
   var api = {
     keys: KEYS,
+
+    setScope: function (scope) {
+      activeScope = normalizeScope(scope);
+      migrateLegacyProgress(activeScope);
+      migrateLegacyPractice(activeScope);
+      return activeScope;
+    },
+
+    getScope: function () {
+      return activeScope;
+    },
+
+    getOwnerId: function () {
+      return currentOwnerId();
+    },
 
     getTheme: function () {
       return read(KEYS.theme, null);
@@ -69,6 +157,19 @@
 
     clearSession: function () {
       return write(KEYS.session, null);
+    },
+
+    getProfile: function () {
+      var profile = read(KEYS.profile, null);
+      return profile && typeof profile === "object" ? profile : null;
+    },
+
+    setProfile: function (profile) {
+      return write(KEYS.profile, profile || null);
+    },
+
+    clearProfile: function () {
+      return write(KEYS.profile, null);
     },
 
     getAudio: function () {
@@ -195,35 +296,51 @@
       return write(KEYS.classroomProgress, {});
     },
 
-    getProgress: function () {
-      return objectOrEmpty(read(KEYS.progress, {}));
+    getProgress: function (scope) {
+      return objectOrEmpty(read(scopedKey(KEYS.progress, scope || activeScope), {}));
     },
 
-    getPuzzleProgress: function (puzzleId) {
-      return objectOrEmpty(api.getProgress()[puzzleId]);
+    getPuzzleProgress: function (puzzleId, scope) {
+      return objectOrEmpty(api.getProgress(scope)[puzzleId]);
     },
 
-    saveProgress: function (puzzleId, patch) {
-      var all = api.getProgress();
+    saveProgress: function (puzzleId, patch, scope) {
+      var all = api.getProgress(scope);
       var previous = objectOrEmpty(all[puzzleId]);
       var updated = Object.assign({}, previous, objectOrEmpty(patch), {
         updatedAt: new Date().toISOString()
       });
       all[puzzleId] = updated;
-      write(KEYS.progress, all);
+      write(scopedKey(KEYS.progress, scope || activeScope), all);
       return updated;
     },
 
-    clearProgress: function () {
-      return write(KEYS.progress, {});
+    clearProgress: function (scope) {
+      return write(scopedKey(KEYS.progress, scope || activeScope), {});
+    },
+
+    getPractice: function (scope) {
+      var practice = read(scopedKey(KEYS.practice, scope || activeScope), null);
+      return practice && typeof practice === "object" ? practice : null;
+    },
+
+    savePractice: function (practice, scope) {
+      var value = objectOrEmpty(practice);
+      write(scopedKey(KEYS.practice, scope || activeScope), value);
+      return value;
+    },
+
+    clearPractice: function (scope) {
+      return write(scopedKey(KEYS.practice, scope || activeScope), null);
     },
 
     getQueue: function () {
       return arrayOrEmpty(read(KEYS.queue, []));
     },
 
-    enqueue: function (payload) {
+    enqueue: function (payload, ownerId) {
       var request = objectOrEmpty(payload);
+      var owner = ownerId === undefined ? currentOwnerId() : ownerId;
       var item = {
         id: newId(),
         url: String(request.url || ""),
@@ -231,6 +348,9 @@
         body: request.body === undefined ? null : request.body,
         createdAt: new Date().toISOString()
       };
+      if (owner !== null && owner !== undefined && String(owner).length) {
+        item.owner_id = String(owner);
+      }
       var queue = api.getQueue();
       queue.push(item);
       write(KEYS.queue, queue);

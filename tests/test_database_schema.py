@@ -18,6 +18,7 @@ from models import (
     Puzzle,
     PuzzleWord,
     User,
+    UserPracticeState,
     UserProgress,
     UserRole,
     Word,
@@ -33,6 +34,7 @@ EXPECTED_TABLES = {
     "puzzles",
     "puzzle_words",
     "user_progress",
+    "user_practice_states",
     "word_lists",
     "word_list_words",
     "classroom_word_lists",
@@ -109,6 +111,19 @@ def test_expected_columns() -> None:
             "retention_completed_at",
             "updated_at",
         },
+        "user_practice_states": {
+            "id",
+            "user_id",
+            "item_key",
+            "source",
+            "level",
+            "puzzle_id",
+            "pack_id",
+            "block_id",
+            "mini_id",
+            "snapshot",
+            "updated_at",
+        },
         "word_lists": {
             "id",
             "teacher_id",
@@ -138,6 +153,8 @@ def test_foreign_keys_use_cascade() -> None:
     assert _ondelete("student_classrooms", "classroom_id") == "CASCADE"
     assert _ondelete("user_progress", "user_id") == "CASCADE"
     assert _ondelete("user_progress", "puzzle_id") == "CASCADE"
+    assert _ondelete("user_practice_states", "user_id") == "CASCADE"
+    assert _ondelete("user_practice_states", "puzzle_id") == "CASCADE"
     assert _ondelete("word_lists", "teacher_id") == "CASCADE"
     assert _ondelete("word_lists", "classroom_id") == "CASCADE"
     assert _ondelete("classroom_word_lists", "classroom_id") == "CASCADE"
@@ -145,9 +162,13 @@ def test_foreign_keys_use_cascade() -> None:
 
 
 def test_relationships_are_configured() -> None:
-    assert {"classrooms_taught", "classrooms_enrolled", "word_lists", "progress"} <= set(
-        sa_inspect(User).relationships.keys()
-    )
+    assert {
+        "classrooms_taught",
+        "classrooms_enrolled",
+        "word_lists",
+        "progress",
+        "practice_states",
+    } <= set(sa_inspect(User).relationships.keys())
     assert {"teacher", "students", "puzzles", "word_lists", "assigned_word_lists"} <= set(
         sa_inspect(Classroom).relationships.keys()
     )
@@ -156,6 +177,9 @@ def test_relationships_are_configured() -> None:
     )
     assert {"puzzle", "word"} <= set(sa_inspect(PuzzleWord).relationships.keys())
     assert {"user", "puzzle"} <= set(sa_inspect(UserProgress).relationships.keys())
+    assert {"user", "puzzle"} <= set(
+        sa_inspect(UserPracticeState).relationships.keys()
+    )
     assert set(sa_inspect(Word).relationships.keys()) == {"word_lists"}
     assert {"teacher", "classroom", "words", "assigned_classrooms"} <= set(
         sa_inspect(WordList).relationships.keys()

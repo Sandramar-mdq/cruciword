@@ -1,69 +1,16 @@
-{% from "partials/icons.html" import arrow, chevron, dogear %}
+{% from "partials/icons.html" import arrow, dogear %}
 <section
   class="cw-view cw-view--portada"
   data-view-panel="portada"
   aria-labelledby="portada-titulo"
 >
-  <div class="grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
-    <div class="cw-card cw-card--actionable">
-      {{ dogear() }}
-      <p class="cw-kicker">Pasatiempo de vocabulario</p>
-      <h1 class="cw-title" id="portada-titulo">CRUCI<strong>WORD</strong></h1>
-      <p class="cw-lead">
-        Aprende palabras en inglés con crucigramas hechos a tu medida. Elige un tema ambiental,
-        siéntate cómodamente y empieza cuando quieras.
-      </p>
-      <div class="cw-actions">
-        <button type="button" class="cw-button" data-view-go="tablero">
-          JUGAR AHORA
-          {{ arrow("right") }}
-        </button>
-        <button
-          type="button"
-          class="cw-button cw-button--secondary"
-          data-context-toggle
-          aria-expanded="false"
-          aria-controls="cw-context-panel"
-        >
-          PALABRAS EN CONTEXTO
-          {{ chevron() }}
-        </button>
-      </div>
+  <details class="cw-card cw-extra" data-extra="cuenta" open>
+    <summary>MI CUENTA Y MIS AULAS</summary>
+    <div class="cw-extra__body">
+      {% include "partials/auth_panel.html" %}
+      {% include "partials/classroom_panel.html" %}
     </div>
-
-    <div class="cw-card" id="pista-ejemplo">
-      <h2 class="cw-subtitle">Así se ve una pista</h2>
-      <div class="cw-speech">
-        <span class="cw-kicker">Pista 1 · sinónimo</span>
-        <p><strong>HAPPY</strong> — contento, alegre.</p>
-      </div>
-      <div class="cw-grid" aria-hidden="true">
-        <div class="cw-cell cw-cell--active">H</div>
-        <div class="cw-cell">A</div>
-        <div class="cw-cell">P</div>
-        <div class="cw-cell">P</div>
-        <div class="cw-cell">Y</div>
-      </div>
-    </div>
-  </div>
-
-  {% include "partials/audio_help.html" %}
-
-  <section
-    class="cw-card cw-context"
-    id="cw-context-panel"
-    data-context-panel
-    aria-labelledby="cw-context-title"
-    hidden
-  >
-    <h2 class="cw-subtitle" id="cw-context-title">PALABRAS EN CONTEXTO</h2>
-    <p class="cw-feedback" data-context-status role="status" aria-live="polite"></p>
-    <ul
-      class="cw-context__list"
-      data-context-list
-      aria-label="Oraciones de ejemplo de las palabras activas"
-    ></ul>
-  </section>
+  </details>
 
   <section class="cw-card cw-card--actionable" aria-labelledby="selector-titulo">
     {{ dogear() }}
@@ -109,17 +56,39 @@
 
     <div class="cw-actions">
       <button type="button" class="cw-button" data-view-go="tablero">
-        IR AL TABLERO
+        JUGAR AHORA
         {{ arrow("right") }}
       </button>
     </div>
   </section>
 
-  <details class="cw-card cw-extra" data-extra="cuenta">
-    <summary>MI CUENTA Y MIS AULAS</summary>
-    <div class="cw-extra__body">
-      {% include "partials/auth_panel.html" %}
-      {% include "partials/classroom_panel.html" %}
+  <div class="grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
+    <div class="cw-card cw-card--actionable">
+      {{ dogear() }}
+      <p class="cw-kicker">Pasatiempo de vocabulario</p>
+      <h1 class="cw-title" id="portada-titulo">CRUCI<strong>WORD</strong></h1>
+      <p class="cw-lead">
+        Aprende palabras en inglés con crucigramas hechos a tu medida. Elige un tema ambiental,
+        siéntate cómodamente y empieza cuando quieras.
+      </p>
     </div>
-  </details>
+
+    <div class="cw-card" id="pista-ejemplo">
+      <h2 class="cw-subtitle">Así se ve una pista</h2>
+      <div class="cw-speech">
+        <span class="cw-kicker">Pista 1 · definición</span>
+        <p><strong>HAPPY</strong> — feeling pleased or glad.</p>
+        <p class="cw-clue-example">
+          <strong>Ejemplo:</strong> The children were happy at the party.
+        </p>
+      </div>
+      <div class="cw-grid" aria-hidden="true">
+        <div class="cw-cell cw-cell--active">H</div>
+        <div class="cw-cell">A</div>
+        <div class="cw-cell">P</div>
+        <div class="cw-cell">P</div>
+        <div class="cw-cell">Y</div>
+      </div>
+    </div>
+  </div>
 </section>

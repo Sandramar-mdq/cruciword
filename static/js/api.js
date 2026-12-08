@@ -26,6 +26,9 @@
     state.user = null;
     if (store()) {
       store().clearSession();
+      if (typeof store().clearProfile === "function") {
+        store().clearProfile();
+      }
     }
   }
 
@@ -130,12 +133,26 @@
     return request("/api/users/me")
       .then(function (result) {
         state.user = result.data;
+        if (store() && typeof store().setProfile === "function") {
+          store().setProfile(state.user);
+        }
         updateAuthUI();
         return state.user;
       })
       .catch(function (error) {
         if (error.status === 401) {
           clearSession();
+          updateAuthUI();
+          return null;
+        }
+        var cached =
+          store() && typeof store().getProfile === "function"
+            ? store().getProfile()
+            : null;
+        if (cached && cached.id !== undefined && cached.id !== null) {
+          state.user = cached;
+          updateAuthUI();
+          return state.user;
         }
         updateAuthUI();
         return null;
@@ -283,15 +300,75 @@
     });
   }
 
+  function ownerId() {
+    return state.user && state.user.id !== undefined && state.user.id !== null
+      ? String(state.user.id)
+      : null;
+  }
+
   function enqueueProgress(puzzleId, payload) {
     if (!store()) {
       return null;
     }
-    return store().enqueue({
-      url: "/api/puzzles/" + puzzleId + "/progress",
-      method: "POST",
+    return store().enqueue(
+      {
+        url: "/api/puzzles/" + puzzleId + "/progress",
+        method: "POST",
+        body: payload
+      },
+      ownerId()
+    );
+  }
+
+  function getPractice() {
+    return request("/api/users/me/practice")
+      .then(function (result) {
+        return result.data;
+      })
+      .catch(function (error) {
+        if (error.status === 401) {
+          clearSession();
+          updateAuthUI();
+        }
+        return null;
+      });
+  }
+
+  function enqueuePractice(payload) {
+    if (!store()) {
+      return null;
+    }
+    return store().enqueue(
+      {
+        url: "/api/users/me/practice",
+        method: "PUT",
+        body: payload
+      },
+      ownerId()
+    );
+  }
+
+  function savePractice(payload) {
+    if (!getToken() || !navigator.onLine) {
+      enqueuePractice(payload);
+      return Promise.resolve({ queued: true });
+    }
+    return request("/api/users/me/practice", {
+      method: "PUT",
       body: payload
-    });
+    })
+      .then(function (result) {
+        return result.data;
+      })
+      .catch(function (error) {
+        if (error.status === 401) {
+          clearSession();
+          updateAuthUI();
+          return null;
+        }
+        enqueuePractice(payload);
+        return { queued: true };
+      });
   }
 
   function checkAnswers(puzzleId, answers) {
@@ -433,11 +510,14 @@
   }
 
   function flushQueue() {
-    if (!store() || state.flushing || !navigator.onLine || !getToken()) {
+    var owner = ownerId();
+    if (!store() || state.flushing || !navigator.onLine || !getToken() || !owner) {
       return Promise.resolve(0);
     }
 
-    var queue = store().getQueue();
+    var queue = store().getQueue().filter(function (item) {
+      return !item.owner_id || String(item.owner_id) === owner;
+    });
     if (!queue.length) {
       return Promise.resolve(0);
     }
@@ -480,19 +560,27 @@
   }
 
   function flushPending() {
+    var tasks = [];
     var sync = window.CruciProgressSync;
     if (sync && typeof sync.syncPending === "function") {
-      return sync
-        .syncPending({
-          token: getToken(),
-          onLine: navigator.onLine,
-          request: request
-        })
-        .catch(function () {
-          return flushQueue();
-        });
+      tasks.push(
+        sync
+          .syncPending({
+            token: getToken(),
+            onLine: navigator.onLine,
+            request: request
+          })
+          .catch(function () {
+            return null;
+          })
+      );
     }
-    return flushQueue();
+    tasks.push(flushQueue());
+    return Promise.all(tasks).then(function (results) {
+      return results.reduce(function (sum, value) {
+        return sum + (Number(value) || 0);
+      }, 0);
+    });
   }
 
   function loadPuzzles() {
@@ -618,6 +706,8 @@
     unassignClassroomList: unassignClassroomList,
     listClassroomPuzzles: listClassroomPuzzles,
     getClassroomProgress: getClassroomProgress,
+    getPractice: getPractice,
+    savePractice: savePractice,
     checkAnswers: checkAnswers,
     listPacks: listPacks,
     getPackBlock: getPackBlock,
@@ -625,6 +715,7 @@
     submitProgress: submitProgress,
     loadPuzzles: loadPuzzles,
     flushQueue: flushQueue,
+    flushPending: flushPending,
     logout: clearSession,
     token: getToken
   };

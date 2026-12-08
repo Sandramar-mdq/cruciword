@@ -14,16 +14,16 @@
   }
 
   function flush() {
-    var sync = window.CruciProgressSync;
-    if (sync && typeof sync.syncPending === "function") {
-      sync.syncPending().catch(function () {
-        if (window.CruciApi) {
-          window.CruciApi.flushQueue();
-        }
+    if (!window.CruciApi) {
+      return;
+    }
+    if (typeof window.CruciApi.flushPending === "function") {
+      window.CruciApi.flushPending().catch(function () {
+        return null;
       });
       return;
     }
-    if (window.CruciApi) {
+    if (typeof window.CruciApi.flushQueue === "function") {
       window.CruciApi.flushQueue();
     }
   }

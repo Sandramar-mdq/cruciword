@@ -41,6 +41,35 @@
     return window.CruciApi;
   }
 
+  function practice() {
+    return window.CruciPractice;
+  }
+
+  function progressKey(detail) {
+    if (detail && detail.pack_context) {
+      return (
+        "pack:" +
+        String(detail.pack_context.packId || detail.pack_context.pack_id || "") +
+        ":" +
+        String(detail.pack_context.blockId || detail.pack_context.block_id || "") +
+        ":" +
+        String(detail.pack_context.miniId || detail.pack_context.mini_id || "")
+      );
+    }
+    return key(detail && detail.id !== undefined ? detail.id : state.puzzleId);
+  }
+
+  function recordFor(detail) {
+    var client = practice();
+    if (client && typeof client.snapshotFor === "function") {
+      return client.snapshotFor(detail);
+    }
+    var store = storage();
+    return store && typeof store.getPuzzleProgress === "function"
+      ? store.getPuzzleProgress(progressKey(detail))
+      : {};
+  }
+
   function playAmbient(method) {
     var ambient = window.CruciAmbientAudio;
     if (!ambient || typeof ambient[method] !== "function") {
@@ -204,24 +233,38 @@
     }
   }
 
-  function getBest(id) {
-    var store = storage();
-    var record = store ? store.getPuzzleProgress(key(id)) : {};
+  function getBest(target) {
+    var detail = target && typeof target === "object" ? target : null;
+    var record = detail ? recordFor(detail) : {};
+    if (!detail) {
+      var store = storage();
+      record = store ? store.getPuzzleProgress(key(target)) : {};
+    }
     return Number(record.bestScore) || 0;
   }
 
-  function rememberBest(id, score, total) {
-    var previous = getBest(id);
+  function rememberBest(target, score, total) {
+    var previous = getBest(target);
     if (score <= previous) {
       return { best: previous, improved: false };
     }
-    var store = storage();
-    if (store) {
-      store.saveProgress(key(id), {
-        bestScore: score,
-        totalWords: total,
-        completed: score >= total
-      });
+    var snapshot = {
+      bestScore: score,
+      totalWords: total,
+      completed: score >= total
+    };
+    var detail = target && typeof target === "object" ? target : null;
+    var client = practice();
+    if (detail && client && typeof client.saveSnapshot === "function") {
+      client.saveSnapshot(detail, snapshot);
+    } else {
+      var store = storage();
+      if (store) {
+        store.saveProgress(
+          progressKey(detail || { id: target }),
+          snapshot
+        );
+      }
     }
     return { best: score, improved: true };
   }
@@ -244,7 +287,7 @@
   }
 
   function cellAt(row, col) {
-    if (!grid) {
+    if (!grid || typeof grid.querySelector !== "function") {
       return null;
     }
     return grid.querySelector(
@@ -332,10 +375,36 @@
     return null;
   }
 
+  function findEntry(clueKey) {
+    var entries =
+      state.detail && Array.isArray(state.detail.entries) ? state.detail.entries : [];
+    for (var index = 0; index < entries.length; index += 1) {
+      var entry = entries[index];
+      if (entry.number + "_" + entry.direction === clueKey) {
+        return entry;
+      }
+    }
+    return null;
+  }
+
   function normalizedPart(value) {
     return String(value || "")
       .trim()
       .replace(/[.!?]+$/, "");
+  }
+
+  function comparisonText(value) {
+    return String(value || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim();
+  }
+
+  function sameText(left, right) {
+    var normalizedLeft = comparisonText(left);
+    return normalizedLeft.length > 0 && normalizedLeft === comparisonText(right);
   }
 
   function speechText(item) {
@@ -359,14 +428,22 @@
     }
   }
 
-  function hintMessage(item) {
-    var hint = normalizedPart(item && item.static_hint);
-    if (hint) {
+  function hintMessage(item, entry) {
+    if (!item) {
+      return "";
+    }
+    var definition = normalizedPart(item.clue_text);
+    var hint = normalizedPart(item.static_hint);
+    if (hint && !sameText(hint, definition)) {
       return "Ejemplo: " + hint;
     }
-    return item && item.length
-      ? "La palabra tiene " + item.length + " letras."
-      : "";
+    var resolved =
+      entry || findEntry(item.number + "_" + item.direction);
+    var example = normalizedPart(resolved && resolved.example);
+    if (example && !sameText(example, definition) && !sameText(example, hint)) {
+      return "Ejemplo: " + example;
+    }
+    return item.length ? "La palabra tiene " + item.length + " letras." : "";
   }
 
   function showHint() {
@@ -375,7 +452,9 @@
 
     if (!message && clue) {
       var fallback = normalizedPart(clue.getAttribute("data-clue-hint-text"));
-      message = fallback ? "Ejemplo: " + fallback : "";
+      var definition = normalizedPart(clue.getAttribute("data-clue-definition"));
+      message =
+        fallback && !sameText(fallback, definition) ? "Ejemplo: " + fallback : "";
     }
 
     if (!message) {
@@ -397,6 +476,43 @@
       state.activeClueKey || (clue ? clue.getAttribute("data-clue-key") : "")
     );
     playAmbient("playClueClick");
+  }
+
+  function scrollActiveClue() {
+    if (!clueList || typeof clueList.querySelector !== "function") {
+      return;
+    }
+    var active = clueList.querySelector(".cw-clue--active");
+    if (!active) {
+      return;
+    }
+    if (
+      typeof clueList.scrollWidth !== "number" ||
+      typeof clueList.clientWidth !== "number" ||
+      clueList.scrollWidth <= clueList.clientWidth
+    ) {
+      return;
+    }
+    if (
+      typeof clueList.getBoundingClientRect !== "function" ||
+      typeof active.getBoundingClientRect !== "function"
+    ) {
+      return;
+    }
+    var listRect = clueList.getBoundingClientRect();
+    var itemRect = active.getBoundingClientRect();
+    var target = Math.max(0, clueList.scrollLeft + itemRect.left - listRect.left);
+    var reduceMotion =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (typeof clueList.scrollTo === "function") {
+      clueList.scrollTo({
+        left: target,
+        behavior: reduceMotion ? "auto" : "smooth"
+      });
+      return;
+    }
+    clueList.scrollLeft = target;
   }
 
   function setClue(clueKey, focus) {
@@ -432,6 +548,7 @@
           );
         }
       );
+      scrollActiveClue();
     }
     if (focus) {
       if (window.CruciNavigation && typeof window.CruciNavigation.selectClue === "function") {
@@ -530,8 +647,9 @@
     markLetters(result);
     markClues(result);
     var total = result.total_words || (state.detail ? state.detail.clues.length : 0);
-    var record = rememberBest(state.puzzleId, result.score || 0, total);
+    var record = rememberBest(state.detail || state.puzzleId, result.score || 0, total);
     showScore(record.best, total);
+    scheduleSnapshot();
     var kind = result.completed ? "success" : result.score ? "review" : "";
     setCheckStatus(result.message, kind);
     if (result.completed === true && !state.completionPlayed) {
@@ -602,6 +720,111 @@
     });
   }
 
+  function writeLetter(cell, value) {
+    if (!cell) {
+      return;
+    }
+    var letter =
+      typeof cell.querySelector === "function"
+        ? cell.querySelector(".cw-cell__letter")
+        : null;
+    if (letter) {
+      letter.textContent = String(value || "");
+      return;
+    }
+    cell.textContent = String(value || "");
+  }
+
+  function collectLetters() {
+    var letters = {};
+    if (!grid || typeof grid.querySelectorAll !== "function") {
+      return letters;
+    }
+    Array.prototype.forEach.call(
+      grid.querySelectorAll("[data-cell-index]"),
+      function (cell) {
+        var value = String(readLetter(cell) || "").toUpperCase();
+        if (!value) {
+          return;
+        }
+        letters[cell.getAttribute("data-row") + ":" + cell.getAttribute("data-col")] = value;
+      }
+    );
+    return letters;
+  }
+
+  function restoreSnapshot(detail) {
+    var record = recordFor(detail);
+    if (!record || typeof record !== "object") {
+      return;
+    }
+    var letters = record.letters && typeof record.letters === "object"
+      ? record.letters
+      : {};
+    Object.keys(letters).forEach(function (position) {
+      var parts = position.split(":");
+      var cell = cellAt(parseInt(parts[0], 10), parseInt(parts[1], 10));
+      writeLetter(cell, letters[position]);
+    });
+    state.hintsByWord =
+      record.hintsByWord && typeof record.hintsByWord === "object"
+        ? Object.assign({}, record.hintsByWord)
+        : {};
+    if (record.startedAt) {
+      state.startedAt = Number(record.startedAt) || state.startedAt;
+    }
+    if (record.activeClueKey) {
+      state.activeClueKey = String(record.activeClueKey);
+    }
+    if (record.completed === true) {
+      state.completionPlayed = true;
+    }
+  }
+
+  var snapshotTimer = null;
+
+  function saveSnapshotNow() {
+    if (!state.detail) {
+      return null;
+    }
+    var record = {
+      letters: collectLetters(),
+      answers: getAnswers(),
+      hintsByWord: Object.assign({}, state.hintsByWord),
+      bestScore: getBest(state.detail),
+      totalWords: state.detail.clues ? state.detail.clues.length : 0,
+      completed: state.completionPlayed === true,
+      startedAt: state.startedAt,
+      activeClueKey: state.activeClueKey,
+      detail: state.detail,
+      source: state.mode === "pack" ? "packs" : "puzzles",
+      level: state.detail.cefr_level || "",
+      updated_at: new Date().toISOString()
+    };
+    var client = practice();
+    if (client && typeof client.saveSnapshot === "function") {
+      return client.saveSnapshot(state.detail, record);
+    }
+    var store = storage();
+    if (store && typeof store.saveProgress === "function") {
+      return store.saveProgress(progressKey(state.detail), record);
+    }
+    return null;
+  }
+
+  function scheduleSnapshot() {
+    if (typeof window.setTimeout !== "function") {
+      return;
+    }
+    if (snapshotTimer) {
+      window.clearTimeout(snapshotTimer);
+    }
+    snapshotTimer = window.setTimeout(function () {
+      snapshotTimer = null;
+      saveSnapshotNow();
+    }, 400);
+  }
+
   function render(detail, options) {
     if (!grid || !detail || !detail.grid_size) {
       return;
@@ -625,16 +848,26 @@
     board.setAttribute("data-puzzle-id", String(detail.id));
     grid.style.setProperty("--cw-grid-cols", String(detail.grid_size.cols));
     engine.renderGrid(grid, model);
+    restoreSnapshot(detail);
 
     if (window.CruciWordContext) {
       window.CruciWordContext.render(detail);
     }
 
     renderClues(detail);
-    showScore(getBest(detail.id), detail.clues.length);
+    showScore(getBest(detail), detail.clues.length);
     setCheckStatus(neutralStatus);
     if (detail.clues.length) {
-      setClue(detail.clues[0].number + "_" + detail.clues[0].direction, false);
+      var initialClueKey = state.activeClueKey;
+      if (!findClue(initialClueKey)) {
+        initialClueKey =
+          detail.clues[0].number + "_" + detail.clues[0].direction;
+      }
+      setClue(initialClueKey, false);
+    }
+    var client = practice();
+    if (client && typeof client.saveSelection === "function") {
+      client.saveSelection(client.selectionFromDetail(detail));
     }
     board.dispatchEvent(
       new CustomEvent("cruciword:gridchange", { detail: { model: model } })
@@ -697,8 +930,30 @@
         return result.data;
       })
       .catch(function () {
+        var client = practice();
+        var cached =
+          client && typeof client.getCachedDetail === "function"
+            ? client.getCachedDetail()
+            : null;
+        if (cached && String(cached.id) === String(id)) {
+          render(cached, { focusGrid: false });
+          return cached;
+        }
         return null;
       });
+  }
+
+  function loadCachedDetail() {
+    var client = practice();
+    var cached =
+      client && typeof client.getCachedDetail === "function"
+        ? client.getCachedDetail()
+        : null;
+    if (cached) {
+      render(cached, { focusGrid: false });
+      return cached;
+    }
+    return null;
   }
 
   function fillPuzzleSelect(level) {
@@ -731,10 +986,11 @@
       return;
     }
     var total = result.total_words || (state.detail ? state.detail.clues.length : 0);
-    var local = getBest(state.puzzleId);
+    var local = getBest(state.detail || state.puzzleId);
     var best = Math.max(local, Number(result.best_score) || 0);
     showScore(best, total);
     setCheckStatus(result.message, result.completed ? "success" : "review");
+    scheduleSnapshot();
     if (result.completed === true && !state.completionPlayed) {
       state.completionPlayed = true;
       playAmbient("playCompletion");
@@ -742,11 +998,51 @@
     showSummaryIfNeeded(result);
   }
 
+  function restoreSavedSelection() {
+    var client = practice();
+    if (!client || typeof client.current !== "function") {
+      return false;
+    }
+    var saved = client.current();
+    if (!saved || saved.source === "packs" || !saved.puzzle_id) {
+      return false;
+    }
+    if (levelSelect && saved.level) {
+      levelSelect.value = saved.level;
+    }
+    if (puzzleSelect) {
+      puzzleSelect.value = String(saved.puzzle_id);
+    }
+    state.puzzleId = parseInt(saved.puzzle_id, 10) || state.puzzleId;
+    loadPuzzle(saved.puzzle_id);
+    return true;
+  }
+
   function wire() {
-    board.addEventListener("cruciword:boardchange", clearFeedback);
+    board.addEventListener("cruciword:boardchange", function () {
+      clearFeedback();
+      scheduleSnapshot();
+    });
     if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
       document.addEventListener("cruciword:hintused", function (event) {
         registerHintUse(event && event.detail ? event.detail.clueKey : "");
+        scheduleSnapshot();
+      });
+      document.addEventListener("cruciword:practicerestored", function () {
+        restoreSavedSelection();
+      });
+      document.addEventListener("cruciword:practicescopechange", function () {
+        restoreSavedSelection();
+      });
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "hidden") {
+          saveSnapshotNow();
+        }
+      });
+    }
+    if (typeof window.addEventListener === "function") {
+      window.addEventListener("pagehide", function () {
+        saveSnapshotNow();
       });
     }
 
@@ -787,6 +1083,18 @@
 
   function init() {
     wire();
+    var client = practice();
+    var saved =
+      client && typeof client.current === "function" ? client.current() : null;
+    if (saved && saved.source !== "packs") {
+      if (levelSelect && saved.level) {
+        levelSelect.value = saved.level;
+      }
+      if (puzzleSelect && saved.puzzle_id) {
+        puzzleSelect.value = String(saved.puzzle_id);
+      }
+      state.puzzleId = parseInt(saved.puzzle_id, 10) || state.puzzleId;
+    }
     var loader = api() && typeof api().loadPuzzles === "function"
       ? api().loadPuzzles()
       : Promise.resolve([]);
@@ -795,6 +1103,9 @@
         state.puzzles = Array.isArray(list) ? list : [];
         var level = levelSelect ? levelSelect.value : "";
         var selected = fillPuzzleSelect(level);
+        if (saved && saved.source === "packs") {
+          return null;
+        }
         return loadPuzzle(selected || String(state.puzzleId));
       })
       .catch(function () {
@@ -822,7 +1133,10 @@
     applyProgress: applyProgress,
     checkNow: checkNow,
     loadPuzzle: loadPuzzle,
-    loadPackMini: loadPackMini
+    loadPackMini: loadPackMini,
+    loadCachedDetail: loadCachedDetail,
+    scrollActiveClue: scrollActiveClue,
+    hintMessage: hintMessage
   };
 
   if (document.readyState === "loading") {

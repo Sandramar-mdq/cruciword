@@ -23,6 +23,43 @@
 </svg>
 {%- endmacro %}
 
+{% macro sound_on(hidden=false) -%}
+<svg
+  class="cw-sound-icon cw-sound-icon--on"
+  viewBox="0 0 24 24"
+  aria-hidden="true"
+  focusable="false"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  {% if hidden %}hidden{% endif %}
+>
+  <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" stroke="none"></path>
+  <path d="M17 8c1.5 1.2 2.2 2.5 2.2 4s-.7 2.8-2.2 4"></path>
+  <path d="M20 5c2.4 2 3.6 4.3 3.6 7s-1.2 5-3.6 7"></path>
+</svg>
+{%- endmacro %}
+
+{% macro sound_muted(hidden=false) -%}
+<svg
+  class="cw-sound-icon cw-sound-icon--muted"
+  viewBox="0 0 24 24"
+  aria-hidden="true"
+  focusable="false"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  {% if hidden %}hidden{% endif %}
+>
+  <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" stroke="none"></path>
+  <path d="M17 8l5 8"></path>
+</svg>
+{%- endmacro %}
+
 {% macro chevron() -%}
 <svg
   class="cw-icon cw-icon--chevron"

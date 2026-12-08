@@ -12,7 +12,16 @@ from sqlalchemy import select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
-from app.api.routes import admin, auth, classrooms, packs, puzzles, users, word_lists
+from app.api.routes import (
+    admin,
+    auth,
+    classrooms,
+    packs,
+    practice,
+    puzzles,
+    users,
+    word_lists,
+)
 from app.core.themes import DEFAULT_THEME, THEMES
 from app.db.database import get_db
 from app.db.seed import SEED_PUZZLES
@@ -33,6 +42,7 @@ templates = Jinja2Templates(directory=TEMPLATES_DIR)
 app.include_router(auth.router, prefix="/api/auth", tags=["auth"])
 app.include_router(admin.router, prefix="/api/admin", tags=["admin"])
 app.include_router(users.router, prefix="/api/users", tags=["users"])
+app.include_router(practice.router, prefix="/api/users", tags=["practice"])
 app.include_router(puzzles.router, prefix="/api/puzzles", tags=["puzzles"])
 app.include_router(packs.router, prefix="/api/packs", tags=["packs"])
 app.include_router(classrooms.router, prefix="/api/classrooms", tags=["classrooms"])

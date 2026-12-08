@@ -4,6 +4,7 @@ from datetime import datetime
 from enum import Enum
 
 from sqlalchemy import (
+    JSON,
     Boolean,
     CheckConstraint,
     Column,
@@ -164,6 +165,11 @@ class User(Base):
         passive_deletes=True,
     )
     progress: Mapped[list[UserProgress]] = relationship(
+        back_populates="user",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
+    )
+    practice_states: Mapped[list[UserPracticeState]] = relationship(
         back_populates="user",
         cascade="all, delete-orphan",
         passive_deletes=True,
@@ -444,3 +450,47 @@ class UserProgress(Base):
 
     user: Mapped[User] = relationship(back_populates="progress")
     puzzle: Mapped[Puzzle] = relationship(back_populates="progress")
+
+
+class UserPracticeState(Base):
+    __tablename__ = "user_practice_states"
+    __table_args__ = (
+        CheckConstraint(
+            "source IN ('puzzles', 'packs')",
+            name="ck_user_practice_state_source",
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    user_id: Mapped[int] = mapped_column(
+        Integer,
+        ForeignKey("users.id", ondelete="CASCADE"),
+        index=True,
+        nullable=False,
+    )
+    item_key: Mapped[str] = mapped_column(String(160), index=True, nullable=False)
+    source: Mapped[str] = mapped_column(String(16), nullable=False)
+    level: Mapped[str | None] = mapped_column(String(8), nullable=True)
+    puzzle_id: Mapped[int | None] = mapped_column(
+        Integer,
+        ForeignKey("puzzles.id", ondelete="CASCADE"),
+        index=True,
+        nullable=True,
+    )
+    pack_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    block_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    mini_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    snapshot: Mapped[dict[str, object]] = mapped_column(
+        JSON,
+        default=dict,
+        nullable=False,
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        onupdate=func.now(),
+        nullable=False,
+    )
+
+    user: Mapped[User] = relationship(back_populates="practice_states")
+    puzzle: Mapped[Puzzle | None] = relationship()

@@ -36,6 +36,7 @@ def test_root_serves_modular_layout(client: TestClient) -> None:
     assert "Sin cronómetros. Sin presión. A tu ritmo." in html
     for path in (
         "/static/js/api.js",
+        "/static/js/practiceState.js",
         "/static/js/ambientAudioService.js",
         "/static/js/ambientAudioControls.js",
         "/static/js/audio.js",
@@ -61,6 +62,9 @@ def test_root_serves_modular_layout(client: TestClient) -> None:
         'src="/static/js/postGameSummary.js"'
     )
     assert html.index('src="/static/js/api.js"') < html.index(
+        'src="/static/js/practiceState.js"'
+    )
+    assert html.index('src="/static/js/practiceState.js"') < html.index(
         'src="/static/js/classroomPanel.js"'
     )
     assert html.index('src="/static/js/classroomPanel.js"') < html.index(
@@ -112,6 +116,7 @@ def test_manifest_metadata_and_icons(client: TestClient) -> None:
         ("/static/js/ambientAudioService.js", "CruciAmbientAudio"),
         ("/static/js/ambientAudioControls.js", "data-sound-toggle"),
         ("/static/js/api.js", "flushQueue"),
+        ("/static/js/practiceState.js", "window.CruciPractice"),
         ("/static/js/classroomPanel.js", "window.CruciClassrooms"),
         ("/static/js/theme-init.js", "cruciword:theme"),
         ("/static/js/theme.js", "data-theme-choice"),
@@ -436,10 +441,9 @@ def test_api_client_uses_only_current_backend_endpoints(client: TestClient) -> N
 def test_app_retries_progress_sync_on_startup_and_online(client: TestClient) -> None:
     script = client.get("/static/js/app.js").text
 
-    assert "CruciProgressSync" in script
-    assert "syncPending" in script
-    assert 'window.addEventListener("online"' in script
+    assert "flushPending" in script
     assert "flushQueue" in script
+    assert 'window.addEventListener("online"' in script
     assert "CruciClassrooms" in script
 
 
@@ -584,7 +588,7 @@ def test_ambient_sound_control_is_accessible_and_local(client: TestClient) -> No
 def test_service_worker_precaches_new_frontend_modules(client: TestClient) -> None:
     script = client.get("/static/sw.js").text
 
-    assert "cruciword-static-v27" in script
+    assert "cruciword-static-v28" in script
     for path in (
         "api.js",
         "classroomPanel.js",
@@ -615,7 +619,7 @@ def test_service_worker_is_served_at_root_with_allowed_scope(
     assert script.status_code == 200
     assert script.headers["service-worker-allowed"] == "/"
     assert script.headers["content-type"].startswith("application/javascript")
-    assert "cruciword-static-v27" in script.text
+    assert "cruciword-static-v28" in script.text
     assert '.register("/sw.js", { scope: "/" })' in app
 
 
@@ -667,8 +671,7 @@ def test_board_client_uses_check_and_letter_feedback(client: TestClient) -> None
     assert "cw-cell--review" in script
     assert "cw-cell--attention" in script
     assert "clearFeedback" in script
-    assert "cruciword:boardchange\", clearFeedback" in script
-    assert "setTimeout" not in script
+    assert '"cruciword:boardchange"' in script
     assert "scheduleCheck" not in script
     assert "saveProgress" in script
     assert "getAnswers: getAnswers" in script
@@ -705,7 +708,8 @@ def test_achievement_and_progress_modules_are_offline_first(client: TestClient) 
     assert "buildSyncPayload" in board
     assert "cruciword:hintused" in board
     assert "cruciword:hintused" in audio
-    assert "setTimeout" not in board
+    assert "setInterval" not in board
+    assert "window.setTimeout" in board
     assert "setTimeout" not in sync
 
 

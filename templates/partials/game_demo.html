@@ -1,4 +1,4 @@
-{% from "partials/icons.html" import arrow %}
+{% from "partials/icons.html" import arrow, chevron %}
 <section
   class="cw-view cw-view--tablero"
   data-view-panel="tablero"
@@ -37,6 +37,8 @@
       </button>
     </div>
   </div>
+
+  {% include "partials/audio_help.html" %}
 
   <p
     class="cw-audio-status"
@@ -132,6 +134,35 @@
     </p>
 
     {% include "partials/virtual_keyboard.html" %}
+
+    <div class="cw-context-control">
+      <button
+        type="button"
+        class="cw-button cw-button--secondary"
+        data-context-toggle
+        aria-expanded="false"
+        aria-controls="cw-context-panel"
+      >
+        PALABRAS EN CONTEXTO
+        {{ chevron() }}
+      </button>
+    </div>
+
+    <section
+      class="cw-card cw-context"
+      id="cw-context-panel"
+      data-context-panel
+      aria-labelledby="cw-context-title"
+      hidden
+    >
+      <h2 class="cw-subtitle" id="cw-context-title">PALABRAS EN CONTEXTO</h2>
+      <p class="cw-feedback" data-context-status role="status" aria-live="polite"></p>
+      <ul
+        class="cw-context__list"
+        data-context-list
+        aria-label="Oraciones de ejemplo de las palabras activas"
+      ></ul>
+    </section>
 
     <div class="cw-demo-actions">
       <button type="button" class="cw-button" data-save-progress>GUARDAR MI PROGRESO</button>

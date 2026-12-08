@@ -13,6 +13,8 @@
 
   function setUnavailable() {
     button.disabled = true;
+    button.setAttribute("aria-pressed", "false");
+    button.setAttribute("data-sound-state", "unavailable");
     button.setAttribute("aria-label", "Los efectos de sonido no están disponibles");
     if (label) {
       label.textContent = "SONIDO NO DISPONIBLE";
@@ -33,6 +35,7 @@
   function sync() {
     var muted = ambient.isMuted() === true;
     button.setAttribute("aria-pressed", String(muted));
+    button.setAttribute("data-sound-state", muted ? "muted" : "on");
     button.setAttribute(
       "aria-label",
       muted ? "Activar efectos de sonido" : "Silenciar efectos de sonido"
