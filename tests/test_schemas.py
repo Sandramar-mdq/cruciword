@@ -110,6 +110,7 @@ def test_puzzle_detail_and_clue_validation() -> None:
     )
 
     assert clue.static_hint is None
+    assert clue.synonym_hint is None
     assert clue.audio_url is None
     assert puzzle.grid_size["rows"] == 5
     assert puzzle.blocked_cells == [[0, 1], [2, 3]]

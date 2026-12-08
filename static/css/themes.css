@@ -691,6 +691,10 @@ main,
   text-align: center;
 }
 
+.cw-check-bar .cw-button--secondary {
+  width: min(100%, 30rem);
+}
+
 .min-h-\[48px\] {
   min-height: 48px;
 }
@@ -936,6 +940,89 @@ main,
   letter-spacing: 0.04em;
   margin-bottom: 0.75rem;
   text-transform: uppercase;
+}
+
+.cw-auth-confirm {
+  background-color: var(--cw-success);
+  border: 2px solid var(--cw-outline);
+  color: var(--cw-success-contrast);
+  padding: 0.5rem 0.75rem;
+}
+
+.cw-account-summary {
+  background-color: var(--cw-cell);
+  border: 2px solid var(--cw-outline);
+  border-left-color: var(--cw-accent);
+  border-left-width: 6px;
+  box-shadow: 3px 3px 0 var(--cw-shadow);
+  color: var(--cw-cell-ink);
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+}
+
+.cw-account-summary__title {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin: 0 0 0.5rem;
+  text-transform: uppercase;
+}
+
+.cw-account-summary__level {
+  color: var(--cw-cell-ink);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin: 0 0 0.25rem;
+  text-transform: uppercase;
+}
+
+.cw-account-summary__progress {
+  font-size: 0.9375rem;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.cw-classrooms {
+  padding: 0;
+}
+
+.cw-classrooms > .cw-classrooms__toggle {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  font-weight: 700;
+  gap: 0.75rem;
+  justify-content: space-between;
+  letter-spacing: 0.04em;
+  list-style: none;
+  min-height: 48px;
+  padding: 1rem clamp(1rem, 3vw, 2rem);
+  text-transform: uppercase;
+}
+
+.cw-classrooms > .cw-classrooms__toggle::-webkit-details-marker {
+  display: none;
+}
+
+.cw-classrooms > .cw-classrooms__toggle::after {
+  content: "+";
+  flex: 0 0 auto;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.cw-classrooms[open] > .cw-classrooms__toggle {
+  border-bottom: 2px solid var(--cw-outline);
+}
+
+.cw-classrooms[open] > .cw-classrooms__toggle::after {
+  content: "-";
+}
+
+.cw-classrooms__body {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem clamp(1rem, 3vw, 2rem);
 }
 
 .cw-classrooms__forms {

@@ -24,7 +24,7 @@ from app.api.routes import (
 )
 from app.core.themes import DEFAULT_THEME, THEMES
 from app.db.database import get_db
-from app.db.seed import SEED_PUZZLES
+from app.db.seed import SEED_PUZZLES, SEED_WORDS
 from app.services.grid_service import GridEntry, build_grid_data, puzzle_grid_data
 from models import Level, Puzzle
 
@@ -62,6 +62,9 @@ def _seed_preview_grid() -> dict[str, object]:
     """Construye la portada con la primera grilla semilla cuando no hay datos."""
     preview = SEED_PUZZLES[0]
     ordered = sorted(preview.words, key=lambda word: (word.row, word.col))
+    synonym_hints = {
+        (item.word, item.level): item.synonym_hint for item in SEED_WORDS
+    }
     entries = [
         GridEntry(
             answer=word.word,
@@ -72,6 +75,7 @@ def _seed_preview_grid() -> dict[str, object]:
             direction=word.direction.value,
             row=word.row,
             col=word.col,
+            synonym_hint=synonym_hints.get((word.word, preview.level)),
         )
         for number, word in enumerate(ordered, start=1)
     ]

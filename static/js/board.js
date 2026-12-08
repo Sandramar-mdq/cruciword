@@ -407,12 +407,38 @@
     return normalizedLeft.length > 0 && normalizedLeft === comparisonText(right);
   }
 
-  function speechText(item) {
-    var parts = [normalizedPart(item.clue_text), normalizedPart(item.static_hint)].filter(
-      function (part) {
-        return part.length > 0;
-      }
-    );
+  function selectedHint(item, entry) {
+    if (!item) {
+      return null;
+    }
+    var definition = normalizedPart(item.clue_text);
+    var synonym = normalizedPart(item.synonym_hint);
+    if (synonym && !sameText(synonym, definition)) {
+      return { label: "Sinónimo", text: synonym };
+    }
+    var hint = normalizedPart(item.static_hint);
+    if (hint && !sameText(hint, definition) && !sameText(hint, synonym)) {
+      return { label: "Pista", text: hint };
+    }
+    var resolved = entry || findEntry(item.number + "_" + item.direction);
+    var example = normalizedPart(resolved && resolved.example);
+    if (
+      example &&
+      !sameText(example, definition) &&
+      !sameText(example, hint) &&
+      !sameText(example, synonym)
+    ) {
+      return { label: "Ejemplo", text: example };
+    }
+    return null;
+  }
+
+  function speechText(item, entry) {
+    var definition = normalizedPart(item && item.clue_text);
+    var help = selectedHint(item, entry);
+    var parts = [definition, help && help.text].filter(function (part) {
+      return part && part.length > 0;
+    });
     return parts.length ? parts.join(". ") + "." : "";
   }
 
@@ -432,16 +458,9 @@
     if (!item) {
       return "";
     }
-    var definition = normalizedPart(item.clue_text);
-    var hint = normalizedPart(item.static_hint);
-    if (hint && !sameText(hint, definition)) {
-      return "Ejemplo: " + hint;
-    }
-    var resolved =
-      entry || findEntry(item.number + "_" + item.direction);
-    var example = normalizedPart(resolved && resolved.example);
-    if (example && !sameText(example, definition) && !sameText(example, hint)) {
-      return "Ejemplo: " + example;
+    var help = selectedHint(item, entry);
+    if (help) {
+      return help.label + ": " + help.text;
     }
     return item.length ? "La palabra tiene " + item.length + " letras." : "";
   }
@@ -451,10 +470,14 @@
     var message = hintMessage(item);
 
     if (!message && clue) {
+      var synonym = normalizedPart(clue.getAttribute("data-clue-synonym"));
       var fallback = normalizedPart(clue.getAttribute("data-clue-hint-text"));
       var definition = normalizedPart(clue.getAttribute("data-clue-definition"));
-      message =
-        fallback && !sameText(fallback, definition) ? "Ejemplo: " + fallback : "";
+      if (synonym && !sameText(synonym, definition)) {
+        message = "Sinónimo: " + synonym;
+      } else if (fallback && !sameText(fallback, definition)) {
+        message = "Pista: " + fallback;
+      }
     }
 
     if (!message) {
@@ -521,18 +544,22 @@
       return;
     }
     state.activeClueKey = String(clueKey);
-    var example = normalizedPart(item.static_hint);
+    var entry = findEntry(clueKey);
+    var synonym = normalizedPart(item.synonym_hint);
+    var hint = normalizedPart(item.static_hint);
+    var example = normalizedPart(entry && entry.example);
     if (clue) {
       clue.setAttribute("data-clue-text", item.clue_text);
       clue.setAttribute("data-clue-definition", item.clue_text);
+      clue.setAttribute("data-clue-synonym", synonym);
+      clue.setAttribute("data-clue-hint-text", hint);
       clue.setAttribute("data-clue-example", example);
-      clue.setAttribute("data-clue-hint-text", example);
-      clue.setAttribute("data-clue-audio-text", speechText(item));
+      clue.setAttribute("data-clue-audio-text", speechText(item, entry));
       clue.setAttribute("data-clue-key", state.activeClueKey);
     }
     if (clueNumber) {
       clueNumber.textContent =
-        "Pista " + item.number + " · definición y ejemplo en inglés";
+        "Pista " + item.number + " · definición y ayuda en inglés";
     }
     if (clueCopy) {
       clueCopy.textContent = item.clue_text;

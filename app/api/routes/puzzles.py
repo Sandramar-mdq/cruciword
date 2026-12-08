@@ -72,6 +72,7 @@ def _clues(grid_data: dict[str, object]) -> list[ClueSchema]:
             ):
                 continue
             static_hint = item.get("static_hint")
+            synonym_hint = item.get("synonym_hint")
             audio_url = item.get("audio_url")
             clues.append(
                 ClueSchema(
@@ -79,6 +80,9 @@ def _clues(grid_data: dict[str, object]) -> list[ClueSchema]:
                     direction=direction,
                     clue_text=clue_text,
                     static_hint=static_hint if isinstance(static_hint, str) else None,
+                    synonym_hint=(
+                        synonym_hint if isinstance(synonym_hint, str) else None
+                    ),
                     audio_url=audio_url if isinstance(audio_url, str) else None,
                     length=length,
                 )

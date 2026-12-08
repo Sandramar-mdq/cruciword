@@ -12,6 +12,7 @@ class ClueSchema(BaseModel):
     direction: Literal["across", "down"]
     clue_text: str
     static_hint: str | None = None
+    synonym_hint: str | None = None
     audio_url: str | None = None
     length: int
 

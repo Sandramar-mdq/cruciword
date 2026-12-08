@@ -1,19 +1,25 @@
 {% set clue = preview_grid.clues[0] %}
-{% set example = clue.static_hint or "" %}
+{% set raw_synonym = clue.synonym_hint or "" %}
+{% set synonym = raw_synonym if raw_synonym and raw_synonym != clue.clue_text else "" %}
+{% set raw_hint = clue.static_hint or "" %}
+{% set hint = raw_hint if raw_hint and raw_hint != clue.clue_text and raw_hint != synonym else "" %}
+{% set help_text = synonym or hint %}
+{% set help_label = "Sinónimo" if synonym else ("Pista" if hint else "") %}
 <div
   class="cw-speech cw-speech--active"
   data-clue-text="{{ clue.clue_text }}"
   data-clue-definition="{{ clue.clue_text }}"
-  data-clue-example="{{ example }}"
-  data-clue-hint-text="{{ example }}"
+  data-clue-synonym="{{ synonym }}"
+  data-clue-hint-text="{{ hint }}"
+  data-clue-example=""
   data-clue-key="{{ clue.number }}_{{ clue.direction }}"
-  data-clue-audio-text="{{ clue.clue_text | trim('.') }}.{% if example %} {{ example | trim('.') }}{% endif %}"
+  data-clue-audio-text="{{ clue.clue_text | trim('.') }}.{% if help_text %} {{ help_text | trim('.') }}{% endif %}"
 >
   <span class="cw-kicker" data-clue-number>
-    Pista {{ clue.number }} · definición y ejemplo en inglés
+    Pista {{ clue.number }} · definición y ayuda en inglés
   </span>
   <p class="cw-clue-copy" id="cw-clue-copy" data-clue-copy>{{ clue.clue_text }}</p>
   <p class="cw-clue-example" id="cw-clue-hint" data-clue-example hidden aria-live="polite">
-    {% if example %}<strong>Ejemplo:</strong> {{ example }}{% endif %}
+    {% if help_text %}<strong>{{ help_label }}:</strong> {{ help_text }}{% endif %}
   </p>
 </div>

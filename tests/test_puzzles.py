@@ -4,7 +4,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import select
 from sqlalchemy.orm import Session, sessionmaker
 
-from models import Level, Puzzle, PuzzleDirection, PuzzleWord, UserProgress
+from models import Level, Puzzle, PuzzleDirection, PuzzleWord, UserProgress, Word
 
 
 def _puzzle_words() -> list[PuzzleWord]:
@@ -125,6 +125,44 @@ def test_puzzle_detail_hides_answers(
     assert [1, 0] in body["blocked_cells"]
     assert len(body["clues"]) == 2
     assert body["clues"][0]["static_hint"] == "A red fruit"
+    assert all("answer" not in clue for clue in body["clues"])
+    assert "solutions" not in body
+
+
+def test_puzzle_detail_exposes_linked_synonym_without_answer(
+    test_env: tuple[TestClient, sessionmaker[Session]],
+) -> None:
+    client, session_factory = test_env
+    word = Word(
+        word="APPLE",
+        translation="manzana",
+        level=Level.A1,
+        theme="Daily life",
+        definition_en="A round fruit that grows on a tree.",
+        synonym_hint="red fruit",
+    )
+    puzzle_id = _seed_puzzle(
+        session_factory,
+        words=[
+            PuzzleWord(
+                word=word,
+                answer="APPLE",
+                clue_text="Fruit",
+                static_hint="A red fruit",
+                audio_url=None,
+                number=1,
+                direction=PuzzleDirection.ACROSS,
+                row=0,
+                col=0,
+            )
+        ],
+    )
+
+    response = client.get(f"/api/puzzles/{puzzle_id}")
+    body = response.json()
+
+    assert response.status_code == 200
+    assert body["clues"][0]["synonym_hint"] == "red fruit"
     assert all("answer" not in clue for clue in body["clues"])
     assert "solutions" not in body
 

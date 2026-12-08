@@ -332,12 +332,12 @@
         showMini(miniSelect.value);
       });
     }
-    var nextButton = document.querySelector("[data-next-mini]");
-    if (nextButton) {
-      nextButton.addEventListener("click", function () {
+    var nextButtons = document.querySelectorAll("[data-next-mini]");
+    Array.prototype.forEach.call(nextButtons, function (button) {
+      button.addEventListener("click", function () {
         advance();
       });
-    }
+    });
   }
 
   wire();

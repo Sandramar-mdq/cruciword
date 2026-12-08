@@ -223,13 +223,19 @@ def test_layout_exposes_keyboard_clue_audio_and_auth_controls(
     assert "data-clue-text=" in html
     assert "data-clue-definition=" in html
     assert "data-clue-example=" in html
+    assert 'data-clue-synonym="drinking container"' in html
     assert 'data-clue-audio-text="A small container with a handle that you drink from. drinking container"' in html
-    assert "Ejemplo:" in html
+    assert "Sinónimo:" in html
     assert "drinking container" in html
-    assert "definición y ejemplo en inglés" in html
-    assert "Escuchar la definición y el ejemplo en voz alta" in html
+    assert "definición y ayuda en inglés" in html
+    assert "Escuchar la definición y la ayuda en voz alta" in html
     assert len(re.findall(r"data-clue-audio(?![-\w])", html)) == 1
     assert "data-auth-form" in html
+    assert "data-auth-confirm" in html
+    assert "data-account-practice" in html
+    assert "data-account-level" in html
+    assert "data-account-progress" in html
+    assert "TU PRÁCTICA GUARDADA" in html
     assert 'id="cw-sync-status"' in html
     assert "data-save-progress" in html
     assert "data-sound-toggle" in html
@@ -324,6 +330,12 @@ def test_layout_exposes_role_aware_classroom_controls(client: TestClient) -> Non
     assert "data-role-badge" in html
     assert "data-classrooms-panel" in html
     assert "data-classrooms-intro" in html
+    assert re.search(
+        r'<details[^>]*data-classrooms-panel[^>]*>\s*'
+        r'<summary[^>]*cw-classrooms__toggle[^>]*>\s*Aulas virtuales\s*</summary>',
+        html,
+    )
+    assert '<p class="cw-kicker">Aulas virtuales</p>' not in html
     assert "data-classroom-create" in html
     assert "data-classroom-join" in html
     assert "data-classroom-edit" in html
@@ -368,16 +380,21 @@ def test_check_button_is_central_and_prominent(client: TestClient) -> None:
     assert html.count('data-key-action="check"') == 1
     assert "data-check-bar" in html
     assert "COMPROBAR MIS RESPUESTAS" in html
+    assert html.count("data-next-mini") == 2
+    assert "SIGUIENTE CRUCIGRAMA" in html
+    assert 'aria-label="Continuar con otro crucigrama"' in html
     assert 'aria-describedby="cw-check-status"' in html
     assert html.index("data-clue-list") < html.index("data-check-bar")
     assert html.index("data-check-bar") < html.index("data-board-grid")
     assert html.index("data-check-bar") < html.index("data-check-status")
+    assert html.index("data-check-status") < html.index("data-next-mini")
     assert "cw-key--check" not in html
     assert ".cw-check-bar {" in css
     assert ".cw-button--check {" in css
     assert "min-height: 64px;" in css
     assert ".cw-check-button__glyph" in css
     assert ".cw-check-bar .cw-feedback" in css
+    assert ".cw-check-bar .cw-button--secondary {" in css
 
 
 def test_storage_keeps_session_audio_and_sync_queue(client: TestClient) -> None:
@@ -421,6 +438,9 @@ def test_api_client_uses_only_current_backend_endpoints(client: TestClient) -> N
     assert "getClassroomProgress: getClassroomProgress" in script
     assert "currentRole" in script
     assert "cruciword:authchange" in script
+    assert "data-auth-confirm" in script
+    assert "authConfirm" in script
+    assert "¡Cuenta creada! Tu sesión quedó activa como " in script
     assert '"/api/puzzles/" + puzzleId + "/progress"' in script
     assert '"/api/puzzles/" + id + "/check"' in script
     assert '"/api/packs"' in script
@@ -526,6 +546,7 @@ def test_pack_selector_loads_blocks_and_minis_on_demand(client: TestClient) -> N
     assert "loadPackMini" in script
     assert "blockRequest" in script
     assert "state.packsLoaded" in script
+    assert 'querySelectorAll("[data-next-mini]")' in script
     assert "hidden" in script
     assert "navigator.onLine" not in script
 
@@ -560,6 +581,10 @@ def test_audio_help_and_failure_status_are_accessible(client: TestClient) -> Non
     assert "Salida de texto a voz (TTS)" in html
     assert "English (United States)" in html
     assert "English (United Kingdom)" in html
+    assert (
+        "Después de instalar el paquete de voz en inglés, cerrá por completo el navegador "
+        "y volvé a abrirlo. Si aún no detecta la voz, reiniciá el equipo." in html
+    )
     assert "La voz se activa solo cuando tocás ESCUCHAR PISTA." in html
     assert ".cw-audio-help" in css
     assert ".cw-audio-status" in css
@@ -588,7 +613,7 @@ def test_ambient_sound_control_is_accessible_and_local(client: TestClient) -> No
 def test_service_worker_precaches_new_frontend_modules(client: TestClient) -> None:
     script = client.get("/static/sw.js").text
 
-    assert "cruciword-static-v28" in script
+    assert "cruciword-static-v31" in script
     for path in (
         "api.js",
         "classroomPanel.js",
@@ -619,7 +644,7 @@ def test_service_worker_is_served_at_root_with_allowed_scope(
     assert script.status_code == 200
     assert script.headers["service-worker-allowed"] == "/"
     assert script.headers["content-type"].startswith("application/javascript")
-    assert "cruciword-static-v28" in script.text
+    assert "cruciword-static-v31" in script.text
     assert '.register("/sw.js", { scope: "/" })' in app
 
 
@@ -732,6 +757,14 @@ def test_classroom_css_uses_comic_tokens_and_touch_targets(client: TestClient) -
 
     for selector in (
         ".cw-role-badge",
+        ".cw-auth-confirm",
+        ".cw-account-summary",
+        ".cw-account-summary__title",
+        ".cw-account-summary__level",
+        ".cw-account-summary__progress",
+        ".cw-classrooms",
+        ".cw-classrooms__toggle",
+        ".cw-classrooms__body",
         ".cw-classrooms__forms",
         ".cw-classroom-form",
         ".cw-classroom-card",

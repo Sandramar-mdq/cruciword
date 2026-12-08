@@ -17,6 +17,7 @@ class GridEntry:
     direction: str
     row: int
     col: int
+    synonym_hint: str | None = None
 
 
 def _direction_value(value: object) -> str:
@@ -117,16 +118,17 @@ def build_grid_data(
         direction = _direction_value(entry.direction)
         key = _clue_key(entry.number, direction)
         answer = _answer(entry)
-        clues.append(
-            {
-                "number": entry.number,
-                "direction": direction,
-                "clue_text": entry.clue_text,
-                "static_hint": entry.static_hint,
-                "audio_url": entry.audio_url,
-                "length": len(answer),
-            }
-        )
+        clue: dict[str, object] = {
+            "number": entry.number,
+            "direction": direction,
+            "clue_text": entry.clue_text,
+            "static_hint": entry.static_hint,
+            "audio_url": entry.audio_url,
+            "length": len(answer),
+        }
+        if entry.synonym_hint:
+            clue["synonym_hint"] = entry.synonym_hint
+        clues.append(clue)
         placements.append(
             {
                 "clue_key": key,
@@ -157,6 +159,7 @@ def puzzle_grid_data(puzzle: Puzzle) -> dict[str, object]:
             direction=_direction_value(word.direction),
             row=word.row,
             col=word.col,
+            synonym_hint=word.word.synonym_hint if word.word else None,
         )
         for word in sorted(puzzle.puzzle_words, key=lambda item: item.number)
     ]

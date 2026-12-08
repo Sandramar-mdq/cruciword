@@ -2,6 +2,23 @@
   <p class="cw-kicker">Opcional</p>
   <h2 class="cw-subtitle" id="acceso-titulo">Guarda tu progreso</h2>
   <p class="cw-role-badge" data-role-badge hidden></p>
+
+  <section
+    class="cw-account-summary"
+    data-account-practice
+    hidden
+    aria-labelledby="cuenta-practica-titulo"
+  >
+    <h3 class="cw-account-summary__title" id="cuenta-practica-titulo">TU PRÁCTICA GUARDADA</h3>
+    <p class="cw-account-summary__level" data-account-level></p>
+    <p
+      class="cw-account-summary__progress"
+      data-account-progress
+      role="status"
+      aria-live="polite"
+    ></p>
+  </section>
+
   <p class="cw-lead">
     Puedes jugar sin cuenta. Si quieres llevar tus partidas a otro dispositivo, entra o crea
     una cuenta cuando tú quieras.
@@ -33,6 +50,14 @@
       <button type="button" class="cw-button" data-auth-logout hidden>SALIR</button>
     </div>
   </form>
+
+  <p
+    class="cw-feedback cw-feedback--success cw-auth-confirm"
+    data-auth-confirm
+    role="status"
+    aria-live="polite"
+    hidden
+  ></p>
 
   <p id="cw-auth-status" class="cw-feedback" role="status" aria-live="polite">
     Juega libremente; la cuenta solo sirve para sincronizar.

@@ -1,4 +1,4 @@
-var CACHE_NAME = "cruciword-static-v28";
+var CACHE_NAME = "cruciword-static-v31";
 var OFFLINE_URL = "/";
 
 var PRECACHE_URLS = [

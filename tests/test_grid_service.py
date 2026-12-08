@@ -3,7 +3,7 @@ from __future__ import annotations
 import pytest
 
 from app.services.grid_service import GridEntry, build_grid_data, puzzle_grid_data
-from models import Level, Puzzle, PuzzleDirection, PuzzleWord
+from models import Level, Puzzle, PuzzleDirection, PuzzleWord, Word
 
 
 def _entries() -> list[GridEntry]:
@@ -155,3 +155,58 @@ def test_puzzle_grid_data_reads_orm_placements() -> None:
     assert [clue["number"] for clue in data["clues"]] == [1, 2]
     assert data["solutions"] == {"1_across": "APPLE", "2_down": "PIANO"}
     assert len(data["blocked_cells"]) == 16
+
+
+def test_build_grid_data_includes_synonym_hint_only_when_present() -> None:
+    entries = _entries()
+    entries[0] = GridEntry(
+        answer="APPLE",
+        clue_text="Fruit",
+        static_hint="A red fruit",
+        audio_url=None,
+        number=1,
+        direction="across",
+        row=0,
+        col=0,
+        synonym_hint="red fruit",
+    )
+
+    data = build_grid_data(5, 5, entries)
+
+    assert data["clues"][0]["synonym_hint"] == "red fruit"
+    assert "synonym_hint" not in data["clues"][1]
+
+
+def test_puzzle_grid_data_reads_linked_word_synonym_hint() -> None:
+    word = Word(
+        word="APPLE",
+        translation="manzana",
+        level=Level.A1,
+        theme="Daily life",
+        definition_en="A round fruit that grows on a tree.",
+        synonym_hint="red fruit",
+    )
+    puzzle = Puzzle(
+        title="Frutas",
+        theme="Daily life",
+        level=Level.A1,
+        rows=5,
+        cols=5,
+        puzzle_words=[
+            PuzzleWord(
+                word=word,
+                answer="APPLE",
+                clue_text="Fruit",
+                static_hint="A red fruit",
+                audio_url=None,
+                number=1,
+                direction=PuzzleDirection.ACROSS,
+                row=0,
+                col=0,
+            )
+        ],
+    )
+
+    data = puzzle_grid_data(puzzle)
+
+    assert data["clues"][0]["synonym_hint"] == "red fruit"

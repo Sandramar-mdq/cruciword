@@ -31,7 +31,7 @@
         class="cw-button cw-audio-button"
         data-clue-audio
         aria-pressed="false"
-        aria-label="Escuchar la definición y el ejemplo en voz alta"
+        aria-label="Escuchar la definición y la ayuda en voz alta"
       >
         ESCUCHAR PISTA
       </button>
@@ -73,7 +73,7 @@
       {% endfor %}
     </ul>
 
-    <div class="cw-check-bar" data-check-bar role="group" aria-label="Acciones de comprobación">
+    <div class="cw-check-bar" data-check-bar role="group" aria-label="Acciones de comprobación y avance">
       <button
         type="button"
         class="cw-button cw-button--check"
@@ -87,6 +87,15 @@
       <p id="cw-check-status" class="cw-feedback" data-check-status role="status" aria-live="polite">
         Escribe y pulsa ✓ cuando quieras ver tu avance.
       </p>
+      <button
+        type="button"
+        class="cw-button cw-button--secondary cw-check-next"
+        data-next-mini
+        aria-label="Continuar con otro crucigrama"
+      >
+        SIGUIENTE CRUCIGRAMA
+        {{ arrow("right") }}
+      </button>
     </div>
 
     {% set ns = namespace(index=0) %}

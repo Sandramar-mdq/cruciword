@@ -1,15 +1,16 @@
-<section
+<details
   class="cw-card cw-classrooms"
   id="aulas"
-  aria-labelledby="aulas-titulo"
   data-classrooms-panel
   hidden
 >
-  <p class="cw-kicker">Aulas virtuales</p>
-  <h2 class="cw-subtitle" id="aulas-titulo">TU CLASE, A TU RITMO</h2>
-  <p class="cw-lead" data-classrooms-intro>
-    Crea aulas, comparte el código y abre el detalle cuando quieras.
-  </p>
+  <summary class="cw-classrooms__toggle">Aulas virtuales</summary>
+
+  <div class="cw-classrooms__body" role="region" aria-labelledby="aulas-titulo">
+    <h2 class="cw-subtitle" id="aulas-titulo">TU CLASE, A TU RITMO</h2>
+    <p class="cw-lead" data-classrooms-intro>
+      Crea aulas, comparte el código y abre el detalle cuando quieras.
+    </p>
 
   <div class="cw-classrooms__forms">
     <form class="cw-classroom-form" data-classroom-create hidden>
@@ -99,7 +100,8 @@
   <p class="cw-feedback" data-classroom-status role="status" aria-live="polite">
     Tus aulas se guardan aquí para consultarlas sin conexión.
   </p>
-</section>
+  </div>
+</details>
 
 <section
   class="cw-card cw-classroom-detail"

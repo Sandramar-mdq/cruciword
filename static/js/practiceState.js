@@ -131,6 +131,94 @@
     return storage.getPuzzleProgress(itemKey);
   }
 
+  function accountNode(selector) {
+    return typeof document !== "undefined" && typeof document.querySelector === "function"
+      ? document.querySelector(selector)
+      : null;
+  }
+
+  function filledCells(record) {
+    var letters = record && record.letters;
+    if (!letters || typeof letters !== "object") {
+      return 0;
+    }
+    return Object.keys(letters).filter(function (letterKey) {
+      return String(letters[letterKey] || "").trim().length > 0;
+    }).length;
+  }
+
+  function selectionTitle(selection, detail) {
+    if (detail && detail.title) {
+      return String(detail.title);
+    }
+    if (selection.source === "packs") {
+      return (
+        "Pack " +
+        String(selection.pack_id || "") +
+        " / " +
+        String(selection.block_id || "") +
+        " / " +
+        String(selection.mini_id || "")
+      );
+    }
+    return selection.puzzle_id ? "Crucigrama " + String(selection.puzzle_id) : "Tu práctica";
+  }
+
+  function practiceStateLabel(record, best, total) {
+    if (record && record.completed === true) {
+      return "Completado";
+    }
+    if (best > 0 || (total > 0 && filledCells(record) > 0)) {
+      return "En curso";
+    }
+    return "Sin empezar";
+  }
+
+  function renderAccountPractice() {
+    var panel = accountNode("[data-account-practice]");
+    if (!panel) {
+      return;
+    }
+    if (!currentUser()) {
+      panel.hidden = true;
+      return;
+    }
+    panel.hidden = false;
+    var levelNode = accountNode("[data-account-level]");
+    var progressNode = accountNode("[data-account-progress]");
+    var selection = current();
+    if (!selection) {
+      if (levelNode) {
+        levelNode.textContent = "NIVEL CEFR: —";
+      }
+      if (progressNode) {
+        progressNode.textContent =
+          "Sin práctica guardada todavía. Elige un crucigrama o un pack para empezar.";
+      }
+      return;
+    }
+    var record = snapshotFor(selection) || {};
+    var detail = record.detail || null;
+    var level = String(selection.level || (detail && detail.cefr_level) || "");
+    var source = selection.source === "packs" ? "Pack" : "Curso";
+    var total = Number(record.totalWords) || (detail && detail.clues ? detail.clues.length : 0);
+    var best = Number(record.bestScore) || 0;
+    var cells = filledCells(record);
+    var parts = [source + " · " + selectionTitle(selection, detail)];
+    if (total > 0) {
+      parts.push(best + " de " + total + " palabras");
+    } else if (cells > 0) {
+      parts.push(cells + " casillas escritas");
+    }
+    parts.push(practiceStateLabel(record, best, total));
+    if (levelNode) {
+      levelNode.textContent = "NIVEL CEFR: " + (level || "—");
+    }
+    if (progressNode) {
+      progressNode.textContent = parts.join(" · ");
+    }
+  }
+
   function saveSelection(selection) {
     var storage = store();
     var value = normalizeSelection(selection);
@@ -316,17 +404,28 @@
   };
 
   syncScope();
+  renderAccountPractice();
 
   if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
     document.addEventListener("cruciword:authchange", function () {
       syncScope();
       if (currentUser()) {
-        pullRemote();
+        var remote = pullRemote();
+        if (remote && typeof remote.then === "function") {
+          remote.then(function () {
+            renderAccountPractice();
+          });
+        } else {
+          renderAccountPractice();
+        }
       } else {
         dispatch("cruciword:practicescopechange", {
           scope: currentScope()
         });
+        renderAccountPractice();
       }
     });
+    document.addEventListener("cruciword:practicechange", renderAccountPractice);
+    document.addEventListener("cruciword:practicerestored", renderAccountPractice);
   }
 }());

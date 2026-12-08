@@ -39,6 +39,16 @@
     }
   }
 
+  function authConfirm(message) {
+    var element = document.querySelector("[data-auth-confirm]");
+    if (!element) {
+      return;
+    }
+    var text = message ? String(message) : "";
+    element.textContent = text;
+    element.hidden = !text;
+  }
+
   function syncStatus(message) {
     var element = document.getElementById("cw-sync-status");
     if (element) {
@@ -63,6 +73,9 @@
         ? "Sesión iniciada: " + state.user.username + ". Tus partidas se sincronizan solas."
         : "Juega libremente; la cuenta solo sirve para sincronizar."
     );
+    if (!state.user) {
+      authConfirm("");
+    }
     document.dispatchEvent(
       new CustomEvent("cruciword:authchange", { detail: { user: state.user } })
     );
@@ -629,14 +642,22 @@
         Array.prototype.forEach.call(buttons, function (button) {
           button.disabled = true;
         });
+        authConfirm("");
         authStatus("Un momento...");
 
         var action = mode === "register" ? register(credentials) : login(credentials);
         action
           .then(function () {
             form.reset();
-            authStatus(mode === "register" ? "Cuenta creada y sesión iniciada." : "Sesión iniciada.");
             updateAuthUI();
+            authStatus(mode === "register" ? "Cuenta creada y sesión iniciada." : "Sesión iniciada.");
+            authConfirm(
+              mode === "register"
+                ? "¡Cuenta creada! Tu sesión quedó activa como " +
+                    credentials.username +
+                    "."
+                : ""
+            );
             return flushPending();
           })
           .catch(function (error) {
@@ -654,6 +675,7 @@
         logout.addEventListener("click", function () {
           clearSession();
           updateAuthUI();
+          authConfirm("");
           authStatus("Sesión cerrada. Tu progreso local sigue aquí.");
         });
       }

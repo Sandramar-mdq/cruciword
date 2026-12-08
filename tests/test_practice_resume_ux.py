@@ -93,7 +93,28 @@ const fallback = context.window.CruciBoard.hintMessage(
   { clue_text: "A red fruit", static_hint: "A red fruit", length: 5 },
   { example: "A red fruit" }
 );
-console.log(JSON.stringify({ calls: calls, repeated: repeated, fallback: fallback }));
+const synonym = context.window.CruciBoard.hintMessage(
+  {
+    clue_text: "A red fruit",
+    synonym_hint: "red fruit",
+    static_hint: "A red fruit",
+    length: 5
+  },
+  { example: "The apple is red." }
+);
+const alternate = context.window.CruciBoard.hintMessage(
+  { clue_text: "A red fruit", static_hint: "red fruit", length: 5 },
+  { example: "The apple is red." }
+);
+console.log(
+  JSON.stringify({
+    calls: calls,
+    repeated: repeated,
+    fallback: fallback,
+    synonym: synonym,
+    alternate: alternate
+  })
+);
 """
 
 
@@ -157,12 +178,14 @@ def test_clue_scroll_aligns_active_item_and_respects_reduced_motion() -> None:
         ["node", "-e", SCROLL_HARNESS, str(BOARD), "smooth"],
         capture_output=True,
         text=True,
+        encoding="utf-8",
         check=False,
     )
     reduced = subprocess.run(
         ["node", "-e", SCROLL_HARNESS, str(BOARD), "reduced"],
         capture_output=True,
         text=True,
+        encoding="utf-8",
         check=False,
     )
 
@@ -174,6 +197,8 @@ def test_clue_scroll_aligns_active_item_and_respects_reduced_motion() -> None:
     assert reduced_result["calls"] == [{"left": 120, "behavior": "auto"}]
     assert smooth_result["repeated"] == "Ejemplo: The apple is red"
     assert smooth_result["fallback"] == "La palabra tiene 5 letras."
+    assert smooth_result["synonym"] == "Sinónimo: red fruit"
+    assert smooth_result["alternate"] == "Pista: red fruit"
 
 
 def test_portada_keeps_account_first_and_single_entry_action(
@@ -183,6 +208,7 @@ def test_portada_keeps_account_first_and_single_entry_action(
 
     assert re.search(r'<details[^>]*data-extra="cuenta"[^>]*\bopen\b', html)
     assert html.index('data-extra="cuenta"') < html.index('id="cw-source-select"')
+    assert 'for="cw-source-select">Curso / Packs</label>' in html
     assert html.index('id="cw-source-select"') < html.index("JUGAR AHORA")
     assert html.count("JUGAR AHORA") == 1
     assert html.index("JUGAR AHORA") < html.index('id="pista-ejemplo"')
@@ -225,9 +251,13 @@ def test_practice_state_and_new_api_contract_are_offline_first(
     assert "flushPending: flushPending" in api
     assert "window.CruciPractice" in practice
     assert "practicerestored" in practice
+    assert "renderAccountPractice" in practice
+    assert "cruciword:practicechange" in practice
+    assert "NIVEL CEFR" in practice
+    assert "data-account-practice" in html
     assert "cruciword:practice" in storage
     assert "cruciword:profile" in storage
     assert "migrateLegacyPractice" in storage
     assert "cruciword:practice:user:" in storage or "scopeSuffix" in storage
     assert "practiceState.js" in worker
-    assert "cruciword-static-v28" in worker
+    assert "cruciword-static-v31" in worker
