@@ -190,7 +190,7 @@ h3,
   flex: 1 1 18rem;
   flex-wrap: wrap;
   gap: 0.5rem 0.75rem;
-  justify-content: flex-start;
+  justify-content: flex-end;
   min-width: 0;
 }
 
@@ -843,12 +843,19 @@ main,
 
 .cw-install-button {
   min-height: 48px;
+  white-space: nowrap;
 }
 
 .cw-install-status {
   margin: 0;
   color: var(--cw-muted);
-  font-size: 0.9rem;
+  font-size: 0.85rem;
+  max-width: 16rem;
+  line-height: 1.2;
+}
+
+.cw-install-status:not([hidden]) {
+  display: block;
 }
 
 .cw-clue-list {
@@ -1657,5 +1664,142 @@ main,
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+}
+
+
+/* Header presentation */
+.cw-header__stack {
+  display: grid;
+  gap: 0.65rem;
+  justify-items: end;
+  margin-left: auto;
+  max-width: 46rem;
+}
+
+.cw-header-hero {
+  text-align: right;
+}
+
+.cw-header-title {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  margin: 0.2rem 0 0.35rem;
+  text-wrap: balance;
+}
+
+.cw-header-title strong {
+  color: var(--cw-accent);
+}
+
+.cw-header-lead {
+  color: var(--cw-muted);
+  font-size: 0.98rem;
+  line-height: 1.4;
+  margin: 0;
+  max-width: 38rem;
+}
+
+/* Practice picker */
+.cw-practice-picker__summary {
+  align-items: flex-start;
+  cursor: pointer;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  list-style: none;
+}
+
+.cw-practice-picker__summary::-webkit-details-marker {
+  display: none;
+}
+
+.cw-practice-picker__copy {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.cw-practice-picker__title {
+  margin: 0;
+}
+
+.cw-practice-picker__lead {
+  color: var(--cw-muted);
+  font-size: 0.98rem;
+  line-height: 1.45;
+  margin: 0.15rem 0 0;
+  max-width: 42rem;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.cw-practice-picker__chevron {
+  border-right: 3px solid var(--cw-ink);
+  border-bottom: 3px solid var(--cw-ink);
+  flex: 0 0 auto;
+  height: 0.8rem;
+  margin-top: 0.5rem;
+  transform: rotate(45deg);
+  transition: transform 120ms ease;
+  width: 0.8rem;
+}
+
+.cw-practice-picker[open] .cw-practice-picker__chevron {
+  transform: rotate(225deg);
+  margin-top: 0.8rem;
+}
+
+.cw-practice-picker__body {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+/* Board panel: clue integrated with crossword */
+.cw-board-panel {
+  align-items: start;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  margin-top: 0.75rem;
+}
+
+.cw-board-panel__clue {
+  min-width: 0;
+}
+
+.cw-board-panel__label {
+  color: var(--cw-muted);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  margin: 0 0 0.5rem;
+}
+
+.cw-board-panel__grid {
+  min-width: 0;
+}
+
+.cw-board-panel__grid .cw-grid--demo {
+  margin-inline: auto;
+}
+
+@media (max-width: 800px) {
+  .cw-header__stack,
+  .cw-header-hero {
+    justify-items: start;
+    margin-left: 0;
+    max-width: none;
+    text-align: left;
+    width: 100%;
+  }
+  .cw-header-actions {
+    justify-content: flex-start;
+  }
+  .cw-board-panel {
+    grid-template-columns: 1fr;
   }
 }

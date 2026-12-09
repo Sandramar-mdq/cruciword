@@ -23,7 +23,7 @@ CruciWord es una Aplicacion Web Progresiva (PWA) minimalista y accesible para me
 ## 4. Reglas Visuales y de Interfaz
 
 - Estetica: Revista de pasatiempos / comic de alto contraste (bordes negros de 2px-3px, tipografia sans-serif grande en imprenta mayuscula).
-- Regla cromatica 60-30-10: 60% fondo pastel segun tema ambiental, 30% celdas de escritura blanco puro (#FFFFFF) con texto negro (#000000), 10% acentos vibrantes solo en palabra activa.
+- Regla cromatica 60-30-10: 60% fondo pastel segun tema visual, 30% celdas de escritura blanco puro (#FFFFFF) con texto negro (#000000), 10% acentos vibrantes solo en palabra activa.
 - Teclado virtual propio: Integrado en pantalla, teclas grandes (minimo 48x48px), letras A-Z sin acentos ni signos.
 - Nomenclatura legal: Prohibido usar nombres de marcas registradas en temas o paletas.
 

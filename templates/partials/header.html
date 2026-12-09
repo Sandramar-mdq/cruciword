@@ -4,11 +4,21 @@
       <img src="/static/icons/icon.svg" alt="" width="48" height="48" />
       <span class="cw-brand__text">CRUCI<strong>WORD</strong></span>
     </a>
-    <div class="cw-header-actions">
-      {% include "partials/theme_switcher.html" %}
-      {% include "partials/sound_toggle.html" %}
-      <button type="button" class="cw-theme-button cw-install-button" data-install-app hidden aria-label="Instalar CruciWord">INSTALAR</button>
-      <p class="cw-install-status" data-install-status role="status" aria-live="polite" hidden></p>
+    <div class="cw-header__stack">
+      <div class="cw-header-hero">
+        <p class="cw-kicker">Pasatiempo de vocabulario</p>
+        <h1 class="cw-header-title" id="portada-titulo">CRUCI<strong>WORD</strong></h1>
+        <p class="cw-header-lead">
+          Aprende palabras en inglés con crucigramas hechos a tu medida. Elige un tema visual
+          (Papel crema, Edición domingo o Pizarra nocturna), siéntate cómodamente y empieza cuando quieras.
+        </p>
+      </div>
+      <div class="cw-header-actions">
+        {% include "partials/theme_switcher.html" %}
+        {% include "partials/sound_toggle.html" %}
+        <button type="button" class="cw-theme-button cw-install-button" data-install-app aria-label="Instalar CruciWord en este dispositivo">INSTALAR APP</button>
+        <p class="cw-install-status" data-install-status role="status" aria-live="polite" hidden></p>
+      </div>
     </div>
   </div>
 </header>

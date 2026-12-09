@@ -51,12 +51,10 @@
   <div class="cw-card cw-card--comic cw-demo">
     <div class="cw-demo-head">
       <div>
-        <p class="cw-kicker">Partida de práctica</p>
+        <p class="cw-kicker">Partida de pr?ctica</p>
         <h2 class="cw-subtitle" id="demo-titulo">Escribe la palabra</h2>
       </div>
     </div>
-
-    {% include "partials/clue_speech_bubble.html" %}
 
     <ul class="cw-clue-list" data-clue-list aria-label="Pistas del crucigrama">
       {% for clue in preview_grid.clues %}
@@ -66,14 +64,14 @@
           class="cw-clue"
           data-focus-clue="{{ clue.number }}_{{ clue.direction }}"
         >
-          <strong>{{ clue.number }} · {{ "HORIZONTAL" if clue.direction == "across" else "VERTICAL" }}</strong>
+          <strong>{{ clue.number }} ? {{ "HORIZONTAL" if clue.direction == "across" else "VERTICAL" }}</strong>
           {{ clue.clue_text }}
         </button>
       </li>
       {% endfor %}
     </ul>
 
-    <div class="cw-check-bar" data-check-bar role="group" aria-label="Acciones de comprobación y avance">
+    <div class="cw-check-bar" data-check-bar role="group" aria-label="Acciones de comprobaci?n y avance">
       <button
         type="button"
         class="cw-button cw-button--check"
@@ -81,11 +79,11 @@
         aria-label="Comprobar respuestas"
         aria-describedby="cw-check-status"
       >
-        <span class="cw-check-button__glyph" aria-hidden="true">✓</span>
+        <span class="cw-check-button__glyph" aria-hidden="true">?</span>
         <span class="cw-check-button__label">COMPROBAR MIS RESPUESTAS</span>
       </button>
       <p id="cw-check-status" class="cw-feedback" data-check-status role="status" aria-live="polite">
-        Escribe y pulsa ✓ cuando quieras ver tu avance.
+        Escribe y pulsa ? cuando quieras ver tu avance.
       </p>
       <button
         type="button"
@@ -98,41 +96,50 @@
       </button>
     </div>
 
-    {% set ns = namespace(index=0) %}
-    <div
-      class="cw-grid cw-grid--demo cw-grid--dynamic"
-      data-board-grid
-      role="group"
-      aria-label="Celdas del crucigrama"
-      style="--cw-grid-cols: {{ preview_grid.grid_size.cols }}"
-    >
-      {% for row in range(preview_grid.grid_size.rows) %}
-        {% for col in range(preview_grid.grid_size.cols) %}
-          {% set keys = namespace(values=[]) %}
-          {% for placement in preview_grid.placements if placement.row == row and placement.col == col %}
-            {% set keys.values = keys.values + [placement.clue_key] %}
+    <div class="cw-board-panel">
+      <div class="cw-board-panel__clue">
+        <p class="cw-board-panel__label">PISTA ACTIVA</p>
+        {% include "partials/clue_speech_bubble.html" %}
+      </div>
+
+      <div class="cw-board-panel__grid">
+        {% set ns = namespace(index=0) %}
+        <div
+          class="cw-grid cw-grid--demo cw-grid--dynamic"
+          data-board-grid
+          role="group"
+          aria-label="Celdas del crucigrama"
+          style="--cw-grid-cols: {{ preview_grid.grid_size.cols }}"
+        >
+          {% for row in range(preview_grid.grid_size.rows) %}
+            {% for col in range(preview_grid.grid_size.cols) %}
+              {% set keys = namespace(values=[]) %}
+              {% for placement in preview_grid.placements if placement.row == row and placement.col == col %}
+                {% set keys.values = keys.values + [placement.clue_key] %}
+              {% endfor %}
+              {% if [row, col] in preview_grid.blocked_cells %}
+              <div
+                class="cw-cell cw-cell--blocked"
+                data-row="{{ row }}"
+                data-col="{{ col }}"
+                aria-hidden="true"
+              ></div>
+              {% else %}
+              <button
+                type="button"
+                class="cw-cell cw-cell--button"
+                data-cell-index="{{ ns.index }}"
+                data-row="{{ row }}"
+                data-col="{{ col }}"
+                data-clue-keys="{{ keys.values|join(' ') }}"
+                aria-label="Fila {{ row + 1 }}, columna {{ col + 1 }}"
+              ></button>
+              {% set ns.index = ns.index + 1 %}
+              {% endif %}
+            {% endfor %}
           {% endfor %}
-          {% if [row, col] in preview_grid.blocked_cells %}
-          <div
-            class="cw-cell cw-cell--blocked"
-            data-row="{{ row }}"
-            data-col="{{ col }}"
-            aria-hidden="true"
-          ></div>
-          {% else %}
-          <button
-            type="button"
-            class="cw-cell cw-cell--button"
-            data-cell-index="{{ ns.index }}"
-            data-row="{{ row }}"
-            data-col="{{ col }}"
-            data-clue-keys="{{ keys.values|join(' ') }}"
-            aria-label="Fila {{ row + 1 }}, columna {{ col + 1 }}"
-          ></button>
-          {% set ns.index = ns.index + 1 %}
-          {% endif %}
-        {% endfor %}
-      {% endfor %}
+        </div>
+      </div>
     </div>
 
     <p id="cw-keyboard-status" class="cw-feedback" role="status" aria-live="polite">

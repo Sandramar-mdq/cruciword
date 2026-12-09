@@ -203,5 +203,5 @@ def test_telemetry_client_contract_files_present() -> None:
     assert "CruciTelemetry.flushPending" in app
     assert "trackAppOpen" in app
     assert "/static/js/telemetry.js" in base
-    assert 'cruciword-static-v36' in sw
+    assert 'cruciword-static-v39' in sw
     assert "/static/js/telemetry.js" in sw

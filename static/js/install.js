@@ -39,17 +39,22 @@
 
   function show() {
     var node = button();
-    if (!node || installed || isStandalone() || !deferred) {
+    if (!node || installed || isStandalone()) {
       return;
     }
     node.hidden = false;
+    node.disabled = false;
   }
 
   function onInstalled() {
     installed = true;
     deferred = null;
     hide();
-    setStatus("CruciWord ya está instalada.");
+    setStatus("App instalada.");
+  }
+
+  function showManualInstructions() {
+    setStatus("Para instalar: en el menú de tu navegador elige “Instalar app” o “Agregar a pantalla de inicio”.");
   }
 
   function wire() {
@@ -58,38 +63,40 @@
       return;
     }
     node.setAttribute("data-install-ready", "true");
-    node.hidden = true;
     if (isStandalone()) {
       installed = true;
+      hide();
+      setStatus("App instalada.");
       return;
     }
+    show();
     node.addEventListener("click", function () {
-      if (!deferred) {
-        hide();
+      if (deferred) {
+        var promptEvent = deferred;
+        deferred = null;
+        node.disabled = true;
+        try {
+          var result = promptEvent.prompt();
+          Promise.resolve(result).then(function (choice) {
+            node.disabled = false;
+            var outcome = choice && choice.outcome ? choice.outcome : null;
+            if (outcome === "accepted") {
+              onInstalled();
+              return;
+            }
+            setStatus("");
+            show();
+          }).catch(function () {
+            node.disabled = false;
+            show();
+          });
+        } catch (error) {
+          node.disabled = false;
+          showManualInstructions();
+        }
         return;
       }
-      var promptEvent = deferred;
-      deferred = null;
-      node.disabled = true;
-      try {
-        var result = promptEvent.prompt();
-        Promise.resolve(result).then(function (choice) {
-          node.disabled = false;
-          var outcome = choice && choice.outcome ? choice.outcome : null;
-          if (outcome === "accepted") {
-            hide();
-            setStatus("Instalación iniciada.");
-            return;
-          }
-          hide();
-        }).catch(function () {
-          node.disabled = false;
-          hide();
-        });
-      } catch (error) {
-        node.disabled = false;
-        hide();
-      }
+      showManualInstructions();
     });
 
     window.addEventListener("beforeinstallprompt", function (event) {
@@ -98,6 +105,7 @@
       }
       event.preventDefault();
       deferred = event;
+      setStatus("");
       show();
     });
 

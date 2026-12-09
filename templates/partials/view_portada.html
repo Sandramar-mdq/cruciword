@@ -15,83 +15,77 @@
     </div>
   </details>
 
-  <section class="cw-card cw-card--actionable" aria-labelledby="selector-titulo">
+  <details class="cw-card cw-card--actionable cw-practice-picker" aria-labelledby="selector-titulo" open>
     {{ dogear() }}
-    <p class="cw-kicker">Elige tu práctica</p>
-    <h2 class="cw-subtitle" id="selector-titulo">PACK Y BLOQUE</h2>
-    <p class="cw-lead">
-      Empieza con un crucigrama del curso o abre un pack de práctica y elige el bloque
-      que quieras entrenar hoy.
-    </p>
+    <summary class="cw-practice-picker__summary">
+      <span class="cw-practice-picker__copy">
+        <span class="cw-kicker">Elige tu pr?ctica</span>
+        <span class="cw-subtitle cw-practice-picker__title" id="selector-titulo">PACK Y BLOQUE</span>
+        <span class="cw-practice-picker__lead">
+          Empieza con un crucigrama del curso o abre un pack de pr?ctica y elige el bloque
+          que quieras entrenar hoy.
+        </span>
+      </span>
+      <span class="cw-practice-picker__chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="cw-practice-picker__body">
+      <div class="cw-demo-filters">
+        <label class="cw-field-label" for="cw-source-select">Curso / Packs</label>
+        <select id="cw-source-select" data-source-select>
+          <option value="puzzles">Crucigramas del curso</option>
+          <option value="packs">Packs de pr?ctica</option>
+        </select>
+      </div>
 
-    <div class="cw-demo-filters">
-      <label class="cw-field-label" for="cw-source-select">Curso / Packs</label>
-      <select id="cw-source-select" data-source-select>
-        <option value="puzzles">Crucigramas del curso</option>
-        <option value="packs">Packs de práctica</option>
-      </select>
+      <div class="cw-demo-filters" data-pack-controls hidden>
+        <label class="cw-field-label" for="cw-pack-select">Pack</label>
+        <select id="cw-pack-select" data-pack-select></select>
+        <label class="cw-field-label" for="cw-block-select">Bloque</label>
+        <select id="cw-block-select" data-block-select></select>
+        <label class="cw-field-label" for="cw-mini-select">Minicrucigrama</label>
+        <select id="cw-mini-select" data-mini-select></select>
+        <p class="cw-feedback" data-pack-status role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="cw-demo-filters" data-puzzle-controls>
+        <label class="cw-field-label" for="cw-level-select">Nivel</label>
+        <select id="cw-level-select" data-level-select>
+          <option value="A1">A1 ? Primeras palabras</option>
+          <option value="A2">A2 ? Hogar y ciudad</option>
+          <option value="B1">B1 ? Viaje y memoria</option>
+          <option value="B2">B2 ? Logros y retos</option>
+          <option value="C1">C1 ? Ideas precisas</option>
+        </select>
+        <label class="cw-field-label" for="cw-puzzle-select">Crucigrama</label>
+        <select id="cw-puzzle-select" data-puzzle-select>
+          <option value="1">Primeras palabras ? A1</option>
+        </select>
+      </div>
+
+      <div class="cw-actions">
+        <button type="button" class="cw-button" data-view-go="tablero">
+          JUGAR AHORA
+          {{ arrow("right") }}
+        </button>
+      </div>
     </div>
+  </details>
 
-    <div class="cw-demo-filters" data-pack-controls hidden>
-      <label class="cw-field-label" for="cw-pack-select">Pack</label>
-      <select id="cw-pack-select" data-pack-select></select>
-      <label class="cw-field-label" for="cw-block-select">Bloque</label>
-      <select id="cw-block-select" data-block-select></select>
-      <label class="cw-field-label" for="cw-mini-select">Minicrucigrama</label>
-      <select id="cw-mini-select" data-mini-select></select>
-      <p class="cw-feedback" data-pack-status role="status" aria-live="polite"></p>
-    </div>
-
-    <div class="cw-demo-filters" data-puzzle-controls>
-      <label class="cw-field-label" for="cw-level-select">Nivel</label>
-      <select id="cw-level-select" data-level-select>
-        <option value="A1">A1 · Primeras palabras</option>
-        <option value="A2">A2 · Hogar y ciudad</option>
-        <option value="B1">B1 · Viaje y memoria</option>
-        <option value="B2">B2 · Logros y retos</option>
-        <option value="C1">C1 · Ideas precisas</option>
-      </select>
-      <label class="cw-field-label" for="cw-puzzle-select">Crucigrama</label>
-      <select id="cw-puzzle-select" data-puzzle-select>
-        <option value="1">Primeras palabras · A1</option>
-      </select>
-    </div>
-
-    <div class="cw-actions">
-      <button type="button" class="cw-button" data-view-go="tablero">
-        JUGAR AHORA
-        {{ arrow("right") }}
-      </button>
-    </div>
-  </section>
-
-  <div class="grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
-    <div class="cw-card cw-card--actionable">
-      {{ dogear() }}
-      <p class="cw-kicker">Pasatiempo de vocabulario</p>
-      <h1 class="cw-title" id="portada-titulo">CRUCI<strong>WORD</strong></h1>
-      <p class="cw-lead">
-        Aprende palabras en inglés con crucigramas hechos a tu medida. Elige un tema ambiental,
-        siéntate cómodamente y empieza cuando quieras.
+  <div class="cw-card" id="pista-ejemplo">
+    <h2 class="cw-subtitle">As? se ve una pista</h2>
+    <div class="cw-speech">
+      <span class="cw-kicker">Pista 1 ? definici?n</span>
+      <p><strong>HAPPY</strong> ? feeling pleased or glad.</p>
+      <p class="cw-clue-example">
+        <strong>Ejemplo:</strong> The children were happy at the party.
       </p>
     </div>
-
-    <div class="cw-card" id="pista-ejemplo">
-      <h2 class="cw-subtitle">Así se ve una pista</h2>
-      <div class="cw-speech">
-        <span class="cw-kicker">Pista 1 · definición</span>
-        <p><strong>HAPPY</strong> — feeling pleased or glad.</p>
-        <p class="cw-clue-example">
-          <strong>Ejemplo:</strong> The children were happy at the party.
-        </p>
-      </div>
-      <div class="cw-grid" aria-hidden="true">
-        <div class="cw-cell cw-cell--active">H</div>
-        <div class="cw-cell">A</div>
-        <div class="cw-cell">P</div>
-        <div class="cw-cell">P</div>
-        <div class="cw-cell">Y</div>
-      </div>
+    <div class="cw-grid" aria-hidden="true">
+      <div class="cw-cell cw-cell--active">H</div>
+      <div class="cw-cell">A</div>
+      <div class="cw-cell">P</div>
+      <div class="cw-cell">P</div>
+      <div class="cw-cell">Y</div>
     </div>
   </div>
 </section>

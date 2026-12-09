@@ -235,7 +235,7 @@ def test_stage4_smoke_assets_and_exposed_apis(
     assert html.index('src="/static/js/board.js"') < html.index('src="/static/js/navigation.js"')
     assert html.index('src="/static/js/navigation.js"') < html.index('src="/static/js/keyboard.js"')
 
-    assert "cruciword-static-v36" in service_worker
+    assert "cruciword-static-v39" in service_worker
     for name in modules:
         assert "/static/js/" + name in service_worker
 

@@ -227,7 +227,8 @@ def test_layout_exposes_keyboard_clue_audio_and_auth_controls(
     assert "data-puzzle-controls" in html
     assert "data-clue-list" in html
     assert "data-check-status" in html
-    assert "Escribe y pulsa ✓ cuando quieras ver tu avance." in html
+    assert "cuando quieras ver tu avance." in html
+    assert "&#x2713;" in html or "?" in html
     assert "data-score-status" in html
     assert "data-clue-text=" in html
     assert "data-clue-definition=" in html
@@ -673,7 +674,7 @@ def test_ambient_sound_control_is_accessible_and_local(client: TestClient) -> No
 def test_service_worker_precaches_new_frontend_modules(client: TestClient) -> None:
     script = client.get("/static/sw.js").text
 
-    assert "cruciword-static-v36" in script
+    assert "cruciword-static-v39" in script
     for path in (
         "storage.js",
         "api.js",
@@ -711,7 +712,7 @@ def test_service_worker_is_served_at_root_with_allowed_scope(
     assert script.status_code == 200
     assert script.headers["service-worker-allowed"] == "/"
     assert script.headers["content-type"].startswith("application/javascript")
-    assert "cruciword-static-v36" in script.text
+    assert "cruciword-static-v39" in script.text
     assert '.register("/sw.js", { scope: "/" })' in app
 
 

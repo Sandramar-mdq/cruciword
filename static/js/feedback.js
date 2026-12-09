@@ -210,12 +210,15 @@
       writeState({ choice: "yes", suggestion: cleanText(suggestion) });
     }
     return sendPayload(payload).then(function (result) {
+      if (choice === "yes") {
+        writeState({ choice: null, suggestion: "" });
+      }
+      sync(control);
       if (result && result.queued) {
         setStatus(control, MESSAGES.queued);
       } else {
         setStatus(control, MESSAGES[choice]);
       }
-      sync(control);
       return result;
     });
   }
@@ -249,12 +252,15 @@
         return;
       }
       if (choice === "yes") {
-        rememberChoice("yes");
+        writeState({ choice: "yes", suggestion: "" });
         sync(control);
         setStatus(control, "Escribe tu sugerencia y pulsa Enviar.");
         var input = control.querySelector("[data-feedback-suggestion]");
-        if (input && typeof input.focus === "function") {
-          input.focus();
+        if (input) {
+          input.value = "";
+          if (typeof input.focus === "function") {
+            input.focus();
+          }
         }
         return;
       }
