@@ -206,7 +206,10 @@ def test_portada_keeps_account_first_and_single_entry_action(
 ) -> None:
     html = _client(test_env).get("/").text
 
-    assert re.search(r'<details[^>]*data-extra="cuenta"[^>]*\bopen\b', html)
+    details = re.search(r'<details[^>]*data-extra="cuenta"[^>]*>', html)
+    assert details
+    assert " open" not in details.group(0)
+    assert "Puedes jugar sin cuenta. Pero si quieres llevar tus partidas a otro dispositivo, entra o crea una cuenta cuando quieras." in html
     assert html.index('data-extra="cuenta"') < html.index('id="cw-source-select"')
     assert 'for="cw-source-select">Curso / Packs</label>' in html
     assert html.index('id="cw-source-select"') < html.index("JUGAR AHORA")
@@ -260,4 +263,4 @@ def test_practice_state_and_new_api_contract_are_offline_first(
     assert "migrateLegacyPractice" in storage
     assert "cruciword:practice:user:" in storage or "scopeSuffix" in storage
     assert "practiceState.js" in worker
-    assert "cruciword-static-v34" in worker
+    assert "cruciword-static-v36" in worker

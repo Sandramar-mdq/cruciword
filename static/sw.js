@@ -1,4 +1,4 @@
-var CACHE_NAME = "cruciword-static-v34";
+var CACHE_NAME = "cruciword-static-v36";
 var OFFLINE_URL = "/";
 
 var PRECACHE_URLS = [
@@ -26,6 +26,8 @@ var PRECACHE_URLS = [
   "/static/js/keyboard.js",
   "/static/js/packSelector.js",
   "/static/js/feedback.js",
+  "/static/js/telemetry.js",
+  "/static/js/install.js",
   "/static/js/app.js",
   "/static/manifest.json",
   "/static/icons/icon.svg",

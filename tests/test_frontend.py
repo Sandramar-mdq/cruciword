@@ -81,6 +81,9 @@ def test_root_serves_modular_layout(client: TestClient) -> None:
         'src="/static/js/feedback.js"'
     )
     assert html.index('src="/static/js/feedback.js"') < html.index(
+        'src="/static/js/telemetry.js"'
+    )
+    assert html.index('src="/static/js/telemetry.js"') < html.index(
         'src="/static/js/app.js"'
     )
     assert html.index('src="/static/js/wordContext.js"') < html.index(
@@ -132,6 +135,7 @@ def test_manifest_metadata_and_icons(client: TestClient) -> None:
         ("/static/js/keyboard.js", "data-key-action"),
         ("/static/js/packSelector.js", "data-pack-select"),
         ("/static/js/feedback.js", "CruciFeedback"),
+        ("/static/js/telemetry.js", "CruciTelemetry"),
         ("/static/js/wordContext.js", "CruciWordContext"),
         ("/static/js/app.js", "serviceWorker"),
         ("/static/sw.js", "CACHE_NAME"),
@@ -406,6 +410,12 @@ def test_storage_keeps_session_audio_and_sync_queue(client: TestClient) -> None:
     script = client.get("/static/js/storage.js").text
 
     assert "cruciword:session" in script
+    assert "cruciword:telemetry-anon-id" in script
+    assert "cruciword:telemetry-anon-queue" in script
+    assert "cruciword:telemetry-auth-queue" in script
+    assert "getTelemetryQueue" in script
+    assert "enqueueTelemetry" in script
+    assert "removeTelemetryQueued" in script
     assert "cruciword:classrooms" in script
     assert "cruciword:classroom-word-lists" in script
     assert "cruciword:classroom-progress" in script
@@ -468,6 +478,8 @@ def test_app_retries_progress_sync_on_startup_and_online(client: TestClient) -> 
 
     assert "flushPending" in script
     assert "flushQueue" in script
+    assert "CruciTelemetry" in script
+    assert "trackAppOpen" in script
     assert 'window.addEventListener("online"' in script
     assert "CruciClassrooms" in script
 
@@ -608,16 +620,16 @@ def test_compact_feedback_control_is_local_accessible_and_non_sensitive(
 
     assert "data-feedback-control" in html
     assert "data-feedback-toggle" in html
-    assert "\u00bfTe sirvi\u00f3?" in html
-    assert 'data-feedback-option="util"' in html
-    assert 'data-feedback-option="masomenos"' in html
-    assert 'data-feedback-option="nomejor"' in html
+    assert "¿Notás que algún nivel o pack tiene pocas palabras o sentís que falta algún tema para jugar seguido?" in html
+    assert 'data-feedback-option="yes"' in html
+    assert 'data-feedback-option="no"' in html
+    assert "No, así está bien" in html
+    assert "¿Qué pack te quedó corto o qué tema sumarías?" in html
+    assert "data-feedback-suggestion" in html
+    assert "data-feedback-send" in html
     assert "data-feedback-status" in html
     assert 'role="status"' in html
     assert 'aria-live="polite"' in html
-    assert "Me sirvi\u00f3" in html
-    assert "M\u00e1s o menos" in html
-    assert "No mucho" in html
     assert "Perfil" not in html
     assert html.count("data-feedback-control") == 1
 
@@ -627,20 +639,18 @@ def test_compact_feedback_control_is_local_accessible_and_non_sensitive(
     assert "min-height: 48px;" in css
 
     assert "window.CruciFeedback" in script
-    assert "getChoice" in script
-    assert "setChoice" in script
+    assert "flushPending" in script
+    assert "/api/feedback" in script
+    assert "client_event_id" in script
     assert "Gracias" in script
-    assert "fetch(" not in script
+    assert "localStorage" not in script
     assert "XMLHttpRequest" not in script
-    assert "https://" not in script
     assert "sendBeacon" not in script
 
     assert "cruciword:feedback" in storage
-    assert "getFeedback" in storage
-    assert "setFeedback" in storage
-    assert "util" in storage
-    assert "masomenos" in storage
-    assert "nomejor" in storage
+    assert "feedbackQueue" in storage
+    assert "enqueueFeedback" in storage
+    assert "getFeedbackQueue" in storage
 
 
 def test_ambient_sound_control_is_accessible_and_local(client: TestClient) -> None:
@@ -663,7 +673,7 @@ def test_ambient_sound_control_is_accessible_and_local(client: TestClient) -> No
 def test_service_worker_precaches_new_frontend_modules(client: TestClient) -> None:
     script = client.get("/static/sw.js").text
 
-    assert "cruciword-static-v34" in script
+    assert "cruciword-static-v36" in script
     for path in (
         "storage.js",
         "api.js",
@@ -685,6 +695,8 @@ def test_service_worker_precaches_new_frontend_modules(client: TestClient) -> No
         "keyboard.js",
         "packSelector.js",
         "feedback.js",
+        "telemetry.js",
+        "install.js",
         "app.js",
     ):
         assert f"/static/js/{path}" in script
@@ -699,7 +711,7 @@ def test_service_worker_is_served_at_root_with_allowed_scope(
     assert script.status_code == 200
     assert script.headers["service-worker-allowed"] == "/"
     assert script.headers["content-type"].startswith("application/javascript")
-    assert "cruciword-static-v34" in script.text
+    assert "cruciword-static-v36" in script.text
     assert '.register("/sw.js", { scope: "/" })' in app
 
 

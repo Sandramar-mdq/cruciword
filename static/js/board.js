@@ -220,6 +220,62 @@
     return promise;
   }
 
+  function telemetryGame() {
+    if (!state.detail) {
+      return null;
+    }
+    var ctx = state.detail.pack_context || {};
+    var total = (state.detail.clues && state.detail.clues.length) || 0;
+    return {
+      level: state.detail.cefr_level || "",
+      pack_id: ctx.packId || ctx.pack_id || "",
+      block_id: ctx.blockId || ctx.block_id || "",
+      mini_id: ctx.miniId || ctx.mini_id || "",
+      puzzle_id: state.mode === "pack" ? null : state.puzzleId,
+      words_total: total,
+      words_solved: null
+    };
+  }
+
+  function trackGameStart() {
+    var t = window.CruciTelemetry;
+    var data = telemetryGame();
+    if (!t || typeof t.trackGameStart !== "function" || !data) {
+      return;
+    }
+    t.trackGameStart(data);
+  }
+
+  function trackGameComplete(result) {
+    var t = window.CruciTelemetry;
+    var data = telemetryGame();
+    if (!t || typeof t.trackGameComplete !== "function" || !data) {
+      return;
+    }
+    data.words_total = (result && result.total_words) || data.words_total || 0;
+    data.words_solved = (result && result.score) || data.words_total || 0;
+    data.duration_seconds = elapsedSeconds();
+    t.trackGameComplete(data);
+  }
+
+  function trackGameAbandon() {
+    var t = window.CruciTelemetry;
+    var data = telemetryGame();
+    if (!t || typeof t.trackGameAbandon !== "function" || !data) {
+      return;
+    }
+    var answers = getAnswers();
+    var solved = 0;
+    Object.keys(answers || {}).forEach(function (k) {
+      if (String(answers[k] || "").trim().length > 0) {
+        solved += 1;
+      }
+    });
+    data.words_solved = solved;
+    data.duration_seconds = elapsedSeconds();
+    t.trackGameAbandon(data);
+  }
+
   function showSummaryIfNeeded(result) {
     if (!result || result.completed !== true || state.summaryShown) {
       return;
@@ -227,6 +283,7 @@
     state.summaryShown = true;
     var summary = computeSummary(result);
     persistSummary(summary);
+    trackGameComplete(result);
     var panel = window.CruciPostGameSummary;
     if (panel && typeof panel.open === "function") {
       panel.open(summary);
@@ -860,6 +917,9 @@
     if (!engine) {
       return;
     }
+    if (state.detail && !state.summaryShown) {
+      trackGameAbandon();
+    }
     var config = options || {};
     var isPack = !!detail.pack_context;
     var model = engine.buildGridModel(detail);
@@ -916,6 +976,7 @@
         window.CruciKeyboard.focusCell(0);
       }
     }
+    trackGameStart();
   }
 
   function loadPackMini(mini, context) {

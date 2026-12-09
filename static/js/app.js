@@ -14,6 +14,16 @@
   }
 
   function flush() {
+    if (window.CruciFeedback && typeof window.CruciFeedback.flushPending === "function") {
+      window.CruciFeedback.flushPending().catch(function () {
+        return null;
+      });
+    }
+    if (window.CruciTelemetry && typeof window.CruciTelemetry.flushPending === "function") {
+      window.CruciTelemetry.flushPending().catch(function () {
+        return null;
+      });
+    }
     if (!window.CruciApi) {
       return;
     }
@@ -29,6 +39,11 @@
   }
 
   update(navigator.onLine);
+  if (window.CruciTelemetry && typeof window.CruciTelemetry.trackAppOpen === "function") {
+    window.CruciTelemetry.trackAppOpen().catch(function () {
+      return null;
+    });
+  }
   flush();
 
   window.addEventListener("online", function () {

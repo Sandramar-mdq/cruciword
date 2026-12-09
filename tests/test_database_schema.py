@@ -38,6 +38,9 @@ EXPECTED_TABLES = {
     "word_lists",
     "word_list_words",
     "classroom_word_lists",
+    "pack_feedback",
+    "anon_telemetry_events",
+    "auth_telemetry_events",
 }
 
 
@@ -134,6 +137,45 @@ def test_expected_columns() -> None:
         },
         "word_list_words": {"word_list_id", "word_id"},
         "classroom_word_lists": {"classroom_id", "word_list_id", "assigned_at"},
+        "pack_feedback": {
+            "id",
+            "client_event_id",
+            "needs_more_content",
+            "suggestion_text",
+            "cefr_level",
+            "pack_id",
+            "created_at",
+        },
+        "anon_telemetry_events": {
+            "id",
+            "event_id",
+            "anon_session_id",
+            "event_type",
+            "cefr_level",
+            "pack_id",
+            "duration_seconds",
+            "words_solved",
+            "words_total",
+            "client_created_at",
+            "created_at",
+        },
+        "auth_telemetry_events": {
+            "id",
+            "event_id",
+            "user_id",
+            "user_role",
+            "user_context",
+            "classroom_id",
+            "enrolled_classrooms_count",
+            "event_type",
+            "cefr_level",
+            "pack_id",
+            "duration_seconds",
+            "words_solved",
+            "words_total",
+            "client_created_at",
+            "created_at",
+        },
     }
     for table_name, columns in expected.items():
         assert set(database.Base.metadata.tables[table_name].columns.keys()) == columns
@@ -159,6 +201,8 @@ def test_foreign_keys_use_cascade() -> None:
     assert _ondelete("word_lists", "classroom_id") == "CASCADE"
     assert _ondelete("classroom_word_lists", "classroom_id") == "CASCADE"
     assert _ondelete("classroom_word_lists", "word_list_id") == "CASCADE"
+    assert _ondelete("auth_telemetry_events", "user_id") == "CASCADE"
+    assert _ondelete("auth_telemetry_events", "classroom_id") == "SET NULL"
 
 
 def test_relationships_are_configured() -> None:

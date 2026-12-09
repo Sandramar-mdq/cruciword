@@ -494,3 +494,90 @@ class UserPracticeState(Base):
 
     user: Mapped[User] = relationship(back_populates="practice_states")
     puzzle: Mapped[Puzzle | None] = relationship()
+
+
+class PackFeedback(Base):
+    __tablename__ = "pack_feedback"
+    __table_args__ = (
+        UniqueConstraint("client_event_id", name="uq_pack_feedback_client_event_id"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    client_event_id: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    needs_more_content: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    suggestion_text: Mapped[str | None] = mapped_column(String(280), nullable=True)
+    cefr_level: Mapped[str | None] = mapped_column(String(8), nullable=True)
+    pack_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        nullable=False,
+    )
+
+class AnonTelemetryEvent(Base):
+    __tablename__ = "anon_telemetry_events"
+    __table_args__ = (
+        UniqueConstraint("event_id", name="uq_anon_telemetry_event_id"),
+        CheckConstraint(
+            "event_type IN ('app_open', 'game_start', 'game_complete', 'game_abandon')",
+            name="ck_anon_telemetry_event_type",
+        ),
+        CheckConstraint("duration_seconds IS NULL OR duration_seconds >= 0", name="ck_anon_telemetry_duration_non_negative"),
+        CheckConstraint("words_solved IS NULL OR words_solved >= 0", name="ck_anon_telemetry_words_solved_non_negative"),
+        CheckConstraint("words_total IS NULL OR words_total >= 0", name="ck_anon_telemetry_words_total_non_negative"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    event_id: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    anon_session_id: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    event_type: Mapped[str] = mapped_column(String(32), nullable=False, index=True)
+    cefr_level: Mapped[str | None] = mapped_column(String(8), nullable=True)
+    pack_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    duration_seconds: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    words_solved: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    words_total: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    client_created_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+
+
+class AuthTelemetryEvent(Base):
+    __tablename__ = "auth_telemetry_events"
+    __table_args__ = (
+        UniqueConstraint("event_id", name="uq_auth_telemetry_event_id"),
+        CheckConstraint(
+            "event_type IN ('app_open', 'game_start', 'game_complete', 'game_abandon')",
+            name="ck_auth_telemetry_event_type",
+        ),
+        CheckConstraint("duration_seconds IS NULL OR duration_seconds >= 0", name="ck_auth_telemetry_duration_non_negative"),
+        CheckConstraint("words_solved IS NULL OR words_solved >= 0", name="ck_auth_telemetry_words_solved_non_negative"),
+        CheckConstraint("words_total IS NULL OR words_total >= 0", name="ck_auth_telemetry_words_total_non_negative"),
+        CheckConstraint("enrolled_classrooms_count >= 0", name="ck_auth_telemetry_enrolled_count_non_negative"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    event_id: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    user_id: Mapped[int] = mapped_column(
+        Integer, ForeignKey("users.id", ondelete="CASCADE"), index=True, nullable=False
+    )
+    user_role: Mapped[str] = mapped_column(String(32), nullable=False)
+    user_context: Mapped[str] = mapped_column(String(32), nullable=False)
+    classroom_id: Mapped[int | None] = mapped_column(
+        Integer, ForeignKey("classrooms.id", ondelete="SET NULL"), index=True, nullable=True
+    )
+    enrolled_classrooms_count: Mapped[int] = mapped_column(
+        Integer, default=0, server_default="0", nullable=False
+    )
+    event_type: Mapped[str] = mapped_column(String(32), nullable=False, index=True)
+    cefr_level: Mapped[str | None] = mapped_column(String(8), nullable=True)
+    pack_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    duration_seconds: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    words_solved: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    words_total: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    client_created_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+
+    user: Mapped[User] = relationship()

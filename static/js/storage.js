@@ -13,13 +13,20 @@
     classroomProgress: "cruciword:classroom-progress",
     audio: "cruciword:clues-audio",
     ambientMuted: "cruciword_audio_muted",
-    feedback: "cruciword:feedback"
+    feedback: "cruciword:feedback",
+    feedbackSurvey: "cruciword:feedback-survey",
+    feedbackQueue: "cruciword:feedback-queue",
+    telemetryAnonId: "cruciword:telemetry-anon-id",
+    telemetryAnonQueue: "cruciword:telemetry-anon-queue",
+    telemetryAuthQueue: "cruciword:telemetry-auth-queue"
   });
 
   var FEEDBACK_VALUES = Object.freeze({
     util: true,
     masomenos: true,
-    nomejor: true
+    nomejor: true,
+    yes: true,
+    no: true
   });
 
   var activeScope = "guest";
@@ -208,6 +215,101 @@
         return false;
       }
       return write(KEYS.feedback, value);
+    },
+
+    getFeedbackSurvey: function () {
+      var value = objectOrEmpty(read(KEYS.feedbackSurvey, {}));
+      var choice = value.choice === "yes" || value.choice === "no" ? value.choice : null;
+      var suggestion = typeof value.suggestion === "string" ? value.suggestion.slice(0, 280) : "";
+      return { choice: choice, suggestion: suggestion, updatedAt: value.updatedAt || null };
+    },
+
+    setFeedbackSurvey: function (value) {
+      var next = objectOrEmpty(value);
+      var choice = next.choice === "yes" || next.choice === "no" ? next.choice : null;
+      var suggestion = typeof next.suggestion === "string"
+        ? next.suggestion.replace(/\s+/g, " ").trim().slice(0, 280)
+        : "";
+      return write(KEYS.feedbackSurvey, {
+        choice: choice,
+        suggestion: suggestion,
+        updatedAt: next.updatedAt || new Date().toISOString()
+      });
+    },
+
+    getFeedbackQueue: function () {
+      return arrayOrEmpty(read(KEYS.feedbackQueue, []));
+    },
+
+    enqueueFeedback: function (payload) {
+      var body = objectOrEmpty(payload);
+      var id = String(body.client_event_id || newId());
+      body.client_event_id = id;
+      var queue = arrayOrEmpty(read(KEYS.feedbackQueue, []));
+      var exists = queue.some(function (item) {
+        return item && item.body && String(item.body.client_event_id) === id;
+      });
+      if (!exists) {
+        queue.push({
+          id: id,
+          url: "/api/feedback",
+          method: "POST",
+          body: body,
+          createdAt: new Date().toISOString()
+        });
+        write(KEYS.feedbackQueue, queue);
+      }
+      return body;
+    },
+
+    removeFeedbackQueued: function (id) {
+      var queue = arrayOrEmpty(read(KEYS.feedbackQueue, [])).filter(function (item) {
+        return String(item && item.id) !== String(id);
+      });
+      return write(KEYS.feedbackQueue, queue);
+    },
+
+    getTelemetryAnonId: function () {
+      var existing = read(KEYS.telemetryAnonId, null);
+      if (typeof existing === "string" && existing.trim()) {
+        return existing;
+      }
+      var created = newId();
+      write(KEYS.telemetryAnonId, created);
+      return created;
+    },
+
+    getTelemetryQueue: function (channel) {
+      var key = channel === "auth" ? KEYS.telemetryAuthQueue : KEYS.telemetryAnonQueue;
+      return arrayOrEmpty(read(key, []));
+    },
+
+    enqueueTelemetry: function (channel, payload) {
+      var key = channel === "auth" ? KEYS.telemetryAuthQueue : KEYS.telemetryAnonQueue;
+      var body = objectOrEmpty(payload);
+      var id = String(body.event_id || newId());
+      body.event_id = id;
+      var queue = arrayOrEmpty(read(key, []));
+      var exists = queue.some(function (item) {
+        return item && item.body && String(item.body.event_id) === id;
+      });
+      if (!exists) {
+        queue.push({
+          id: id,
+          body: body,
+          createdAt: new Date().toISOString()
+        });
+        write(key, queue);
+      }
+      return body;
+    },
+
+    removeTelemetryQueued: function (channel, id) {
+      var key = channel === "auth" ? KEYS.telemetryAuthQueue : KEYS.telemetryAnonQueue;
+      var queue = arrayOrEmpty(read(key, [])).filter(function (item) {
+        return String(item && item.id) !== String(id);
+      });
+      return write(key, queue);
     },
 
     getClassroomCache: function () {

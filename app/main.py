@@ -14,11 +14,15 @@ from sqlalchemy.orm import Session
 
 from app.api.routes import (
     admin,
+    admin_feedback,
+    admin_telemetry,
     auth,
     classrooms,
+    feedback,
     packs,
     practice,
     puzzles,
+    telemetry,
     users,
     word_lists,
 )
@@ -41,6 +45,10 @@ templates = Jinja2Templates(directory=TEMPLATES_DIR)
 
 app.include_router(auth.router, prefix="/api/auth", tags=["auth"])
 app.include_router(admin.router, prefix="/api/admin", tags=["admin"])
+app.include_router(admin_feedback.router, prefix="/api/admin", tags=["admin-feedback"], include_in_schema=False)
+app.include_router(admin_telemetry.router, prefix="/api/admin", tags=["admin-telemetry"], include_in_schema=False)
+app.include_router(feedback.router, prefix="/api", tags=["feedback"])
+app.include_router(telemetry.router, prefix="/api", tags=["telemetry"])
 app.include_router(users.router, prefix="/api/users", tags=["users"])
 app.include_router(practice.router, prefix="/api/users", tags=["practice"])
 app.include_router(puzzles.router, prefix="/api/puzzles", tags=["puzzles"])

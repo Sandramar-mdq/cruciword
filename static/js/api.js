@@ -56,24 +56,69 @@
     }
   }
 
+  function pendingSyncCount() {
+    var storage = store();
+    if (!storage || typeof storage.getQueue !== "function") {
+      return 0;
+    }
+    var queue = storage.getQueue() || [];
+    var owner = ownerId();
+    return queue.filter(function (item) {
+      if (!item) {
+        return false;
+      }
+      if (!item.owner_id) {
+        return owner === null;
+      }
+      return owner !== null && String(item.owner_id) === owner;
+    }).length;
+  }
+
   function updateAuthUI() {
+    var loggedIn = !!state.user;
     var logout = document.querySelector("[data-auth-logout]");
     if (logout) {
-      logout.hidden = !state.user;
+      logout.hidden = !loggedIn;
     }
     var badge = document.querySelector("[data-role-badge]");
     if (badge) {
-      badge.hidden = !state.user;
-      badge.textContent = state.user
+      badge.hidden = !loggedIn;
+      badge.textContent = loggedIn
         ? "Rol: " + String(currentRole() || "student").toUpperCase()
         : "";
     }
+    var kicker = document.querySelector("[data-auth-kicker]");
+    if (kicker) {
+      kicker.textContent = loggedIn ? "Sesión activa" : "Opcional";
+    }
+    var title = document.querySelector("[data-auth-title]");
+    if (title) {
+      title.textContent = loggedIn ? "Tu progreso guardado" : "Guarda tu progreso";
+    }
+    var lead = document.querySelector("[data-auth-lead]");
+    if (lead) {
+      lead.textContent = loggedIn
+        ? "Tu cuenta está lista para guardar y sincronizar tus partidas en este dispositivo."
+        : "Puedes jugar sin cuenta. Si quieres llevar tus partidas a otro dispositivo, entra o crea una cuenta cuando quieras.";
+    }
+    var registerButton = document.querySelector('[data-auth-submit="register"]');
+    if (registerButton) {
+      registerButton.hidden = loggedIn;
+    }
+    var pending = document.querySelector("[data-auth-pending]");
+    if (pending) {
+      var count = loggedIn ? pendingSyncCount() : 0;
+      pending.hidden = count <= 0;
+      pending.textContent = count > 0
+        ? "Tienes " + count + (count === 1 ? " partida pendiente" : " partidas pendientes") + " por sincronizar."
+        : "";
+    }
     authStatus(
-      state.user
+      loggedIn
         ? "Sesión iniciada: " + state.user.username + ". Tus partidas se sincronizan solas."
         : "Juega libremente; la cuenta solo sirve para sincronizar."
     );
-    if (!state.user) {
+    if (!loggedIn) {
       authConfirm("");
     }
     document.dispatchEvent(
