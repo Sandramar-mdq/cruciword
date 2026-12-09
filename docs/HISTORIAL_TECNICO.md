@@ -757,3 +757,15 @@ El desarrollo de la Etapa 12 mantuvo todas las restricciones estructurales y de 
 
 ---
 
+
+
+## 2026-12-09 - Captura de demanda de packs, QA de cuenta y aviso diario (v35)
+
+- Cuenta/Aulas: `<details data-extra="cuenta">` cerrado por defecto + indicador visual + copy claro de juego sin cuenta.
+- Sesion: estado invitado vs sesion activa (oculta CREAR CUENTA al login, aviso de pendientes solo si hay cola local real).
+- Feedback packs: encuesta compacta Si/No + sugerencia breve; POST /api/feedback guarda en BD (`pack_feedback`) con `client_event_id` idempotente; cola offline local y reintento al volver online.
+- Admin privado: `GET /api/admin/pack-feedback` protegido por `ADMIN_FEEDBACK_KEY` (header X-Admin-Key o ?key=), no enlazado; resumen Si/No y respuestas recientes.
+- Script diario: `scripts/notify_daily_feedback.py` (ultimas 24h, SMTP por env; silencio si 0; error claro si faltan vars).
+- PWA install: `static/js/install.js` (beforeinstallprompt/appinstalled/standalone) + boton discreto en header.
+- SW: bump `cruciword-static-v35` y precache de `install.js`.
+- Env: ADMIN_FEEDBACK_KEY, SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD, FEEDBACK_NOTIFY_TO.

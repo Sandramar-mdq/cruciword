@@ -4,9 +4,12 @@
   data-view-panel="portada"
   aria-labelledby="portada-titulo"
 >
-  <details class="cw-card cw-extra" data-extra="cuenta" open>
+  <details class="cw-card cw-extra" data-extra="cuenta">
     <summary>MI CUENTA Y MIS AULAS</summary>
     <div class="cw-extra__body">
+      <p class="cw-account-note" data-account-note>
+        Puedes jugar sin cuenta. Pero si quieres llevar tus partidas a otro dispositivo, entra o crea una cuenta cuando quieras.
+      </p>
       {% include "partials/auth_panel.html" %}
       {% include "partials/classroom_panel.html" %}
     </div>

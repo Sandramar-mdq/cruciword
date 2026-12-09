@@ -800,6 +800,57 @@ main,
   font-size: 0.95rem;
 }
 
+.cw-feedback-question {
+  margin: 0 0 0.5rem;
+  color: var(--cw-ink);
+  font-size: 0.95rem;
+}
+
+.cw-feedback-label {
+  display: block;
+  font-weight: 700;
+  margin: 0 0 0.35rem;
+}
+
+.cw-feedback-textarea {
+  width: 100%;
+  min-height: 72px;
+  padding: 0.65rem 0.75rem;
+  border: 2px solid var(--cw-outline);
+  border-radius: 6px;
+  background-color: var(--cw-cell);
+  color: var(--cw-cell-ink);
+  font: inherit;
+  font-size: 1rem;
+  resize: vertical;
+}
+
+.cw-feedback-followup {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0 0 0.5rem;
+}
+
+.cw-feedback-followup-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.cw-feedback-send {
+  min-height: 48px;
+}
+
+.cw-install-button {
+  min-height: 48px;
+}
+
+.cw-install-status {
+  margin: 0;
+  color: var(--cw-muted);
+  font-size: 0.9rem;
+}
+
 .cw-clue-list {
   display: grid;
   gap: 0.5rem;
@@ -1404,8 +1455,12 @@ main,
 }
 
 .cw-extra > summary {
+  align-items: center;
   cursor: pointer;
+  display: flex;
   font-weight: 700;
+  gap: 0.75rem;
+  justify-content: space-between;
   letter-spacing: 0.04em;
   list-style: none;
   min-height: 48px;
@@ -1417,14 +1472,42 @@ main,
   display: none;
 }
 
+.cw-extra > summary::after {
+  content: "+";
+  flex: 0 0 auto;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
 .cw-extra[open] > summary {
   border-bottom: 2px solid var(--cw-outline);
+}
+
+.cw-extra[open] > summary::after {
+  content: "-";
 }
 
 .cw-extra__body {
   display: grid;
   gap: 1rem;
   padding: 1rem;
+}
+
+.cw-account-note {
+  background-color: var(--cw-card);
+  border: 2px solid var(--cw-outline);
+  border-left: 6px solid var(--cw-accent);
+  color: var(--cw-ink);
+  margin: 0;
+  padding: 0.75rem 1rem;
+}
+
+.cw-auth-pending {
+  background-color: var(--cw-review);
+  border: 2px solid var(--cw-outline);
+  color: var(--cw-review-contrast);
+  margin: 0 0 0.75rem;
+  padding: 0.5rem 0.75rem;
 }
 
 .cw-summary--view,

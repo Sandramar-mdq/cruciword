@@ -7,11 +7,20 @@
       </p>
     </div>
     <details data-feedback-control class="cw-feedback-control">
-      <summary data-feedback-toggle class="cw-feedback-toggle">¿Te sirvió?</summary>
+      <summary data-feedback-toggle class="cw-feedback-toggle">¿Notás que falta contenido o un tema?</summary>
+      <p class="cw-feedback-question" data-feedback-question>
+        ¿Notás que algún nivel o pack tiene pocas palabras o sentís que falta algún tema para jugar seguido?
+      </p>
       <div class="cw-feedback-options" role="group" aria-label="Tu respuesta">
-        <button type="button" class="cw-feedback-option" data-feedback-option="util" aria-pressed="false">Me sirvió</button>
-        <button type="button" class="cw-feedback-option" data-feedback-option="masomenos" aria-pressed="false">Más o menos</button>
-        <button type="button" class="cw-feedback-option" data-feedback-option="nomejor" aria-pressed="false">No mucho</button>
+        <button type="button" class="cw-feedback-option" data-feedback-option="yes" aria-pressed="false">Sí</button>
+        <button type="button" class="cw-feedback-option" data-feedback-option="no" aria-pressed="false">No, así está bien</button>
+      </div>
+      <div class="cw-feedback-followup" data-feedback-followup hidden>
+        <label class="cw-feedback-label" for="cw-feedback-suggestion">¿Qué pack te quedó corto o qué tema sumarías?</label>
+        <textarea id="cw-feedback-suggestion" class="cw-feedback-textarea" data-feedback-suggestion rows="2" maxlength="280" placeholder="¿Qué pack te quedó corto o qué tema sumarías?"></textarea>
+        <div class="cw-feedback-followup-actions">
+          <button type="button" class="cw-button cw-feedback-send" data-feedback-send>Enviar</button>
+        </div>
       </div>
       <p class="cw-feedback-status" data-feedback-status role="status" aria-live="polite"></p>
     </details>
