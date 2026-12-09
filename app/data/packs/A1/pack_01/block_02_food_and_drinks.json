@@ -181,7 +181,8 @@
           "clue": "A sweet food made with flour, eggs, and sugar.",
           "example": "We eat cake at parties.",
           "source": "Oxford 3000",
-          "static_hint": "A sweet food made with flour, eggs, and sugar."
+          "static_hint": "sweet dessert",
+          "synonym_hint": ""
         },
         {
           "number": 2,
@@ -194,7 +195,8 @@
           "clue": "A hot drink made from leaves.",
           "example": "She drinks tea at five.",
           "source": "Oxford 3000",
-          "static_hint": "A hot drink made from leaves."
+          "static_hint": "hot leaf drink",
+          "synonym_hint": ""
         },
         {
           "number": 3,
@@ -207,7 +209,8 @@
           "clue": "A yellow fruit with a sour taste.",
           "example": "The lemon is very sour.",
           "source": "Oxford 3000",
-          "static_hint": "A yellow fruit with a sour taste."
+          "static_hint": "sour yellow fruit",
+          "synonym_hint": ""
         }
       ],
       "clues": [
@@ -215,7 +218,7 @@
           "number": 1,
           "direction": "down",
           "clue_text": "A sweet food made with flour, eggs, and sugar.",
-          "static_hint": "A sweet food made with flour, eggs, and sugar.",
+          "static_hint": "sweet dessert",
           "audio_url": null,
           "length": 4
         },
@@ -223,7 +226,7 @@
           "number": 2,
           "direction": "across",
           "clue_text": "A hot drink made from leaves.",
-          "static_hint": "A hot drink made from leaves.",
+          "static_hint": "hot leaf drink",
           "audio_url": null,
           "length": 3
         },
@@ -231,7 +234,7 @@
           "number": 3,
           "direction": "across",
           "clue_text": "A yellow fruit with a sour taste.",
-          "static_hint": "A yellow fruit with a sour taste.",
+          "static_hint": "sour yellow fruit",
           "audio_url": null,
           "length": 5
         }
@@ -413,7 +416,8 @@
           "clue": "A yellow vegetable that grows on a tall plant.",
           "example": "We cook corn in water.",
           "source": "Oxford 3000",
-          "static_hint": "A yellow vegetable that grows on a tall plant."
+          "static_hint": "yellow vegetable",
+          "synonym_hint": ""
         },
         {
           "number": 2,
@@ -426,7 +430,8 @@
           "clue": "A sweet food made from fruit, spread on bread.",
           "example": "Put jam on the toast.",
           "source": "teacher-authored",
-          "static_hint": "A sweet food made from fruit, spread on bread."
+          "static_hint": "sweet fruit spread",
+          "synonym_hint": ""
         },
         {
           "number": 3,
@@ -439,7 +444,8 @@
           "clue": "A clear liquid that people drink.",
           "example": "Please drink some water.",
           "source": "Oxford 3000",
-          "static_hint": "A clear liquid that people drink."
+          "static_hint": "clear drink",
+          "synonym_hint": ""
         }
       ],
       "clues": [
@@ -447,7 +453,7 @@
           "number": 1,
           "direction": "down",
           "clue_text": "A yellow vegetable that grows on a tall plant.",
-          "static_hint": "A yellow vegetable that grows on a tall plant.",
+          "static_hint": "yellow vegetable",
           "audio_url": null,
           "length": 4
         },
@@ -455,7 +461,7 @@
           "number": 2,
           "direction": "down",
           "clue_text": "A sweet food made from fruit, spread on bread.",
-          "static_hint": "A sweet food made from fruit, spread on bread.",
+          "static_hint": "sweet fruit spread",
           "audio_url": null,
           "length": 3
         },
@@ -463,7 +469,7 @@
           "number": 3,
           "direction": "across",
           "clue_text": "A clear liquid that people drink.",
-          "static_hint": "A clear liquid that people drink.",
+          "static_hint": "clear drink",
           "audio_url": null,
           "length": 5
         }
@@ -665,7 +671,8 @@
           "clue": "Bread that is heated until it is brown.",
           "example": "I eat toast with jam.",
           "source": "teacher-authored",
-          "static_hint": "Bread that is heated until it is brown."
+          "static_hint": "crispy bread",
+          "synonym_hint": ""
         },
         {
           "number": 2,
@@ -678,7 +685,8 @@
           "clue": "A cold dish of vegetables, often with leaves.",
           "example": "We have salad with lunch.",
           "source": "teacher-authored",
-          "static_hint": "A cold dish of vegetables, often with leaves."
+          "static_hint": "vegetable dish",
+          "synonym_hint": ""
         },
         {
           "number": 3,
@@ -691,7 +699,8 @@
           "clue": "A seed from a plant that you can eat.",
           "example": "I like green beans.",
           "source": "teacher-authored",
-          "static_hint": "A seed from a plant that you can eat."
+          "static_hint": "edible seed",
+          "synonym_hint": ""
         }
       ],
       "clues": [
@@ -699,7 +708,7 @@
           "number": 1,
           "direction": "across",
           "clue_text": "Bread that is heated until it is brown.",
-          "static_hint": "Bread that is heated until it is brown.",
+          "static_hint": "crispy bread",
           "audio_url": null,
           "length": 5
         },
@@ -707,7 +716,7 @@
           "number": 2,
           "direction": "down",
           "clue_text": "A cold dish of vegetables, often with leaves.",
-          "static_hint": "A cold dish of vegetables, often with leaves.",
+          "static_hint": "vegetable dish",
           "audio_url": null,
           "length": 5
         },
@@ -715,7 +724,7 @@
           "number": 3,
           "direction": "across",
           "clue_text": "A seed from a plant that you can eat.",
-          "static_hint": "A seed from a plant that you can eat.",
+          "static_hint": "edible seed",
           "audio_url": null,
           "length": 4
         }
@@ -985,7 +994,8 @@
           "clue": "A drink made from fruit.",
           "example": "I like orange juice.",
           "source": "teacher-authored",
-          "static_hint": "A drink made from fruit."
+          "static_hint": "fruit drink",
+          "synonym_hint": ""
         },
         {
           "number": 2,
@@ -998,7 +1008,8 @@
           "clue": "A food made from flour and baked in an oven.",
           "example": "She buys fresh bread.",
           "source": "Oxford 3000",
-          "static_hint": "A food made from flour and baked in an oven."
+          "static_hint": "baked food",
+          "synonym_hint": ""
         },
         {
           "number": 3,
@@ -1011,7 +1022,8 @@
           "clue": "A clear liquid that people drink.",
           "example": "Please drink some water.",
           "source": "Oxford 3000",
-          "static_hint": "A clear liquid that people drink."
+          "static_hint": "clear drink",
+          "synonym_hint": ""
         },
         {
           "number": 4,
@@ -1024,7 +1036,8 @@
           "clue": "Small white grains that you cook and eat.",
           "example": "Rice is ready.",
           "source": "Oxford 3000",
-          "static_hint": "Small white grains that you cook and eat."
+          "static_hint": "cooked grains",
+          "synonym_hint": ""
         }
       ],
       "clues": [
@@ -1032,7 +1045,7 @@
           "number": 1,
           "direction": "down",
           "clue_text": "A drink made from fruit.",
-          "static_hint": "A drink made from fruit.",
+          "static_hint": "fruit drink",
           "audio_url": null,
           "length": 5
         },
@@ -1040,7 +1053,7 @@
           "number": 2,
           "direction": "down",
           "clue_text": "A food made from flour and baked in an oven.",
-          "static_hint": "A food made from flour and baked in an oven.",
+          "static_hint": "baked food",
           "audio_url": null,
           "length": 5
         },
@@ -1048,7 +1061,7 @@
           "number": 3,
           "direction": "across",
           "clue_text": "A clear liquid that people drink.",
-          "static_hint": "A clear liquid that people drink.",
+          "static_hint": "clear drink",
           "audio_url": null,
           "length": 5
         },
@@ -1056,7 +1069,7 @@
           "number": 4,
           "direction": "down",
           "clue_text": "Small white grains that you cook and eat.",
-          "static_hint": "Small white grains that you cook and eat.",
+          "static_hint": "cooked grains",
           "audio_url": null,
           "length": 4
         }
@@ -1265,7 +1278,8 @@
           "clue": "A sweet fruit that is green or yellow.",
           "example": "The pear is soft.",
           "source": "teacher-authored",
-          "static_hint": "A sweet fruit that is green or yellow."
+          "static_hint": "sweet green fruit",
+          "synonym_hint": ""
         },
         {
           "number": 2,
@@ -1278,7 +1292,8 @@
           "clue": "A hot drink made from leaves.",
           "example": "She drinks tea at five.",
           "source": "Oxford 3000",
-          "static_hint": "A hot drink made from leaves."
+          "static_hint": "hot leaf drink",
+          "synonym_hint": ""
         },
         {
           "number": 3,
@@ -1291,7 +1306,8 @@
           "clue": "A sweet food made from fruit, spread on bread.",
           "example": "Put jam on the toast.",
           "source": "teacher-authored",
-          "static_hint": "A sweet food made from fruit, spread on bread."
+          "static_hint": "sweet fruit spread",
+          "synonym_hint": ""
         },
         {
           "number": 4,
@@ -1304,7 +1320,8 @@
           "clue": "A food made from flour and baked in an oven.",
           "example": "She buys fresh bread.",
           "source": "Oxford 3000",
-          "static_hint": "A food made from flour and baked in an oven."
+          "static_hint": "baked food",
+          "synonym_hint": ""
         }
       ],
       "clues": [
@@ -1312,7 +1329,7 @@
           "number": 1,
           "direction": "down",
           "clue_text": "A sweet fruit that is green or yellow.",
-          "static_hint": "A sweet fruit that is green or yellow.",
+          "static_hint": "sweet green fruit",
           "audio_url": null,
           "length": 4
         },
@@ -1320,7 +1337,7 @@
           "number": 2,
           "direction": "across",
           "clue_text": "A hot drink made from leaves.",
-          "static_hint": "A hot drink made from leaves.",
+          "static_hint": "hot leaf drink",
           "audio_url": null,
           "length": 3
         },
@@ -1328,7 +1345,7 @@
           "number": 3,
           "direction": "down",
           "clue_text": "A sweet food made from fruit, spread on bread.",
-          "static_hint": "A sweet food made from fruit, spread on bread.",
+          "static_hint": "sweet fruit spread",
           "audio_url": null,
           "length": 3
         },
@@ -1336,7 +1353,7 @@
           "number": 4,
           "direction": "across",
           "clue_text": "A food made from flour and baked in an oven.",
-          "static_hint": "A food made from flour and baked in an oven.",
+          "static_hint": "baked food",
           "audio_url": null,
           "length": 5
         }
@@ -1573,7 +1590,8 @@
           "clue": "An animal that lives in water and can be eaten.",
           "example": "Fish is good for dinner.",
           "source": "Oxford 3000",
-          "static_hint": "An animal that lives in water and can be eaten."
+          "static_hint": "water animal food",
+          "synonym_hint": ""
         },
         {
           "number": 2,
@@ -1586,7 +1604,8 @@
           "clue": "A clear liquid that people drink.",
           "example": "Please drink some water.",
           "source": "Oxford 3000",
-          "static_hint": "A clear liquid that people drink."
+          "static_hint": "clear drink",
+          "synonym_hint": ""
         },
         {
           "number": 3,
@@ -1599,7 +1618,8 @@
           "clue": "A cold dish of vegetables, often with leaves.",
           "example": "We have salad with lunch.",
           "source": "teacher-authored",
-          "static_hint": "A cold dish of vegetables, often with leaves."
+          "static_hint": "vegetable dish",
+          "synonym_hint": ""
         }
       ],
       "clues": [
@@ -1607,7 +1627,7 @@
           "number": 1,
           "direction": "down",
           "clue_text": "An animal that lives in water and can be eaten.",
-          "static_hint": "An animal that lives in water and can be eaten.",
+          "static_hint": "water animal food",
           "audio_url": null,
           "length": 4
         },
@@ -1615,7 +1635,7 @@
           "number": 2,
           "direction": "down",
           "clue_text": "A clear liquid that people drink.",
-          "static_hint": "A clear liquid that people drink.",
+          "static_hint": "clear drink",
           "audio_url": null,
           "length": 5
         },
@@ -1623,7 +1643,7 @@
           "number": 3,
           "direction": "across",
           "clue_text": "A cold dish of vegetables, often with leaves.",
-          "static_hint": "A cold dish of vegetables, often with leaves.",
+          "static_hint": "vegetable dish",
           "audio_url": null,
           "length": 5
         }

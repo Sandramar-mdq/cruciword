@@ -257,7 +257,8 @@
           "clue": "Furniture with a flat top and legs.",
           "example": "Our books are on the table.",
           "source": "Oxford 3000",
-          "static_hint": "Furniture with a flat top and legs."
+          "static_hint": "flat-top furniture",
+          "synonym_hint": ""
         },
         {
           "number": 2,
@@ -270,7 +271,8 @@
           "clue": "A group of students who learn together.",
           "example": "Our class is small.",
           "source": "Oxford 3000",
-          "static_hint": "A group of students who learn together."
+          "static_hint": "student group",
+          "synonym_hint": ""
         },
         {
           "number": 3,
@@ -283,7 +285,8 @@
           "clue": "A young male person.",
           "example": "The boy is playing.",
           "source": "Oxford 3000",
-          "static_hint": "A young male person."
+          "static_hint": "young male",
+          "synonym_hint": ""
         },
         {
           "number": 4,
@@ -296,7 +299,8 @@
           "clue": "A thin material used for writing or printing.",
           "example": "I need some paper and a pen.",
           "source": "Oxford 3000",
-          "static_hint": "A thin material used for writing or printing."
+          "static_hint": "writing material",
+          "synonym_hint": ""
         }
       ],
       "clues": [
@@ -304,7 +308,7 @@
           "number": 1,
           "direction": "down",
           "clue_text": "Furniture with a flat top and legs.",
-          "static_hint": "Furniture with a flat top and legs.",
+          "static_hint": "flat-top furniture",
           "audio_url": null,
           "length": 5
         },
@@ -312,7 +316,7 @@
           "number": 2,
           "direction": "down",
           "clue_text": "A group of students who learn together.",
-          "static_hint": "A group of students who learn together.",
+          "static_hint": "student group",
           "audio_url": null,
           "length": 5
         },
@@ -320,7 +324,7 @@
           "number": 3,
           "direction": "across",
           "clue_text": "A young male person.",
-          "static_hint": "A young male person.",
+          "static_hint": "young male",
           "audio_url": null,
           "length": 3
         },
@@ -328,7 +332,7 @@
           "number": 4,
           "direction": "across",
           "clue_text": "A thin material used for writing or printing.",
-          "static_hint": "A thin material used for writing or printing.",
+          "static_hint": "writing material",
           "audio_url": null,
           "length": 5
         }
@@ -617,7 +621,8 @@
           "clue": "The sister of your mother or father.",
           "example": "My aunt lives near us.",
           "source": "Oxford 3000",
-          "static_hint": "The sister of your mother or father."
+          "static_hint": "parent's sister",
+          "synonym_hint": ""
         },
         {
           "number": 2,
@@ -630,7 +635,8 @@
           "clue": "A group of people who work or play together.",
           "example": "Our team is ready.",
           "source": "Oxford 3000",
-          "static_hint": "A group of people who work or play together."
+          "static_hint": "work group",
+          "synonym_hint": ""
         },
         {
           "number": 3,
@@ -643,7 +649,8 @@
           "clue": "A soft white stick used for writing on a board.",
           "example": "The teacher holds chalk.",
           "source": "teacher-authored",
-          "static_hint": "A soft white stick used for writing on a board."
+          "static_hint": "board writing stick",
+          "synonym_hint": ""
         },
         {
           "number": 3,
@@ -656,7 +663,8 @@
           "clue": "A young person.",
           "example": "The child is happy.",
           "source": "Oxford 3000",
-          "static_hint": "A young person."
+          "static_hint": "young person",
+          "synonym_hint": "kid"
         }
       ],
       "clues": [
@@ -664,7 +672,7 @@
           "number": 1,
           "direction": "across",
           "clue_text": "The sister of your mother or father.",
-          "static_hint": "The sister of your mother or father.",
+          "static_hint": "parent's sister",
           "audio_url": null,
           "length": 4
         },
@@ -672,7 +680,7 @@
           "number": 2,
           "direction": "down",
           "clue_text": "A group of people who work or play together.",
-          "static_hint": "A group of people who work or play together.",
+          "static_hint": "work group",
           "audio_url": null,
           "length": 4
         },
@@ -680,7 +688,7 @@
           "number": 3,
           "direction": "across",
           "clue_text": "A soft white stick used for writing on a board.",
-          "static_hint": "A soft white stick used for writing on a board.",
+          "static_hint": "board writing stick",
           "audio_url": null,
           "length": 5
         },
@@ -688,9 +696,10 @@
           "number": 3,
           "direction": "down",
           "clue_text": "A young person.",
-          "static_hint": "A young person.",
+          "static_hint": "young person",
           "audio_url": null,
-          "length": 5
+          "length": 5,
+          "synonym_hint": "kid"
         }
       ],
       "placements": [
@@ -877,7 +886,8 @@
           "clue": "A table where you write, read, or study.",
           "example": "My books are on the desk.",
           "source": "Oxford 3000",
-          "static_hint": "A table where you write, read, or study."
+          "static_hint": "study table",
+          "synonym_hint": ""
         },
         {
           "number": 2,
@@ -890,7 +900,8 @@
           "clue": "An adult male person.",
           "example": "The man is tall.",
           "source": "Oxford 3000",
-          "static_hint": "An adult male person."
+          "static_hint": "adult male",
+          "synonym_hint": ""
         },
         {
           "number": 3,
@@ -903,7 +914,8 @@
           "clue": "A group of students who learn together.",
           "example": "Our class is small.",
           "source": "Oxford 3000",
-          "static_hint": "A group of students who learn together."
+          "static_hint": "student group",
+          "synonym_hint": ""
         }
       ],
       "clues": [
@@ -911,7 +923,7 @@
           "number": 1,
           "direction": "down",
           "clue_text": "A table where you write, read, or study.",
-          "static_hint": "A table where you write, read, or study.",
+          "static_hint": "study table",
           "audio_url": null,
           "length": 4
         },
@@ -919,7 +931,7 @@
           "number": 2,
           "direction": "down",
           "clue_text": "An adult male person.",
-          "static_hint": "An adult male person.",
+          "static_hint": "adult male",
           "audio_url": null,
           "length": 3
         },
@@ -927,7 +939,7 @@
           "number": 3,
           "direction": "across",
           "clue_text": "A group of students who learn together.",
-          "static_hint": "A group of students who learn together.",
+          "static_hint": "student group",
           "audio_url": null,
           "length": 5
         }
@@ -1153,7 +1165,8 @@
           "clue": "The brother of your mother or father.",
           "example": "My uncle is kind.",
           "source": "Oxford 3000",
-          "static_hint": "The brother of your mother or father."
+          "static_hint": "parent's brother",
+          "synonym_hint": ""
         },
         {
           "number": 2,
@@ -1166,7 +1179,8 @@
           "clue": "A group of students who learn together.",
           "example": "Our class is small.",
           "source": "Oxford 3000",
-          "static_hint": "A group of students who learn together."
+          "static_hint": "student group",
+          "synonym_hint": ""
         },
         {
           "number": 3,
@@ -1179,7 +1193,8 @@
           "clue": "An adult female person.",
           "example": "The woman is a teacher.",
           "source": "Oxford 3000",
-          "static_hint": "An adult female person."
+          "static_hint": "adult female",
+          "synonym_hint": ""
         }
       ],
       "clues": [
@@ -1187,7 +1202,7 @@
           "number": 1,
           "direction": "across",
           "clue_text": "The brother of your mother or father.",
-          "static_hint": "The brother of your mother or father.",
+          "static_hint": "parent's brother",
           "audio_url": null,
           "length": 5
         },
@@ -1195,7 +1210,7 @@
           "number": 2,
           "direction": "down",
           "clue_text": "A group of students who learn together.",
-          "static_hint": "A group of students who learn together.",
+          "static_hint": "student group",
           "audio_url": null,
           "length": 5
         },
@@ -1203,7 +1218,7 @@
           "number": 3,
           "direction": "across",
           "clue_text": "An adult female person.",
-          "static_hint": "An adult female person.",
+          "static_hint": "adult female",
           "audio_url": null,
           "length": 5
         }
@@ -1409,7 +1424,8 @@
           "clue": "The brother of your mother or father.",
           "example": "My uncle is kind.",
           "source": "Oxford 3000",
-          "static_hint": "The brother of your mother or father."
+          "static_hint": "parent's brother",
+          "synonym_hint": ""
         },
         {
           "number": 2,
@@ -1422,7 +1438,8 @@
           "clue": "An adult male person.",
           "example": "The man is tall.",
           "source": "Oxford 3000",
-          "static_hint": "An adult male person."
+          "static_hint": "adult male",
+          "synonym_hint": ""
         },
         {
           "number": 3,
@@ -1435,7 +1452,8 @@
           "clue": "A tool with marks used to measure or draw lines.",
           "example": "The ruler is on the desk.",
           "source": "teacher-authored",
-          "static_hint": "A tool with marks used to measure or draw lines."
+          "static_hint": "measuring tool",
+          "synonym_hint": ""
         }
       ],
       "clues": [
@@ -1443,7 +1461,7 @@
           "number": 1,
           "direction": "down",
           "clue_text": "The brother of your mother or father.",
-          "static_hint": "The brother of your mother or father.",
+          "static_hint": "parent's brother",
           "audio_url": null,
           "length": 5
         },
@@ -1451,7 +1469,7 @@
           "number": 2,
           "direction": "across",
           "clue_text": "An adult male person.",
-          "static_hint": "An adult male person.",
+          "static_hint": "adult male",
           "audio_url": null,
           "length": 3
         },
@@ -1459,7 +1477,7 @@
           "number": 3,
           "direction": "across",
           "clue_text": "A tool with marks used to measure or draw lines.",
-          "static_hint": "A tool with marks used to measure or draw lines.",
+          "static_hint": "measuring tool",
           "audio_url": null,
           "length": 5
         }
@@ -1665,7 +1683,8 @@
           "clue": "An adult female person.",
           "example": "The woman is a teacher.",
           "source": "Oxford 3000",
-          "static_hint": "An adult female person."
+          "static_hint": "adult female",
+          "synonym_hint": ""
         },
         {
           "number": 2,
@@ -1678,7 +1697,8 @@
           "clue": "A tool for writing with ink.",
           "example": "Can I use your pen?",
           "source": "Oxford 3000",
-          "static_hint": "A tool for writing with ink."
+          "static_hint": "ink writing tool",
+          "synonym_hint": ""
         },
         {
           "number": 3,
@@ -1691,7 +1711,8 @@
           "clue": "A thin material used for writing or printing.",
           "example": "I need some paper and a pen.",
           "source": "Oxford 3000",
-          "static_hint": "A thin material used for writing or printing."
+          "static_hint": "writing material",
+          "synonym_hint": ""
         }
       ],
       "clues": [
@@ -1699,7 +1720,7 @@
           "number": 1,
           "direction": "down",
           "clue_text": "An adult female person.",
-          "static_hint": "An adult female person.",
+          "static_hint": "adult female",
           "audio_url": null,
           "length": 5
         },
@@ -1707,7 +1728,7 @@
           "number": 2,
           "direction": "down",
           "clue_text": "A tool for writing with ink.",
-          "static_hint": "A tool for writing with ink.",
+          "static_hint": "ink writing tool",
           "audio_url": null,
           "length": 3
         },
@@ -1715,7 +1736,7 @@
           "number": 3,
           "direction": "across",
           "clue_text": "A thin material used for writing or printing.",
-          "static_hint": "A thin material used for writing or printing.",
+          "static_hint": "writing material",
           "audio_url": null,
           "length": 5
         }

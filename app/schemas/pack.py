@@ -41,6 +41,7 @@ class PackEntrySchema(BaseModel):
     example: str | None = None
     source: str | None = None
     static_hint: str | None = None
+    synonym_hint: str | None = None
 
 
 class PackMiniSchema(BaseModel):

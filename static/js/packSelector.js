@@ -256,6 +256,20 @@
         showView("tablero");
         return true;
       }
+      var pack = currentPack();
+      if (pack && blockSelect && blockSelect.options.length) {
+        var blockIndex = blockSelect.selectedIndex;
+        if (blockIndex >= 0 && blockIndex + 1 < blockSelect.options.length) {
+          var nextBlockId = blockSelect.options[blockIndex + 1].value;
+          blockSelect.value = nextBlockId;
+          return fetchBlock(pack.pack_id, nextBlockId).then(function (detail) {
+            if (detail) {
+              showView("tablero");
+            }
+            return !!detail;
+          });
+        }
+      }
       return false;
     }
     if (
@@ -275,7 +289,16 @@
   }
 
   function advance() {
-    if (!next()) {
+    var moved = next();
+    if (moved && typeof moved.then === "function") {
+      return moved.then(function (ok) {
+        if (ok === false) {
+          showView("portada");
+        }
+        return true;
+      });
+    }
+    if (!moved) {
       showView("portada");
     }
     return true;

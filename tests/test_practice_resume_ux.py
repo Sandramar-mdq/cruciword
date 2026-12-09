@@ -260,4 +260,4 @@ def test_practice_state_and_new_api_contract_are_offline_first(
     assert "migrateLegacyPractice" in storage
     assert "cruciword:practice:user:" in storage or "scopeSuffix" in storage
     assert "practiceState.js" in worker
-    assert "cruciword-static-v31" in worker
+    assert "cruciword-static-v34" in worker

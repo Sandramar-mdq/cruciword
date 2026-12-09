@@ -670,3 +670,90 @@ Informe Técnico — CruciWord (Cierre de bloque UX y flujo — cruciword-static
 - **Ajuste aplicado:** se endureció en `tests/test_frontend.py` la prueba de precaché de módulos del *Service Worker* para exigir explícitamente `storage.js`, `theme-init.js`, `theme.js` y `app.js`.
 - **Caché y restricciones:** no se modificó `static/sw.js` ni se requirió *bump* de `CACHE_NAME` al tratarse exclusivamente de una prueba de regresión. Se mantuvieron intactas las reglas de cero costo, ausencia de llamadas externas de IA en tiempo de ejecución y diseño no punitivo de baja fricción.
 - **Validaciones:** `python -m pytest tests/test_frontend.py -q` (`62 passed`) y `python -m ruff check .` (`All checks passed!`), con árbol de trabajo limpio salvo `tests/test_frontend.py`.
+
+# Informe Técnico — CruciWord (Etapa 12)
+
+- **Proyecto:** CruciWord — PWA educativa *offline-first* de crucigramas de vocabulario en inglés
+- **Fecha:** 09/12/2026
+- **Referencia de caché previa:** `cruciword-static-v31`
+- **Referencia de caché al cierre de Etapa 12:** `cruciword-static-v33`
+- **Estado de validación final:** `352 passed` en `pytest`, `ruff check .` en verde y `node --check` `OK (exit 0)`
+
+---
+
+## 1. Alcance y restricciones cumplidas
+
+El desarrollo de la Etapa 12 mantuvo todas las restricciones estructurales y de diseño del proyecto:
+
+- **Cero costo y cero red/IA en *runtime*:** sin servicios pagos, sin llamadas externas a IA y sin red en tiempo de ejecución.
+- **Arquitectura *offline-first*:** actualización coordinada del *Service Worker* (`static/sw.js`) y `PRECACHE_URLS` ante cambios en activos estáticos cacheados, con *bump* de versión (`v31` -> `v32` -> `v33`) y actualización de aserciones en la suite de pruebas.
+- **Invariantes de interfaz y flujo:**
+  - Tres vistas exclusivas (`portada`, `tablero`, `resumen`) preservadas.
+  - *Hooks* `data-*` existentes intactos.
+  - Exactamente 2 ocurrencias de `inputmode="none"` sin alterar.
+  - Ausencia de `"Perfil"`.
+  - Enfoque no punitivo de baja fricción, estética de papel/viñeta y formato compacto en móvil.
+
+---
+
+## 2. Resumen de ejecución por bloques
+
+### Bloque 1 — Feedback compacto móvil sin fricción (`v31` -> `v32`)
+
+- **`templates/partials/footer.html`:** control desplegable compacto de 1 línea (`<details data-feedback-control>`) con `<summary data-feedback-toggle>¿Te sirvió?</summary>`, tres opciones neutras (`data-feedback-option="util|masomenos|nomejor"`) y `<p data-feedback-status role="status" aria-live="polite">`, sin texto libre, sin PII ni exposición de datos sensibles.
+- **`static/js/storage.js`:** clave `cruciword:feedback` y *helpers* `getFeedback()` / `setFeedback(value)` con validación estricta de valores permitidos o `null` y manejo seguro ante falta de almacenamiento.
+- **`static/js/feedback.js`:** nuevo módulo que expone `window.CruciFeedback = { getChoice, setChoice }`, sincroniza `aria-pressed` y estado visual, y muestra confirmación `"Gracias."` sin `fetch`, XHR ni URLs externas.
+- **`static/css/themes.css`:** estilos compactos `.cw-feedback-*` (`summary` de 1 línea, altura táctil mínima de `48px` y alto contraste acorde a los temas existentes).
+- **`templates/base.html` y `static/sw.js`:** carga de `feedback.js` con `defer` antes de `app.js`, inclusión en `PRECACHE_URLS` y *bump* a `cruciword-static-v32`.
+
+### Bloque 2 — Curaduría de packs, rotación contextual y pistas (`v32` -> `v33`)
+
+- **Pack temático `A1-P01` (4 bloques × 6 minis):** reorientación del enfoque hacia vocabulario cotidiano y tecnológico inicial transparente (`block_01_daily_life_and_tech.json` en reemplazo de `block_01_daily_life.json`), manteniendo carga acotada para móvil y determinismo (`committed == regenerado`).
+- **Corpus, esquema, servicio y generador:** ajustes en `app/data/pack_corpus.py`, `app/schemas/pack.py`, `app/services/pack_service.py`, `scripts/build_pack.py` y archivos de `app/data/packs/A1/pack_01/`.
+- **Cadena de pistas:** prioridad `Sinónimo -> Pista -> Ejemplo` sin repetir nunca la definición (dejando `synonym_hint` vacío cuando no exista un sinónimo real y apoyándose en `static_hint`).
+- **Rotación contextual:** rotación determinista al siguiente bloque/tema al completar el último mini del bloque actual, persistida localmente en `static/js/packSelector.js` y `static/js/storage.js`, con *bump* a `cruciword-static-v33` en `static/sw.js`.
+
+### Revisión final de cierre de Etapa 12
+
+- Auditoría integral del árbol de trabajo, invariantes, persistencia local, rotación, pistas y caché `cruciword-static-v33` sin hallazgos bloqueantes ni archivos residuales.
+
+---
+
+## 3. Verificaciones ejecutadas al cierre
+
+- `python -m pytest -q`: `352 passed in 186.67s` (`0:03:06`)
+- `python -m ruff check .`: `All checks passed!`
+- `node --check` sobre `static/js/api.js`, `static/js/feedback.js`, `static/js/storage.js`, `static/js/packSelector.js` y `static/sw.js`: `OK (exit 0)`
+
+### Estado del árbol de trabajo (`git status -s`)
+
+- **Modificados (`M`):**
+  - `app/data/pack_corpus.py`
+  - `app/data/packs/A1/pack_01/block_02_food_and_drinks.json`
+  - `app/data/packs/A1/pack_01/block_03_animals_and_nature.json`
+  - `app/data/packs/A1/pack_01/block_04_people_and_school.json`
+  - `app/data/packs/A1/pack_01/pack.json`
+  - `app/schemas/pack.py`
+  - `app/services/pack_service.py`
+  - `scripts/build_pack.py`
+  - `static/css/themes.css`
+  - `static/js/api.js`
+  - `static/js/packSelector.js`
+  - `static/js/storage.js`
+  - `static/sw.js`
+  - `templates/base.html`
+  - `templates/partials/footer.html`
+  - `tests/test_frontend.py`
+  - `tests/test_grid_navigation.py`
+  - `tests/test_packs_api.py`
+  - `tests/test_practice_resume_ux.py`
+  - `tests/test_practice_state.py`
+  - `tests/test_stage4_matrix.py`
+- **Eliminados (`D`):**
+  - `app/data/packs/A1/pack_01/block_01_daily_life.json`
+- **Nuevos sin seguimiento (`??`):**
+  - `app/data/packs/A1/pack_01/block_01_daily_life_and_tech.json`
+  - `static/js/feedback.js`
+
+---
+

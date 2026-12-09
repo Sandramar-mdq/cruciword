@@ -17,7 +17,7 @@ PACK_FILE = (
     / "packs"
     / "A1"
     / "pack_01"
-    / "block_01_daily_life.json"
+    / "block_01_daily_life_and_tech.json"
 )
 
 

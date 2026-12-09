@@ -177,7 +177,8 @@
           "clue": "A large animal that people can ride.",
           "example": "The horse runs fast.",
           "source": "Oxford 3000",
-          "static_hint": "A large animal that people can ride."
+          "static_hint": "animal to ride",
+          "synonym_hint": ""
         },
         {
           "number": 2,
@@ -190,7 +191,8 @@
           "clue": "A long animal with no legs that moves on the ground.",
           "example": "The snake is long.",
           "source": "Oxford 3000",
-          "static_hint": "A long animal with no legs that moves on the ground."
+          "static_hint": "long legless animal",
+          "synonym_hint": ""
         },
         {
           "number": 3,
@@ -203,7 +205,8 @@
           "clue": "A big strong animal with thick fur.",
           "example": "The bear sleeps in winter.",
           "source": "Oxford 3000",
-          "static_hint": "A big strong animal with thick fur."
+          "static_hint": "big furry animal",
+          "synonym_hint": ""
         }
       ],
       "clues": [
@@ -211,7 +214,7 @@
           "number": 1,
           "direction": "across",
           "clue_text": "A large animal that people can ride.",
-          "static_hint": "A large animal that people can ride.",
+          "static_hint": "animal to ride",
           "audio_url": null,
           "length": 5
         },
@@ -219,7 +222,7 @@
           "number": 2,
           "direction": "down",
           "clue_text": "A long animal with no legs that moves on the ground.",
-          "static_hint": "A long animal with no legs that moves on the ground.",
+          "static_hint": "long legless animal",
           "audio_url": null,
           "length": 5
         },
@@ -227,7 +230,7 @@
           "number": 3,
           "direction": "across",
           "clue_text": "A big strong animal with thick fur.",
-          "static_hint": "A big strong animal with thick fur.",
+          "static_hint": "big furry animal",
           "audio_url": null,
           "length": 4
         }
@@ -437,7 +440,8 @@
           "clue": "A tall plant with a trunk and leaves.",
           "example": "The tree is very old.",
           "source": "Oxford 3000",
-          "static_hint": "A tall plant with a trunk and leaves."
+          "static_hint": "tall plant",
+          "synonym_hint": ""
         },
         {
           "number": 2,
@@ -450,7 +454,8 @@
           "clue": "A friendly animal that often lives with people.",
           "example": "My dog likes to run.",
           "source": "Oxford 3000",
-          "static_hint": "A friendly animal that often lives with people."
+          "static_hint": "pet that barks",
+          "synonym_hint": ""
         },
         {
           "number": 3,
@@ -463,7 +468,8 @@
           "clue": "A large animal that people can ride.",
           "example": "The horse runs fast.",
           "source": "Oxford 3000",
-          "static_hint": "A large animal that people can ride."
+          "static_hint": "animal to ride",
+          "synonym_hint": ""
         }
       ],
       "clues": [
@@ -471,7 +477,7 @@
           "number": 1,
           "direction": "down",
           "clue_text": "A tall plant with a trunk and leaves.",
-          "static_hint": "A tall plant with a trunk and leaves.",
+          "static_hint": "tall plant",
           "audio_url": null,
           "length": 4
         },
@@ -479,7 +485,7 @@
           "number": 2,
           "direction": "down",
           "clue_text": "A friendly animal that often lives with people.",
-          "static_hint": "A friendly animal that often lives with people.",
+          "static_hint": "pet that barks",
           "audio_url": null,
           "length": 3
         },
@@ -487,7 +493,7 @@
           "number": 3,
           "direction": "across",
           "clue_text": "A large animal that people can ride.",
-          "static_hint": "A large animal that people can ride.",
+          "static_hint": "animal to ride",
           "audio_url": null,
           "length": 5
         }
@@ -669,7 +675,8 @@
           "clue": "A small green animal that jumps and lives near water.",
           "example": "The frog jumps well.",
           "source": "Oxford 3000",
-          "static_hint": "A small green animal that jumps and lives near water."
+          "static_hint": "jumping green animal",
+          "synonym_hint": ""
         },
         {
           "number": 2,
@@ -682,7 +689,8 @@
           "clue": "A small light that shines in the night sky.",
           "example": "One star is very bright.",
           "source": "Oxford 3000",
-          "static_hint": "A small light that shines in the night sky."
+          "static_hint": "night sky point",
+          "synonym_hint": ""
         },
         {
           "number": 3,
@@ -695,7 +703,8 @@
           "clue": "A tall plant with a trunk and leaves.",
           "example": "The tree is very old.",
           "source": "Oxford 3000",
-          "static_hint": "A tall plant with a trunk and leaves."
+          "static_hint": "tall plant",
+          "synonym_hint": ""
         }
       ],
       "clues": [
@@ -703,7 +712,7 @@
           "number": 1,
           "direction": "down",
           "clue_text": "A small green animal that jumps and lives near water.",
-          "static_hint": "A small green animal that jumps and lives near water.",
+          "static_hint": "jumping green animal",
           "audio_url": null,
           "length": 4
         },
@@ -711,7 +720,7 @@
           "number": 2,
           "direction": "across",
           "clue_text": "A small light that shines in the night sky.",
-          "static_hint": "A small light that shines in the night sky.",
+          "static_hint": "night sky point",
           "audio_url": null,
           "length": 4
         },
@@ -719,7 +728,7 @@
           "number": 3,
           "direction": "down",
           "clue_text": "A tall plant with a trunk and leaves.",
-          "static_hint": "A tall plant with a trunk and leaves.",
+          "static_hint": "tall plant",
           "audio_url": null,
           "length": 4
         }
@@ -949,7 +958,8 @@
           "clue": "A wild animal like a dog that lives in groups.",
           "example": "The wolf is in the forest.",
           "source": "Oxford 3000",
-          "static_hint": "A wild animal like a dog that lives in groups."
+          "static_hint": "wild dog-like animal",
+          "synonym_hint": ""
         },
         {
           "number": 2,
@@ -962,7 +972,8 @@
           "clue": "A large animal that people can ride.",
           "example": "The horse runs fast.",
           "source": "Oxford 3000",
-          "static_hint": "A large animal that people can ride."
+          "static_hint": "animal to ride",
+          "synonym_hint": ""
         },
         {
           "number": 3,
@@ -975,7 +986,8 @@
           "clue": "A long animal with no legs that moves on the ground.",
           "example": "The snake is long.",
           "source": "Oxford 3000",
-          "static_hint": "A long animal with no legs that moves on the ground."
+          "static_hint": "long legless animal",
+          "synonym_hint": ""
         }
       ],
       "clues": [
@@ -983,7 +995,7 @@
           "number": 1,
           "direction": "down",
           "clue_text": "A wild animal like a dog that lives in groups.",
-          "static_hint": "A wild animal like a dog that lives in groups.",
+          "static_hint": "wild dog-like animal",
           "audio_url": null,
           "length": 4
         },
@@ -991,7 +1003,7 @@
           "number": 2,
           "direction": "across",
           "clue_text": "A large animal that people can ride.",
-          "static_hint": "A large animal that people can ride.",
+          "static_hint": "animal to ride",
           "audio_url": null,
           "length": 5
         },
@@ -999,7 +1011,7 @@
           "number": 3,
           "direction": "down",
           "clue_text": "A long animal with no legs that moves on the ground.",
-          "static_hint": "A long animal with no legs that moves on the ground.",
+          "static_hint": "long legless animal",
           "audio_url": null,
           "length": 5
         }
@@ -1201,7 +1213,8 @@
           "clue": "A small light that shines in the night sky.",
           "example": "One star is very bright.",
           "source": "Oxford 3000",
-          "static_hint": "A small light that shines in the night sky."
+          "static_hint": "night sky point",
+          "synonym_hint": ""
         },
         {
           "number": 2,
@@ -1214,7 +1227,8 @@
           "clue": "A farm animal with thick wool.",
           "example": "The sheep is white.",
           "source": "Oxford 3000",
-          "static_hint": "A farm animal with thick wool."
+          "static_hint": "wool farm animal",
+          "synonym_hint": ""
         },
         {
           "number": 3,
@@ -1227,7 +1241,8 @@
           "clue": "A large animal that people can ride.",
           "example": "The horse runs fast.",
           "source": "Oxford 3000",
-          "static_hint": "A large animal that people can ride."
+          "static_hint": "animal to ride",
+          "synonym_hint": ""
         }
       ],
       "clues": [
@@ -1235,7 +1250,7 @@
           "number": 1,
           "direction": "down",
           "clue_text": "A small light that shines in the night sky.",
-          "static_hint": "A small light that shines in the night sky.",
+          "static_hint": "night sky point",
           "audio_url": null,
           "length": 4
         },
@@ -1243,7 +1258,7 @@
           "number": 2,
           "direction": "down",
           "clue_text": "A farm animal with thick wool.",
-          "static_hint": "A farm animal with thick wool.",
+          "static_hint": "wool farm animal",
           "audio_url": null,
           "length": 5
         },
@@ -1251,7 +1266,7 @@
           "number": 3,
           "direction": "across",
           "clue_text": "A large animal that people can ride.",
-          "static_hint": "A large animal that people can ride.",
+          "static_hint": "animal to ride",
           "audio_url": null,
           "length": 5
         }
@@ -1489,7 +1504,8 @@
           "clue": "The bright object that shines in the night sky.",
           "example": "The moon is full.",
           "source": "Oxford 3000",
-          "static_hint": "The bright object that shines in the night sky."
+          "static_hint": "night sky light",
+          "synonym_hint": ""
         },
         {
           "number": 2,
@@ -1502,7 +1518,8 @@
           "clue": "A long animal with no legs that moves on the ground.",
           "example": "The snake is long.",
           "source": "Oxford 3000",
-          "static_hint": "A long animal with no legs that moves on the ground."
+          "static_hint": "long legless animal",
+          "synonym_hint": ""
         },
         {
           "number": 2,
@@ -1515,7 +1532,8 @@
           "clue": "The bright star that gives us light during the day.",
           "example": "The sun is hot today.",
           "source": "Oxford 3000",
-          "static_hint": "The bright star that gives us light during the day."
+          "static_hint": "daylight star",
+          "synonym_hint": ""
         }
       ],
       "clues": [
@@ -1523,7 +1541,7 @@
           "number": 1,
           "direction": "down",
           "clue_text": "The bright object that shines in the night sky.",
-          "static_hint": "The bright object that shines in the night sky.",
+          "static_hint": "night sky light",
           "audio_url": null,
           "length": 4
         },
@@ -1531,7 +1549,7 @@
           "number": 2,
           "direction": "across",
           "clue_text": "A long animal with no legs that moves on the ground.",
-          "static_hint": "A long animal with no legs that moves on the ground.",
+          "static_hint": "long legless animal",
           "audio_url": null,
           "length": 5
         },
@@ -1539,7 +1557,7 @@
           "number": 2,
           "direction": "down",
           "clue_text": "The bright star that gives us light during the day.",
-          "static_hint": "The bright star that gives us light during the day.",
+          "static_hint": "daylight star",
           "audio_url": null,
           "length": 3
         }

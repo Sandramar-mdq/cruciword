@@ -15,7 +15,7 @@ PACK_DIR = (
     / "pack_01"
 )
 PACK_ID = "A1-P01"
-BLOCK_FILE = PACK_DIR / "block_01_daily_life.json"
+BLOCK_FILE = PACK_DIR / "block_01_daily_life_and_tech.json"
 
 
 @pytest.fixture

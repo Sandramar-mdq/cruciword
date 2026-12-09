@@ -7,11 +7,11 @@
   "blocks": [
     {
       "block_id": "A1-P01-B01",
-      "title": "Daily life",
-      "theme": "Daily life",
+      "title": "Daily life and tech",
+      "theme": "Daily life & tech",
       "order": 1,
-      "description": "Everyday objects and rooms at home.",
-      "file": "block_01_daily_life.json",
+      "description": "Everyday objects and simple tech words for daily use.",
+      "file": "block_01_daily_life_and_tech.json",
       "mini_count": 6
     },
     {

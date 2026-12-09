@@ -65,7 +65,7 @@
     if (badge) {
       badge.hidden = !state.user;
       badge.textContent = state.user
-        ? "Perfil: " + String(currentRole() || "student").toUpperCase()
+        ? "Rol: " + String(currentRole() || "student").toUpperCase()
         : "";
     }
     authStatus(

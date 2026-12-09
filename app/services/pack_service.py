@@ -19,12 +19,14 @@ _ENTRY_KEYS = (
     "example",
     "source",
     "static_hint",
+    "synonym_hint",
 )
 _CLUE_KEYS = (
     "number",
     "direction",
     "clue_text",
     "static_hint",
+    "synonym_hint",
     "audio_url",
     "length",
 )

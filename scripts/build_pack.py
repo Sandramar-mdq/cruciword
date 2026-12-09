@@ -219,11 +219,17 @@ def _build_mini(
     for number, item in _numbered_entries(placed):
         source = word_lookup[item.word]
         static_hint = source.static_hint or source.clue_en
+        synonym_hint = (source.synonym_hint or "").strip()
+        if synonym_hint.casefold() == source.clue_en.strip().casefold():
+            synonym_hint = ""
+        if static_hint.strip().casefold() == source.clue_en.strip().casefold():
+            static_hint = synonym_hint or static_hint
         grid_entries.append(
             GridEntry(
                 answer=item.word,
                 clue_text=source.clue_en,
                 static_hint=static_hint,
+                synonym_hint=synonym_hint or None,
                 audio_url=None,
                 number=number,
                 direction=item.direction,
@@ -244,6 +250,7 @@ def _build_mini(
                 "example": source.example,
                 "source": source.source,
                 "static_hint": static_hint,
+                "synonym_hint": synonym_hint,
             }
         )
 

@@ -12,7 +12,14 @@
     wordLists: "cruciword:classroom-word-lists",
     classroomProgress: "cruciword:classroom-progress",
     audio: "cruciword:clues-audio",
-    ambientMuted: "cruciword_audio_muted"
+    ambientMuted: "cruciword_audio_muted",
+    feedback: "cruciword:feedback"
+  });
+
+  var FEEDBACK_VALUES = Object.freeze({
+    util: true,
+    masomenos: true,
+    nomejor: true
   });
 
   var activeScope = "guest";
@@ -186,6 +193,21 @@
 
     setAmbientMuted: function (muted) {
       return write(KEYS.ambientMuted, muted === true);
+    },
+
+    getFeedback: function () {
+      var value = read(KEYS.feedback, null);
+      return typeof value === "string" && FEEDBACK_VALUES[value] ? value : null;
+    },
+
+    setFeedback: function (value) {
+      if (value === null || value === undefined || value === "") {
+        return write(KEYS.feedback, null);
+      }
+      if (typeof value !== "string" || !FEEDBACK_VALUES[value]) {
+        return false;
+      }
+      return write(KEYS.feedback, value);
     },
 
     getClassroomCache: function () {

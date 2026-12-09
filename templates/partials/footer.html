@@ -1,8 +1,19 @@
 <footer class="cw-footer border-t-2 border-cw-outline">
-  <div class="mx-auto flex w-full max-w-5xl flex-col gap-1 px-4 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-    <p>Sin cronómetros. Sin presión. A tu ritmo.</p>
-    <p id="cw-connection-status" class="cw-status" role="status" aria-live="polite">
-      Listo para jugar
-    </p>
+  <div class="mx-auto flex w-full max-w-5xl flex-col gap-2 px-4 py-5 sm:px-6">
+    <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+      <p>Sin cronómetros. Sin presión. A tu ritmo.</p>
+      <p id="cw-connection-status" class="cw-status" role="status" aria-live="polite">
+        Listo para jugar
+      </p>
+    </div>
+    <details data-feedback-control class="cw-feedback-control">
+      <summary data-feedback-toggle class="cw-feedback-toggle">¿Te sirvió?</summary>
+      <div class="cw-feedback-options" role="group" aria-label="Tu respuesta">
+        <button type="button" class="cw-feedback-option" data-feedback-option="util" aria-pressed="false">Me sirvió</button>
+        <button type="button" class="cw-feedback-option" data-feedback-option="masomenos" aria-pressed="false">Más o menos</button>
+        <button type="button" class="cw-feedback-option" data-feedback-option="nomejor" aria-pressed="false">No mucho</button>
+      </div>
+      <p class="cw-feedback-status" data-feedback-status role="status" aria-live="polite"></p>
+    </details>
   </div>
 </footer>
