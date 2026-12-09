@@ -615,12 +615,15 @@ def test_service_worker_precaches_new_frontend_modules(client: TestClient) -> No
 
     assert "cruciword-static-v31" in script
     for path in (
+        "storage.js",
         "api.js",
         "classroomPanel.js",
         "progressSyncService.js",
         "achievementCalculator.js",
         "ambientAudioService.js",
         "ambientAudioControls.js",
+        "theme-init.js",
+        "theme.js",
         "localSpeechService.js",
         "audio.js",
         "views.js",
@@ -631,6 +634,7 @@ def test_service_worker_precaches_new_frontend_modules(client: TestClient) -> No
         "navigation.js",
         "keyboard.js",
         "packSelector.js",
+        "app.js",
     ):
         assert f"/static/js/{path}" in script
 

@@ -663,3 +663,10 @@ Informe Técnico — CruciWord (Cierre de bloque UX y flujo — cruciword-static
 ---
 
 
+### Actualización — Auditoría y blindaje de referencia `cruciword-static-v31` (09/12/2026)
+
+- **Estado de referencia:** `cruciword-static-v31` (con *commit* local previo sobre el bloque UX y flujo).
+- **Auditoría en modo lectura:** se verificó `static/sw.js` (`CACHE_NAME = "cruciword-static-v31"` y `PRECACHE_URLS` completo con `/` + CSS + 20 módulos JS + manifest + 4 íconos + 4 fuentes `woff2` alineado con `templates/base.html`) y la cobertura de invariantes en `tests/test_frontend.py` (3 vistas exclusivas `portada`, `tablero` y `resumen`; hooks `data-*`; 2 ocurrencias exactas de `inputmode="none"`; ausencia de `"Perfil"` y comportamiento *offline*/*Service Worker*).
+- **Ajuste aplicado:** se endureció en `tests/test_frontend.py` la prueba de precaché de módulos del *Service Worker* para exigir explícitamente `storage.js`, `theme-init.js`, `theme.js` y `app.js`.
+- **Caché y restricciones:** no se modificó `static/sw.js` ni se requirió *bump* de `CACHE_NAME` al tratarse exclusivamente de una prueba de regresión. Se mantuvieron intactas las reglas de cero costo, ausencia de llamadas externas de IA en tiempo de ejecución y diseño no punitivo de baja fricción.
+- **Validaciones:** `python -m pytest tests/test_frontend.py -q` (`62 passed`) y `python -m ruff check .` (`All checks passed!`), con árbol de trabajo limpio salvo `tests/test_frontend.py`.
