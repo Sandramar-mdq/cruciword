@@ -51,7 +51,7 @@
   <div class="cw-card cw-card--comic cw-demo">
     <div class="cw-demo-head">
       <div>
-        <p class="cw-kicker">Partida de pr?ctica</p>
+        <p class="cw-kicker">Partida de práctica</p>
         <h2 class="cw-subtitle" id="demo-titulo">Escribe la palabra</h2>
       </div>
     </div>
@@ -64,14 +64,14 @@
           class="cw-clue"
           data-focus-clue="{{ clue.number }}_{{ clue.direction }}"
         >
-          <strong>{{ clue.number }} ? {{ "HORIZONTAL" if clue.direction == "across" else "VERTICAL" }}</strong>
+          <strong>{{ clue.number }} · {{ "HORIZONTAL" if clue.direction == "across" else "VERTICAL" }}</strong>
           {{ clue.clue_text }}
         </button>
       </li>
       {% endfor %}
     </ul>
 
-    <div class="cw-check-bar" data-check-bar role="group" aria-label="Acciones de comprobaci?n y avance">
+    <div class="cw-check-bar" data-check-bar role="group" aria-label="Acciones de comprobación y avance">
       <button
         type="button"
         class="cw-button cw-button--check"
@@ -79,11 +79,11 @@
         aria-label="Comprobar respuestas"
         aria-describedby="cw-check-status"
       >
-        <span class="cw-check-button__glyph" aria-hidden="true">?</span>
+        <span class="cw-check-button__glyph" aria-hidden="true">✓</span>
         <span class="cw-check-button__label">COMPROBAR MIS RESPUESTAS</span>
       </button>
       <p id="cw-check-status" class="cw-feedback" data-check-status role="status" aria-live="polite">
-        Escribe y pulsa ? cuando quieras ver tu avance.
+        Escribe y pulsa ✓ cuando quieras ver tu avance.
       </p>
       <button
         type="button"
@@ -139,6 +139,24 @@
             {% endfor %}
           {% endfor %}
         </div>
+      </div>
+    </div>
+
+    <div class="cw-example-clue" id="pista-ejemplo">
+      <h3 class="cw-subtitle">Así se ve una pista</h3>
+      <div class="cw-speech">
+        <span class="cw-kicker">Pista 1 · definición</span>
+        <p><strong>HAPPY</strong> — feeling pleased or glad.</p>
+        <p class="cw-clue-example">
+          <strong>Ejemplo:</strong> The children were happy at the party.
+        </p>
+      </div>
+      <div class="cw-grid" aria-hidden="true">
+        <div class="cw-cell cw-cell--active">H</div>
+        <div class="cw-cell">A</div>
+        <div class="cw-cell">P</div>
+        <div class="cw-cell">P</div>
+        <div class="cw-cell">Y</div>
       </div>
     </div>
 

@@ -209,12 +209,16 @@ def test_portada_keeps_account_first_and_single_entry_action(
     details = re.search(r'<details[^>]*data-extra="cuenta"[^>]*>', html)
     assert details
     assert " open" not in details.group(0)
+    picker = re.search(r'<details[^>]*cw-practice-picker[^>]*>', html)
+    assert picker
+    assert " open" not in picker.group(0)
     assert "Puedes jugar sin cuenta. Pero si quieres llevar tus partidas a otro dispositivo, entra o crea una cuenta cuando quieras." in html
     assert html.index('data-extra="cuenta"') < html.index('id="cw-source-select"')
     assert 'for="cw-source-select">Curso / Packs</label>' in html
     assert html.index('id="cw-source-select"') < html.index("JUGAR AHORA")
     assert html.count("JUGAR AHORA") == 1
-    assert html.index("JUGAR AHORA") < html.index('id="pista-ejemplo"')
+    assert html.index('data-view-panel="tablero"') < html.index('id="pista-ejemplo"')
+    assert "Así se ve una pista" in html
     assert "Pista 1" in html
     assert "HAPPY" in html
     assert "The children were happy at the party." in html
@@ -263,4 +267,4 @@ def test_practice_state_and_new_api_contract_are_offline_first(
     assert "migrateLegacyPractice" in storage
     assert "cruciword:practice:user:" in storage or "scopeSuffix" in storage
     assert "practiceState.js" in worker
-    assert "cruciword-static-v39" in worker
+    assert "cruciword-static-v41" in worker

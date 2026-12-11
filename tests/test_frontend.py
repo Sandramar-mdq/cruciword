@@ -286,6 +286,11 @@ def test_home_navigation_hint_and_responsive_layout(client: TestClient) -> None:
     assert "PEDIR PISTA" in html
     assert "PISTA VISIBLE" in board
     assert ".cw-header__inner" in css
+    assert html.index('id="portada-titulo"') < html.index("INSTALAR APP")
+    assert html.index("INSTALAR APP") < html.index("cw-header-lead")
+    assert html.index("cw-header-lead") < html.index("cw-header-actions")
+    assert ".cw-header__top" in css
+    assert ".cw-header__install" in css
     assert ".cw-card .cw-title" in css
     assert "font-size: clamp(1.75rem, 10vw, 4.5rem);" in css
     assert "overflow-wrap: normal;" in css
@@ -674,7 +679,7 @@ def test_ambient_sound_control_is_accessible_and_local(client: TestClient) -> No
 def test_service_worker_precaches_new_frontend_modules(client: TestClient) -> None:
     script = client.get("/static/sw.js").text
 
-    assert "cruciword-static-v39" in script
+    assert "cruciword-static-v41" in script
     for path in (
         "storage.js",
         "api.js",
@@ -712,7 +717,7 @@ def test_service_worker_is_served_at_root_with_allowed_scope(
     assert script.status_code == 200
     assert script.headers["service-worker-allowed"] == "/"
     assert script.headers["content-type"].startswith("application/javascript")
-    assert "cruciword-static-v39" in script.text
+    assert "cruciword-static-v41" in script.text
     assert '.register("/sw.js", { scope: "/" })' in app
 
 

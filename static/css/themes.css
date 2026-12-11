@@ -140,10 +140,11 @@ h3,
 }
 
 .cw-header__inner {
-  align-items: center;
+  align-items: flex-start;
   display: flex;
+  flex-direction: column;
   flex-wrap: wrap;
-  gap: 0.75rem 1rem;
+  gap: 0.75rem;
   margin: 0 auto;
   max-width: 64rem;
   padding: 1rem;
@@ -187,11 +188,12 @@ h3,
 .cw-header-actions {
   align-items: center;
   display: flex;
-  flex: 1 1 18rem;
+  flex: 0 1 auto;
   flex-wrap: wrap;
   gap: 0.5rem 0.75rem;
-  justify-content: flex-end;
+  justify-content: flex-start;
   min-width: 0;
+  width: 100%;
 }
 
 .cw-sound-control {
@@ -1621,7 +1623,7 @@ main,
 
   .cw-header-actions {
     flex: 0 1 auto;
-    justify-content: flex-end;
+    justify-content: flex-start;
   }
 }
 
@@ -1669,16 +1671,27 @@ main,
 
 
 /* Header presentation */
-.cw-header__stack {
-  display: grid;
-  gap: 0.65rem;
-  justify-items: end;
-  margin-left: auto;
-  max-width: 46rem;
+.cw-header__top {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  justify-content: space-between;
+  width: 100%;
 }
 
-.cw-header-hero {
-  text-align: right;
+.cw-header__top .cw-header-title {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+.cw-header__install {
+  align-items: flex-end;
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-left: auto;
 }
 
 .cw-header-title {
@@ -1686,12 +1699,13 @@ main,
   font-weight: 900;
   line-height: 0.95;
   letter-spacing: 0.02em;
-  margin: 0.2rem 0 0.35rem;
-  text-wrap: balance;
+  margin: 0;
+  max-width: 100%;
 }
 
-.cw-header-title strong {
-  color: var(--cw-accent);
+.cw-header-title .cw-brand {
+  font-size: inherit;
+  letter-spacing: inherit;
 }
 
 .cw-header-lead {
@@ -1787,18 +1801,23 @@ main,
   margin-inline: auto;
 }
 
+.cw-example-clue {
+  border-top: 2px dashed var(--cw-outline);
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+}
+
+.cw-example-clue .cw-subtitle {
+  margin: 0;
+}
+
+.cw-example-clue .cw-grid {
+  justify-content: flex-start;
+}
+
 @media (max-width: 800px) {
-  .cw-header__stack,
-  .cw-header-hero {
-    justify-items: start;
-    margin-left: 0;
-    max-width: none;
-    text-align: left;
-    width: 100%;
-  }
-  .cw-header-actions {
-    justify-content: flex-start;
-  }
   .cw-board-panel {
     grid-template-columns: 1fr;
   }
