@@ -13,6 +13,10 @@ from app.schemas.user import UserResponse, UserRoleValue
 from models import User, UserRole
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/auth/login")
+oauth2_optional_scheme = OAuth2PasswordBearer(
+    tokenUrl="/api/auth/login",
+    auto_error=False,
+)
 TEACHER_ROLES: frozenset[str] = frozenset(
     {UserRole.TEACHER.value, UserRole.ADMIN.value}
 )
@@ -70,6 +74,22 @@ def get_current_active_user(
 ) -> User:
     """Devuelve el usuario autenticado; punto de extensión para estados futuros."""
     return current_user
+
+
+def get_optional_current_user(
+    token: Annotated[str | None, Depends(oauth2_optional_scheme)],
+    db: Annotated[Session, Depends(get_db)],
+) -> User | None:
+    """Devuelve el usuario si hay sesión válida; si no, continúa como invitado."""
+    if not token:
+        return None
+    try:
+        payload = decode_access_token(token)
+    except ValueError:
+        return None
+    if not payload.sub:
+        return None
+    return db.scalar(select(User).where(User.email == payload.sub))
 
 
 def get_current_teacher_user(

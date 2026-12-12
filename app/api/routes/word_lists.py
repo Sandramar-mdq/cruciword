@@ -12,15 +12,24 @@ from app.api.deps import (
     require_teacher,
     role_value,
 )
+from app.api.routes.puzzles import puzzle_detail_response
 from app.db.database import get_db
+from app.schemas.puzzle import PuzzleDetailResponse
 from app.schemas.word_list import (
+    WordInput,
     WordListCreate,
     WordListResponse,
     WordListSummary,
+    WordListUpdate,
     WordSummary,
 )
+from app.services.grid_generator import GridGenerationError, generate_puzzle
 from models import (
     Classroom,
+    Level,
+    Puzzle,
+    PuzzleDirection,
+    PuzzleWord,
     User,
     Word,
     WordList,
@@ -54,6 +63,81 @@ def _resolve_words(db: Session, word_ids: list[int]) -> list[Word]:
             detail=f"Palabras no encontradas: {missing}.",
         )
     return [found[word_id] for word_id in word_ids]
+
+
+def _resolve_or_create_words(
+    db: Session,
+    word_ids: list[int],
+    word_inputs: list[WordInput],
+) -> list[Word]:
+    """Combina palabras del banco con nuevas palabras aportadas por el docente."""
+    resolved = _resolve_words(db, word_ids)
+    seen_ids = {word.id for word in resolved}
+    result = list(resolved)
+
+    for payload in word_inputs:
+        level = Level(payload.level)
+        word = db.scalar(
+            select(Word).where(
+                Word.word == payload.word,
+                Word.level == level,
+            )
+        )
+        if word is None:
+            word = Word(
+                word=payload.word,
+                translation=payload.translation,
+                level=level,
+                theme=payload.theme,
+                definition_en=payload.definition_en,
+                synonym_hint=payload.synonym_hint,
+                is_power=payload.is_power,
+            )
+            db.add(word)
+            db.flush()
+        if word.id not in seen_ids:
+            seen_ids.add(word.id)
+            result.append(word)
+
+    return result
+
+
+def _get_classroom_word_list(
+    db: Session,
+    classroom_id: int,
+    word_list_id: int,
+) -> WordList:
+    """Busca una lista que pertenece explícitamente al aula indicada."""
+    word_list = db.scalar(
+        select(WordList).where(
+            WordList.id == word_list_id,
+            WordList.classroom_id == classroom_id,
+        )
+    )
+    if word_list is None:
+        raise _not_found()
+    return word_list
+
+
+def _unique_puzzle_title(db: Session, word_list: WordList, level: Level) -> str:
+    """Genera un título legible sin chocar con la restricción título+nivel."""
+    base = (word_list.name.strip() or "Lista personalizada")[:96]
+    suffix = f" (lista {word_list.id})"
+    candidate = f"{base}{suffix}"
+    index = 2
+    while (
+        db.scalar(
+            select(Puzzle.id).where(
+                Puzzle.title == candidate,
+                Puzzle.level == level,
+            )
+        )
+        is not None
+    ):
+        candidate = f"{base}{suffix} #{index}"
+        index += 1
+    return candidate
+
 
 
 def _get_owned_classroom(
@@ -153,7 +237,7 @@ def create_word_list(
         description=payload.description,
         teacher_id=current_user.id,
         classroom_id=classroom.id,
-        words=_resolve_words(db, payload.word_ids),
+        words=_resolve_or_create_words(db, payload.word_ids, payload.words),
     )
     db.add(word_list)
     db.flush()
@@ -166,6 +250,96 @@ def create_word_list(
     db.commit()
     db.refresh(word_list)
     return _to_response(word_list)
+
+
+@router.patch(
+    "/classrooms/{classroom_id}/word-lists/{word_list_id}",
+    response_model=WordListResponse,
+)
+def update_word_list(
+    classroom_id: int,
+    word_list_id: int,
+    payload: WordListUpdate,
+    db: Annotated[Session, Depends(get_db)],
+    current_user: Annotated[User, Depends(require_teacher)],
+) -> WordListResponse:
+    """Edita nombre, descripción o palabras de una lista propia del aula."""
+    classroom = _get_owned_classroom(db, classroom_id, current_user)
+    word_list = _get_classroom_word_list(db, classroom.id, word_list_id)
+
+    provided = payload.model_fields_set
+    if "name" in provided:
+        if payload.name is None:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                detail="El nombre de la lista no puede quedar vacío.",
+            )
+        word_list.name = payload.name
+    if "description" in provided:
+        word_list.description = payload.description
+    if "word_ids" in provided or "words" in provided:
+        word_list.words = _resolve_or_create_words(
+            db,
+            payload.word_ids or [],
+            payload.words or [],
+        )
+
+    db.commit()
+    db.refresh(word_list)
+    return _to_response(word_list)
+
+
+@router.post(
+    "/classrooms/{classroom_id}/word-lists/{word_list_id}/puzzles",
+    response_model=PuzzleDetailResponse,
+    status_code=status.HTTP_201_CREATED,
+)
+def generate_puzzle_from_word_list(
+    classroom_id: int,
+    word_list_id: int,
+    db: Annotated[Session, Depends(get_db)],
+    current_user: Annotated[User, Depends(require_teacher)],
+) -> PuzzleDetailResponse:
+    """Genera un crucigrama local a partir de una lista del aula."""
+    classroom = _get_owned_classroom(db, classroom_id, current_user)
+    word_list = _get_classroom_word_list(db, classroom.id, word_list_id)
+
+    try:
+        generated = generate_puzzle(word_list.words)
+    except GridGenerationError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail=str(exc),
+        ) from exc
+
+    puzzle = Puzzle(
+        title=_unique_puzzle_title(db, word_list, generated.level),
+        theme=generated.theme,
+        level=generated.level,
+        rows=generated.rows,
+        cols=generated.cols,
+        classroom_id=classroom.id,
+    )
+    db.add(puzzle)
+    db.flush()
+    for entry in generated.entries:
+        db.add(
+            PuzzleWord(
+                puzzle_id=puzzle.id,
+                word_id=entry.word_id,
+                answer=entry.answer,
+                clue_text=entry.clue_text,
+                static_hint=entry.static_hint,
+                audio_url=None,
+                number=entry.number,
+                direction=PuzzleDirection(entry.direction),
+                row=entry.row,
+                col=entry.col,
+            )
+        )
+    db.commit()
+    db.refresh(puzzle)
+    return puzzle_detail_response(puzzle)
 
 
 @router.get(

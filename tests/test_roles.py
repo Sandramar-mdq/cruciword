@@ -93,6 +93,27 @@ def test_admin_creates_teacher_account(
         assert user.role == UserRole.TEACHER
 
 
+def test_admin_enabled_teacher_can_create_classroom(
+    test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
+) -> None:
+    client, _ = test_env
+    created = client.post(
+        "/api/admin/users",
+        headers=admin_headers,
+        json={"username": TEACHER_EMAIL, "password": PASSWORD, "role": "teacher"},
+    )
+    assert created.status_code == 201
+
+    response = client.post(
+        "/api/classrooms",
+        headers=_bearer(_login(client, TEACHER_EMAIL)),
+        json={"name": "Aula habilitada"},
+    )
+
+    assert response.status_code == 201
+
+
 def test_student_cannot_use_admin_endpoint(
     test_env: tuple[TestClient, sessionmaker[Session]],
 ) -> None:

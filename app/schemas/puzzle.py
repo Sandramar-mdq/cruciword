@@ -42,6 +42,7 @@ class PuzzleDetailResponse(BaseModel):
     id: int
     title: str
     cefr_level: Literal["A1", "A2", "B1", "B2", "C1"]
+    classroom_id: int | None = None
     grid_size: dict[str, int]
     blocked_cells: list[list[int]]
     clues: list[ClueSchema]

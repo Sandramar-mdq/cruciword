@@ -232,6 +232,7 @@
       block_id: ctx.blockId || ctx.block_id || "",
       mini_id: ctx.miniId || ctx.mini_id || "",
       puzzle_id: state.mode === "pack" ? null : state.puzzleId,
+      classroom_id: state.detail.classroom_id || null,
       words_total: total,
       words_solved: null
     };
@@ -1012,7 +1013,7 @@
       return Promise.resolve(null);
     }
     return api()
-      .request("/api/puzzles/" + id, { auth: false })
+      .request("/api/puzzles/" + id, { auth: true })
       .then(function (result) {
         render(result.data);
         return result.data;
@@ -1042,6 +1043,31 @@
       return cached;
     }
     return null;
+  }
+
+  function ensurePuzzleOption(id) {
+    if (!puzzleSelect) {
+      return;
+    }
+    var target = String(id);
+    var exists = Array.prototype.some.call(puzzleSelect.options, function (option) {
+      return String(option.value) === target;
+    });
+    if (exists) {
+      return;
+    }
+    var client = practice();
+    var cached =
+      client && typeof client.getCachedDetail === "function"
+        ? client.getCachedDetail()
+        : null;
+    var option = document.createElement("option");
+    option.value = target;
+    option.textContent =
+      cached && String(cached.id) === target
+        ? String(cached.title || "CRUCIGRAMA") + " · " + String(cached.cefr_level || "")
+        : "CRUCIGRAMA";
+    puzzleSelect.appendChild(option);
   }
 
   function fillPuzzleSelect(level) {
@@ -1193,6 +1219,13 @@
         var selected = fillPuzzleSelect(level);
         if (saved && saved.source === "packs") {
           return null;
+        }
+        if (saved && saved.puzzle_id) {
+          ensurePuzzleOption(saved.puzzle_id);
+          if (puzzleSelect) {
+            puzzleSelect.value = String(saved.puzzle_id);
+          }
+          return loadPuzzle(saved.puzzle_id);
         }
         return loadPuzzle(selected || String(state.puzzleId));
       })

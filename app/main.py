@@ -91,11 +91,14 @@ def _seed_preview_grid() -> dict[str, object]:
 
 
 def _preview_grid(db: Session) -> dict[str, object]:
-    """Carga la primera grilla A1 disponible y usa la semilla como respaldo."""
+    """Carga la primera grilla A1 pública y usa la semilla como respaldo."""
     try:
         puzzle = db.scalar(
             select(Puzzle)
-            .where(Puzzle.level == Level.A1)
+            .where(
+                Puzzle.level == Level.A1,
+                Puzzle.classroom_id.is_(None),
+            )
             .order_by(Puzzle.id)
             .limit(1)
         )

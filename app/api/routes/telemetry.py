@@ -7,14 +7,24 @@ from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.api.deps import get_current_active_user, role_value
+from app.api.deps import (
+    get_current_active_user,
+    has_teacher_privileges,
+    role_value,
+)
 from app.db.database import get_db
 from app.schemas.telemetry import (
     AnonTelemetryEventCreate,
     AuthTelemetryEventCreate,
     TelemetryEventResponse,
 )
-from models import AnonTelemetryEvent, AuthTelemetryEvent, User, student_classrooms
+from models import (
+    AnonTelemetryEvent,
+    AuthTelemetryEvent,
+    Classroom,
+    User,
+    student_classrooms,
+)
 
 router = APIRouter()
 
@@ -40,6 +50,30 @@ def _auth_context(db: Session, user: User) -> tuple[str, int]:
     else:
         context = "independent"
     return context, enrolled
+
+
+def _valid_classroom_id(db: Session, user: User, classroom_id: int | None) -> int | None:
+    """Conserva el aula solo si existe y el usuario tiene acceso a ella."""
+    if classroom_id is None:
+        return None
+    if role_value(user) == "admin":
+        exists = db.scalar(select(Classroom.id).where(Classroom.id == classroom_id))
+        return classroom_id if exists is not None else None
+    if has_teacher_privileges(user):
+        exists = db.scalar(
+            select(Classroom.id).where(
+                Classroom.id == classroom_id,
+                Classroom.teacher_id == user.id,
+            )
+        )
+        return classroom_id if exists is not None else None
+    enrolled = db.scalar(
+        select(student_classrooms.c.student_id).where(
+            student_classrooms.c.classroom_id == classroom_id,
+            student_classrooms.c.student_id == user.id,
+        )
+    )
+    return classroom_id if enrolled is not None else None
 
 
 @router.post("/telemetry/anon", response_model=TelemetryEventResponse, status_code=status.HTTP_200_OK)
@@ -86,12 +120,13 @@ def track_auth_telemetry(
         return TelemetryEventResponse(ok=True, stored=False, id=existing.id)
 
     user_context, enrolled_count = _auth_context(db, current_user)
+    classroom_id = _valid_classroom_id(db, current_user, payload.classroom_id)
     row = AuthTelemetryEvent(
         event_id=payload.event_id,
         user_id=current_user.id,
         user_role=role_value(current_user),
         user_context=user_context,
-        classroom_id=payload.classroom_id,
+        classroom_id=classroom_id,
         enrolled_classrooms_count=enrolled_count,
         event_type=payload.event_type,
         cefr_level=payload.cefr_level,
@@ -109,7 +144,7 @@ def track_auth_telemetry(
         existing = db.scalar(select(AuthTelemetryEvent).where(AuthTelemetryEvent.event_id == payload.event_id))
         if existing is not None:
             return TelemetryEventResponse(ok=True, stored=False, id=existing.id)
-        if payload.classroom_id is not None:
+        if classroom_id is not None:
             row = AuthTelemetryEvent(
                 event_id=payload.event_id,
                 user_id=current_user.id,

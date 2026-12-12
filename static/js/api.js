@@ -342,7 +342,7 @@
       return Promise.resolve([]);
     }
     return request("/api/puzzles?classroom_id=" + encodeURIComponent(String(id)), {
-      auth: false
+      auth: true
     }).then(function (result) {
       return Array.isArray(result.data) ? result.data : [];
     });
@@ -440,7 +440,7 @@
     return request("/api/puzzles/" + id + "/check", {
       method: "POST",
       body: { answers: answers || {} },
-      auth: false
+      auth: true
     }).then(function (result) {
       return result.data;
     });

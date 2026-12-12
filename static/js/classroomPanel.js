@@ -102,7 +102,9 @@
       var empty = element(
         "li",
         "cw-classroom-empty",
-        "Todavía no hay aulas aquí. Puedes crear una o entrar con un código."
+        isTeacher(state.role)
+          ? "Todavía no hay aulas aquí. Crea una y comparte el código cuando quieras."
+          : "Todavía no hay aulas aquí. Entra con el código que te dio tu docente."
       );
       list.appendChild(empty);
       return;

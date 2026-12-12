@@ -7,7 +7,12 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.api.deps import get_current_user
+from app.api.deps import (
+    get_current_user,
+    get_optional_current_user,
+    has_teacher_privileges,
+    role_value,
+)
 from app.db.database import get_db
 from app.schemas.puzzle import (
     CheckResultResponse,
@@ -23,7 +28,14 @@ from app.schemas.puzzle import (
 )
 from app.services.grid_service import puzzle_grid_data
 from app.services.puzzle_service import check_answers, evaluate_progress
-from models import Level, Puzzle, User, UserProgress
+from models import (
+    Classroom,
+    Level,
+    Puzzle,
+    User,
+    UserProgress,
+    student_classrooms,
+)
 
 router = APIRouter()
 
@@ -130,13 +142,59 @@ def _get_puzzle_or_404(db: Session, puzzle_id: int) -> Puzzle:
     return puzzle
 
 
-def _to_detail(puzzle: Puzzle) -> PuzzleDetailResponse:
+def _has_classroom_access(db: Session, classroom_id: int, user: User) -> bool:
+    """Permite paso a admin, docente dueño o alumno matriculado."""
+    if role_value(user) == "admin":
+        return (
+            db.scalar(select(Classroom.id).where(Classroom.id == classroom_id))
+            is not None
+        )
+    if has_teacher_privileges(user):
+        return (
+            db.scalar(
+                select(Classroom.id).where(
+                    Classroom.id == classroom_id,
+                    Classroom.teacher_id == user.id,
+                )
+            )
+            is not None
+        )
+    return (
+        db.scalar(
+            select(student_classrooms.c.student_id).where(
+                student_classrooms.c.classroom_id == classroom_id,
+                student_classrooms.c.student_id == user.id,
+            )
+        )
+        is not None
+    )
+
+
+def _ensure_puzzle_access(db: Session, puzzle: Puzzle, user: User | None) -> None:
+    """Protege los crucigramas de aula sin bloquear los crucigramas públicos."""
+    if puzzle.classroom_id is None:
+        return
+    if user is None:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Inicia sesión para jugar el crucigrama de tu aula.",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+    if not _has_classroom_access(db, puzzle.classroom_id, user):
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Crucigrama no encontrado.",
+        )
+
+
+def puzzle_detail_response(puzzle: Puzzle) -> PuzzleDetailResponse:
     """Convierte las palabras relacionales a la respuesta detallada."""
     grid_data = puzzle_grid_data(puzzle)
     return PuzzleDetailResponse(
         id=puzzle.id,
         title=puzzle.title,
         cefr_level=getattr(puzzle.level, "value", puzzle.level),
+        classroom_id=puzzle.classroom_id,
         grid_size=_grid_size(grid_data),
         blocked_cells=_blocked_cells(grid_data),
         clues=_clues(grid_data),
@@ -161,14 +219,33 @@ def _get_or_create_progress(db: Session, user_id: int, puzzle_id: int) -> UserPr
 @router.get("", response_model=list[PuzzleSummary])
 def list_puzzles(
     db: Annotated[Session, Depends(get_db)],
+    current_user: Annotated[User | None, Depends(get_optional_current_user)],
     cefr_level: Level | None = None,
     classroom_id: int | None = None,
 ) -> list[PuzzleSummary]:
-    """Lista crucigramas con filtros opcionales de nivel y aula."""
+    """Lista crucigramas públicos o los de un aula accesible para el usuario."""
     query = select(Puzzle)
     if cefr_level is not None:
         query = query.where(Puzzle.level == cefr_level)
-    if classroom_id is not None:
+    if classroom_id is None:
+        query = query.where(Puzzle.classroom_id.is_(None))
+    else:
+        if classroom_id <= 0:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Aula no encontrada.",
+            )
+        if current_user is None:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Inicia sesión para ver los crucigramas de tu aula.",
+                headers={"WWW-Authenticate": "Bearer"},
+            )
+        if not _has_classroom_access(db, classroom_id, current_user):
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Aula no encontrada.",
+            )
         query = query.where(Puzzle.classroom_id == classroom_id)
 
     puzzles = db.scalars(query.order_by(Puzzle.id)).all()
@@ -188,9 +265,12 @@ def list_puzzles(
 def get_puzzle(
     puzzle_id: int,
     db: Annotated[Session, Depends(get_db)],
+    current_user: Annotated[User | None, Depends(get_optional_current_user)],
 ) -> PuzzleDetailResponse:
     """Devuelve grilla, tamaño, celdas bloqueadas y pistas estáticas."""
-    return _to_detail(_get_puzzle_or_404(db, puzzle_id))
+    puzzle = _get_puzzle_or_404(db, puzzle_id)
+    _ensure_puzzle_access(db, puzzle, current_user)
+    return puzzle_detail_response(puzzle)
 
 
 @router.post("/{puzzle_id}/check", response_model=CheckResultResponse)
@@ -198,9 +278,11 @@ def check_puzzle(
     puzzle_id: int,
     payload: CheckSubmit,
     db: Annotated[Session, Depends(get_db)],
+    current_user: Annotated[User | None, Depends(get_optional_current_user)],
 ) -> CheckResultResponse:
     """Verifica letras y palabras sin iniciar sesión ni guardar respuestas."""
     puzzle = _get_puzzle_or_404(db, puzzle_id)
+    _ensure_puzzle_access(db, puzzle, current_user)
     return check_answers(puzzle_grid_data(puzzle), payload.answers)
 
 
@@ -213,6 +295,7 @@ def submit_progress(
 ) -> ProgressResultResponse:
     """Valida respuestas, guarda el progreso y devuelve feedback amable."""
     puzzle = _get_puzzle_or_404(db, puzzle_id)
+    _ensure_puzzle_access(db, puzzle, current_user)
     progress = _get_or_create_progress(db, current_user.id, puzzle_id)
     previous_best = progress.score or 0
 
@@ -242,6 +325,7 @@ def submit_retention(
 ) -> RetentionResultResponse:
     """Registra un repaso sin pistas sin alterar el progreso normal."""
     puzzle = _get_puzzle_or_404(db, puzzle_id)
+    _ensure_puzzle_access(db, puzzle, current_user)
     result = evaluate_progress(puzzle_grid_data(puzzle), payload.answers)
     score = len(result.correct_words)
 

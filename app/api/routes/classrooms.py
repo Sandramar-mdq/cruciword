@@ -21,7 +21,9 @@ from app.schemas.classroom import (
 )
 from app.schemas.word_list import AssignedWordListResponse, WordListAssignmentCreate
 from app.services.classroom_service import (
+    MAX_ACTIVE_CLASSROOMS_PER_TEACHER,
     MAX_CODE_ATTEMPTS,
+    MAX_STUDENTS_PER_CLASSROOM,
     generate_join_code,
     normalize_join_code,
 )
@@ -81,6 +83,19 @@ def _student_counts(db: Session, classroom_ids: list[int]) -> dict[int, int]:
         .group_by(student_classrooms.c.classroom_id)
     ).all()
     return {int(row[0]): int(row[1]) for row in rows}
+
+
+def _active_teacher_classroom_count(db: Session, teacher_id: int) -> int:
+    """Cuenta solo aulas activas del docente; archivar libera un lugar."""
+    count = db.scalar(
+        select(func.count())
+        .select_from(Classroom)
+        .where(
+            Classroom.teacher_id == teacher_id,
+            Classroom.status == ClassroomStatus.ACTIVE,
+        )
+    )
+    return int(count or 0)
 
 
 def _to_response(classroom: Classroom, student_count: int) -> ClassroomResponse:
@@ -332,6 +347,17 @@ def create_classroom(
     current_user: Annotated[User, Depends(get_current_teacher_user)],
 ) -> ClassroomResponse:
     """Crea un aula docente con un código de unión único."""
+    if not _is_admin(current_user) and (
+        _active_teacher_classroom_count(db, current_user.id)
+        >= MAX_ACTIVE_CLASSROOMS_PER_TEACHER
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=(
+                f"Ya tienes {MAX_ACTIVE_CLASSROOMS_PER_TEACHER} aulas activas. "
+                "Puedes archivar una para abrir otra cuando quieras, sin apuro."
+            ),
+        )
     classroom = _create_classroom_record(
         db,
         payload.name,
@@ -379,6 +405,14 @@ def join_classroom(
         )
     )
     if membership is None:
+        if _student_count(db, classroom.id) >= MAX_STUDENTS_PER_CLASSROOM:
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail=(
+                    f"Este aula ya reúne a {MAX_STUDENTS_PER_CLASSROOM} estudiantes. "
+                    "Pídele a tu docente que abra otra aula cuando necesites sumarte."
+                ),
+            )
         try:
             db.execute(
                 student_classrooms.insert().values(

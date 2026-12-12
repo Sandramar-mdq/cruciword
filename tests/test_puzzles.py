@@ -88,22 +88,14 @@ def test_list_puzzles(
     ]
 
 
-def test_list_puzzles_filters_by_level_and_classroom(
+def test_list_puzzles_filters_by_level(
     test_env: tuple[TestClient, sessionmaker[Session]],
 ) -> None:
     client, session_factory = test_env
     _seed_puzzle(session_factory, title="General")
-    _seed_puzzle(
-        session_factory,
-        title="Grupo B1",
-        level=Level.B1,
-        classroom_id=42,
-    )
+    _seed_puzzle(session_factory, title="Grupo B1", level=Level.B1)
 
-    response = client.get(
-        "/api/puzzles",
-        params={"cefr_level": "B1", "classroom_id": 42},
-    )
+    response = client.get("/api/puzzles", params={"cefr_level": "B1"})
 
     assert response.status_code == 200
     assert [item["title"] for item in response.json()] == ["Grupo B1"]

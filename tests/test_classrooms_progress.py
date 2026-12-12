@@ -282,18 +282,20 @@ def test_progress_ignores_other_classrooms_and_unenrolled_students(
         headers=enrolled,
         json={"answers": {"1_across": "APPLE"}, "power_mode_used": False, "hints_used": 0},
     )
-    client.post(
+    outsider_progress = client.post(
         f"/api/puzzles/{own_puzzle}/progress",
         headers=outsider,
         json={"answers": {"1_across": "APPLE"}, "power_mode_used": False, "hints_used": 0},
     )
-    client.post(
+    foreign_progress = client.post(
         f"/api/puzzles/{foreign_puzzle}/progress",
         headers=enrolled,
         json={"answers": {"1_across": "APPLE"}, "power_mode_used": False, "hints_used": 0},
     )
     response = client.get(f"/api/classrooms/{classroom['id']}/progress", headers=teacher)
 
+    assert outsider_progress.status_code == 404
+    assert foreign_progress.status_code == 404
     assert response.status_code == 200
     assert response.json()["students_enrolled"] == 1
     assert response.json()["students_with_progress"] == 1

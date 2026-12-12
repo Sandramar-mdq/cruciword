@@ -53,6 +53,14 @@
     return Math.floor(n);
   }
 
+  function cleanPositiveInt(value) {
+    var n = cleanInt(value);
+    if (n === null || n <= 0) {
+      return null;
+    }
+    return n;
+  }
+
   function cleanText(value, maxLen) {
     if (value === null || value === undefined) {
       return null;
@@ -71,6 +79,7 @@
       event_type: eventType,
       cefr_level: cleanText(source.cefr_level || source.level, 8),
       pack_id: cleanText(source.pack_id || source.packId, 64),
+      classroom_id: cleanPositiveInt(source.classroom_id || source.classroomId),
       duration_seconds: cleanInt(source.duration_seconds),
       words_solved: cleanInt(source.words_solved),
       words_total: cleanInt(source.words_total),
@@ -215,6 +224,7 @@
       block_id: cleanText(source.block_id || source.blockId, 64),
       mini_id: cleanText(source.mini_id || source.miniId, 64),
       puzzle_id: source.puzzle_id || source.puzzleId || null,
+      classroom_id: cleanPositiveInt(source.classroom_id || source.classroomId),
       words_total: cleanInt(source.words_total),
       words_solved: cleanInt(source.words_solved),
       startedAt: Date.now(),
@@ -237,6 +247,9 @@
     return {
       cefr_level: cleanText(extra.level || extra.cefr_level || source.level, 8),
       pack_id: cleanText(extra.pack_id || extra.packId || source.pack_id, 64),
+      classroom_id: cleanPositiveInt(
+        extra.classroom_id !== undefined ? extra.classroom_id : source.classroom_id
+      ),
       duration_seconds: cleanInt(extra.duration_seconds !== undefined ? extra.duration_seconds : currentDurationSeconds(source)),
       words_solved: cleanInt(extra.words_solved !== undefined ? extra.words_solved : source.words_solved),
       words_total: cleanInt(extra.words_total !== undefined ? extra.words_total : source.words_total)

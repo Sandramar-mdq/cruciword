@@ -370,6 +370,10 @@ def test_layout_exposes_role_aware_classroom_controls(client: TestClient) -> Non
     assert "NUEVO CÓDIGO" in html
     assert "Perfil" not in html
 
+    script = client.get("/static/js/classroomPanel.js").text
+    assert "Crea una y comparte el código cuando quieras." in script
+    assert "Entra con el código que te dio tu docente." in script
+
 
 def test_css_keyboard_is_touch_friendly_and_fluid(client: TestClient) -> None:
     css = client.get("/static/css/themes.css").text
@@ -679,7 +683,7 @@ def test_ambient_sound_control_is_accessible_and_local(client: TestClient) -> No
 def test_service_worker_precaches_new_frontend_modules(client: TestClient) -> None:
     script = client.get("/static/sw.js").text
 
-    assert "cruciword-static-v41" in script
+    assert "cruciword-static-v43" in script
     for path in (
         "storage.js",
         "api.js",
@@ -708,6 +712,27 @@ def test_service_worker_precaches_new_frontend_modules(client: TestClient) -> No
         assert f"/static/js/{path}" in script
 
 
+def test_service_worker_precache_assets_exist_and_cover_frontend(
+    client: TestClient,
+) -> None:
+    script = client.get("/static/sw.js").text
+    block = re.search(r"var PRECACHE_URLS = \[(.*?)\];", script, re.DOTALL)
+    assert block is not None
+
+    assert "OFFLINE_URL" in block.group(1)
+    paths = re.findall(r'"(/static/[^"]+)"', block.group(1))
+    for path in paths:
+        assert client.get(path).status_code == 200
+
+    precached = set(paths)
+    modules = {
+        f"/static/js/{path.name}"
+        for path in (STATIC_DIR / "js").glob("*.js")
+        if path.name != "sw.js"
+    }
+    assert modules <= precached
+
+
 def test_service_worker_is_served_at_root_with_allowed_scope(
     client: TestClient,
 ) -> None:
@@ -717,7 +742,7 @@ def test_service_worker_is_served_at_root_with_allowed_scope(
     assert script.status_code == 200
     assert script.headers["service-worker-allowed"] == "/"
     assert script.headers["content-type"].startswith("application/javascript")
-    assert "cruciword-static-v41" in script.text
+    assert "cruciword-static-v43" in script.text
     assert '.register("/sw.js", { scope: "/" })' in app
 
 

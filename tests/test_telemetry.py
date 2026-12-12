@@ -51,6 +51,25 @@ def _register_and_login(client: TestClient, username: str = "telemetry@example.c
     return {"Authorization": f"Bearer {token}"}
 
 
+def _teacher_headers(
+    client: TestClient,
+    admin_headers: dict[str, str],
+    username: str = "profe-telemetry@example.com",
+) -> dict[str, str]:
+    created = client.post(
+        "/api/admin/users",
+        headers=admin_headers,
+        json={"username": username, "password": "secreto123", "role": "teacher"},
+    )
+    assert created.status_code == 201
+    login = client.post(
+        "/api/auth/login",
+        json={"username": username, "password": "secreto123"},
+    )
+    assert login.status_code == 200
+    return {"Authorization": f"Bearer {login.json()['access_token']}"}
+
+
 def test_anon_telemetry_stores_without_auth_and_ignores_user_id(
     test_env: tuple[TestClient, sessionmaker],
 ) -> None:
@@ -132,6 +151,69 @@ def test_auth_telemetry_is_idempotent_by_event_id(test_env: tuple[TestClient, se
         assert len(db.scalars(select(AuthTelemetryEvent)).all()) == 1
 
 
+def test_auth_telemetry_validates_and_persists_classroom(
+    test_env: tuple[TestClient, sessionmaker],
+    admin_headers: dict[str, str],
+) -> None:
+    client, session_factory = test_env
+    teacher = _teacher_headers(client, admin_headers)
+    classroom = client.post(
+        "/api/classrooms",
+        headers=teacher,
+        json={"name": "Telemetría A1"},
+    ).json()
+    student = _register_and_login(client, "aula-telemetry@example.com")
+    joined = client.post(
+        "/api/classrooms/join",
+        headers=student,
+        json={"join_code": classroom["join_code"]},
+    )
+    assert joined.status_code == 200
+
+    valid = client.post(
+        "/api/telemetry/auth",
+        headers=student,
+        json=_auth_payload(event_id="evt-class-valid", classroom_id=classroom["id"]),
+    )
+    without = client.post(
+        "/api/telemetry/auth",
+        headers=student,
+        json=_auth_payload(event_id="evt-class-none"),
+    )
+    foreign = client.post(
+        "/api/telemetry/auth",
+        headers=student,
+        json=_auth_payload(event_id="evt-class-foreign", classroom_id=999999),
+    )
+
+    assert valid.status_code == 200
+    assert without.status_code == 200
+    assert foreign.status_code == 200
+    with session_factory() as db:
+        valid_row = db.scalar(
+            select(AuthTelemetryEvent).where(
+                AuthTelemetryEvent.event_id == "evt-class-valid"
+            )
+        )
+        without_row = db.scalar(
+            select(AuthTelemetryEvent).where(
+                AuthTelemetryEvent.event_id == "evt-class-none"
+            )
+        )
+        foreign_row = db.scalar(
+            select(AuthTelemetryEvent).where(
+                AuthTelemetryEvent.event_id == "evt-class-foreign"
+            )
+        )
+        assert valid_row is not None
+        assert valid_row.classroom_id == classroom["id"]
+        assert valid_row.user_context == "classroom_student"
+        assert without_row is not None
+        assert without_row.classroom_id is None
+        assert foreign_row is not None
+        assert foreign_row.classroom_id is None
+
+
 def test_telemetry_tables_are_separated(test_env: tuple[TestClient, sessionmaker]) -> None:
     client, session_factory = test_env
     headers = _register_and_login(client, "separated@example.com")
@@ -183,6 +265,7 @@ def test_telemetry_client_contract_files_present() -> None:
     telemetry = (ROOT / "static/js/telemetry.js").read_text(encoding="utf-8")
     storage = (ROOT / "static/js/storage.js").read_text(encoding="utf-8")
     app = (ROOT / "static/js/app.js").read_text(encoding="utf-8")
+    board = (ROOT / "static/js/board.js").read_text(encoding="utf-8")
     base = (ROOT / "templates/base.html").read_text(encoding="utf-8")
     sw = (ROOT / "static/sw.js").read_text(encoding="utf-8")
 
@@ -192,6 +275,9 @@ def test_telemetry_client_contract_files_present() -> None:
     assert "trackGameComplete" in telemetry
     assert "trackGameAbandon" in telemetry
     assert "flushPending" in telemetry
+    assert "classroom_id" in telemetry
+    assert "cleanPositiveInt" in telemetry
+    assert "classroom_id" in board
     assert "/api/telemetry/anon" in telemetry
     assert "/api/telemetry/auth" in telemetry
     assert "cruciword:telemetry-anon-id" in storage
@@ -203,5 +289,5 @@ def test_telemetry_client_contract_files_present() -> None:
     assert "CruciTelemetry.flushPending" in app
     assert "trackAppOpen" in app
     assert "/static/js/telemetry.js" in base
-    assert 'cruciword-static-v41' in sw
+    assert 'cruciword-static-v43' in sw
     assert "/static/js/telemetry.js" in sw

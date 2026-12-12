@@ -6,7 +6,12 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.api.routes import classrooms as classrooms_module
-from app.services.classroom_service import JOIN_CODE_ALPHABET, generate_join_code
+from app.services.classroom_service import (
+    JOIN_CODE_ALPHABET,
+    MAX_ACTIVE_CLASSROOMS_PER_TEACHER,
+    MAX_STUDENTS_PER_CLASSROOM,
+    generate_join_code,
+)
 from models import Classroom, ClassroomStatus, User, student_classrooms
 
 TEACHER_EMAIL = "profe@example.com"
@@ -555,3 +560,106 @@ def test_patch_regenerate_retries_colliding_code(
 
     assert response.status_code == 200
     assert response.json()["join_code"] == "Q8Z4K2"
+
+
+def test_teacher_is_limited_to_five_active_classrooms(
+    test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
+) -> None:
+    client, _ = test_env
+    teacher_headers = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_headers)
+
+    for index in range(MAX_ACTIVE_CLASSROOMS_PER_TEACHER):
+        _create_classroom(client, teacher_headers, f"Aula {index + 1}")
+
+    response = client.post(
+        "/api/classrooms",
+        headers=teacher_headers,
+        json={"name": "Aula de más"},
+    )
+
+    assert response.status_code == 409
+    detail = response.json()["detail"].lower()
+    assert str(MAX_ACTIVE_CLASSROOMS_PER_TEACHER) in detail
+    assert "archivar" in detail
+    assert "prohibido" not in detail
+
+    listed = client.get("/api/classrooms", headers=teacher_headers)
+    assert len(listed.json()) == MAX_ACTIVE_CLASSROOMS_PER_TEACHER
+
+
+def test_archived_classroom_frees_a_slot_for_teacher(
+    test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
+) -> None:
+    client, _ = test_env
+    teacher_headers = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_headers)
+    classrooms = [
+        _create_classroom(client, teacher_headers, f"Aula {index + 1}")
+        for index in range(MAX_ACTIVE_CLASSROOMS_PER_TEACHER)
+    ]
+
+    archived = client.patch(
+        f"/api/classrooms/{classrooms[0]['id']}",
+        headers=teacher_headers,
+        json={"status": "archived"},
+    )
+    assert archived.status_code == 200
+
+    response = client.post(
+        "/api/classrooms",
+        headers=teacher_headers,
+        json={"name": "Aula nueva"},
+    )
+
+    assert response.status_code == 201
+
+
+def test_classroom_keeps_student_cap_and_idempotency(
+    test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
+) -> None:
+    client, _ = test_env
+    teacher_headers = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_headers)
+    classroom = _create_classroom(client, teacher_headers, "Aula con cupo")
+    join_code = str(classroom["join_code"])
+
+    student_headers = [
+        _auth_headers(client, f"alumno{index}@example.com")
+        for index in range(MAX_STUDENTS_PER_CLASSROOM)
+    ]
+    for headers in student_headers:
+        joined = client.post(
+            "/api/classrooms/join",
+            headers=headers,
+            json={"join_code": join_code},
+        )
+        assert joined.status_code == 200
+
+    rejoin = client.post(
+        "/api/classrooms/join",
+        headers=student_headers[0],
+        json={"join_code": join_code},
+    )
+    assert rejoin.status_code == 200
+    assert rejoin.json()["student_count"] == MAX_STUDENTS_PER_CLASSROOM
+
+    extra_headers = _auth_headers(client, "alumno-extra@example.com")
+    rejected = client.post(
+        "/api/classrooms/join",
+        headers=extra_headers,
+        json={"join_code": join_code},
+    )
+
+    assert rejected.status_code == 409
+    detail = rejected.json()["detail"].lower()
+    assert str(MAX_STUDENTS_PER_CLASSROOM) in detail
+    assert "docente" in detail
+    assert "prohibido" not in detail
+
+    detail_response = client.get(
+        f"/api/classrooms/{classroom['id']}",
+        headers=teacher_headers,
+    )
+    assert detail_response.json()["student_count"] == MAX_STUDENTS_PER_CLASSROOM
+    assert len(detail_response.json()["students"]) == MAX_STUDENTS_PER_CLASSROOM

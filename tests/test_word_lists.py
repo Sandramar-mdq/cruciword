@@ -4,7 +4,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import select
 from sqlalchemy.orm import Session, sessionmaker
 
-from models import Level, User, Word, WordList, word_list_words
+from models import Level, Puzzle, User, Word, WordList, word_list_words
 
 TEACHER_EMAIL = "profe-listas@example.com"
 STUDENT_EMAIL = "ana-listas@example.com"
@@ -244,3 +244,202 @@ def test_word_list_endpoints_require_auth(
     response = client.get("/api/classrooms/1/word-lists")
 
     assert response.status_code == 401
+
+
+def _inline_word(word: str, translation: str) -> dict[str, object]:
+    return {
+        "word": word,
+        "translation": translation,
+        "level": "A1",
+        "theme": "Food",
+        "definition_en": f"Definition of {word}.",
+        "synonym_hint": None,
+    }
+
+
+def test_teacher_creates_and_edits_word_list_with_inline_words(
+    test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
+) -> None:
+    client, session_factory = test_env
+    headers = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_auth=admin_headers)
+    classroom = _create_classroom(client, headers)
+
+    created = client.post(
+        f"/api/classrooms/{classroom['id']}/word-lists",
+        headers=headers,
+        json={"name": "Frutas", "words": [_inline_word("apple", "manzana")]},
+    )
+    assert created.status_code == 201
+    assert created.json()["words"][0]["word"] == "APPLE"
+
+    patched = client.patch(
+        f"/api/classrooms/{classroom['id']}/word-lists/{created.json()['id']}",
+        headers=headers,
+        json={
+            "name": "Frutas nuevas",
+            "description": "Lista editada",
+            "words": [_inline_word("lemon", "limón")],
+        },
+    )
+    body = patched.json()
+
+    assert patched.status_code == 200
+    assert body["name"] == "Frutas nuevas"
+    assert body["description"] == "Lista editada"
+    assert [item["word"] for item in body["words"]] == ["LEMON"]
+
+    with session_factory() as db:
+        stored = db.scalar(select(Word).where(Word.word == "LEMON", Word.level == Level.A1))
+        word_list = db.scalar(select(WordList).where(WordList.id == body["id"]))
+        assert stored is not None
+        assert word_list is not None
+        assert [word.word for word in word_list.words] == ["LEMON"]
+
+
+def test_other_teacher_cannot_edit_foreign_word_list(
+    test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
+) -> None:
+    client, _ = test_env
+    owner_headers = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_auth=admin_headers)
+    other_headers = _auth_headers(client, OTHER_EMAIL, "teacher", admin_auth=admin_headers)
+    classroom = _create_classroom(client, owner_headers)
+    created = client.post(
+        f"/api/classrooms/{classroom['id']}/word-lists",
+        headers=owner_headers,
+        json={"name": "Propia", "words": [_inline_word("apple", "manzana")]},
+    ).json()
+
+    response = client.patch(
+        f"/api/classrooms/{classroom['id']}/word-lists/{created['id']}",
+        headers=other_headers,
+        json={"name": "Ajena"},
+    )
+
+    assert response.status_code == 404
+
+
+def test_teacher_generates_puzzles_from_word_list(
+    test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
+) -> None:
+    client, session_factory = test_env
+    headers = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_auth=admin_headers)
+    classroom = _create_classroom(client, headers)
+    created = client.post(
+        f"/api/classrooms/{classroom['id']}/word-lists",
+        headers=headers,
+        json={
+            "name": "Frutas cruzadas",
+            "words": [
+                _inline_word("apple", "manzana"),
+                _inline_word("lemon", "limón"),
+            ],
+        },
+    ).json()
+
+    response = client.post(
+        f"/api/classrooms/{classroom['id']}/word-lists/{created['id']}/puzzles",
+        headers=headers,
+    )
+    body = response.json()
+
+    assert response.status_code == 201
+    assert body["grid_size"]["rows"] >= 1
+    assert body["grid_size"]["cols"] >= 1
+    assert len(body["clues"]) == 2
+    assert len(body["placements"]) == 2
+    assert {clue["direction"] for clue in body["clues"]} <= {"across", "down"}
+
+    with session_factory() as db:
+        puzzle = db.get(Puzzle, body["id"])
+        assert puzzle is not None
+        assert puzzle.classroom_id == classroom["id"]
+        assert len(puzzle.puzzle_words) == 2
+
+    repeated = client.post(
+        f"/api/classrooms/{classroom['id']}/word-lists/{created['id']}/puzzles",
+        headers=headers,
+    )
+    assert repeated.status_code == 201
+    assert repeated.json()["id"] != body["id"]
+    assert repeated.json()["title"] != body["title"]
+
+
+def test_generate_puzzle_requires_usable_words(
+    test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
+) -> None:
+    client, _ = test_env
+    headers = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_auth=admin_headers)
+    classroom = _create_classroom(client, headers)
+    created = client.post(
+        f"/api/classrooms/{classroom['id']}/word-lists",
+        headers=headers,
+        json={"name": "Una sola", "words": [_inline_word("apple", "manzana")]},
+    ).json()
+
+    response = client.post(
+        f"/api/classrooms/{classroom['id']}/word-lists/{created['id']}/puzzles",
+        headers=headers,
+    )
+
+    assert response.status_code == 422
+    assert "al menos dos" in response.json()["detail"].lower()
+
+
+def test_generate_puzzle_reports_words_without_crossing(
+    test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
+) -> None:
+    client, _ = test_env
+    headers = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_auth=admin_headers)
+    classroom = _create_classroom(client, headers)
+    created = client.post(
+        f"/api/classrooms/{classroom['id']}/word-lists",
+        headers=headers,
+        json={
+            "name": "Sin cruces",
+            "words": [
+                _inline_word("cat", "gato"),
+                _inline_word("dog", "perro"),
+            ],
+        },
+    ).json()
+
+    response = client.post(
+        f"/api/classrooms/{classroom['id']}/word-lists/{created['id']}/puzzles",
+        headers=headers,
+    )
+
+    assert response.status_code == 422
+    assert "cruzar" in response.json()["detail"].lower()
+
+
+def test_student_cannot_generate_puzzle(
+    test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
+) -> None:
+    client, _ = test_env
+    teacher_headers = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_auth=admin_headers)
+    student_headers = _auth_headers(client, STUDENT_EMAIL)
+    classroom = _create_classroom(client, teacher_headers)
+    created = client.post(
+        f"/api/classrooms/{classroom['id']}/word-lists",
+        headers=teacher_headers,
+        json={
+            "name": "Solo docente",
+            "words": [
+                _inline_word("apple", "manzana"),
+                _inline_word("lemon", "limón"),
+            ],
+        },
+    ).json()
+
+    response = client.post(
+        f"/api/classrooms/{classroom['id']}/word-lists/{created['id']}/puzzles",
+        headers=student_headers,
+    )
+
+    assert response.status_code == 403
