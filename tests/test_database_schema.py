@@ -41,6 +41,7 @@ EXPECTED_TABLES = {
     "pack_feedback",
     "anon_telemetry_events",
     "auth_telemetry_events",
+    "teacher_enablement_codes",
 }
 
 

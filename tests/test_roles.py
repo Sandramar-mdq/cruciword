@@ -167,7 +167,7 @@ def test_admin_endpoint_requires_authentication(
     assert response.status_code == 401
 
 
-def test_admin_can_access_teacher_routes(
+def test_admin_cannot_access_teacher_classroom_routes(
     test_env: tuple[TestClient, sessionmaker[Session]],
     admin_headers: dict[str, str],
 ) -> None:
@@ -179,7 +179,7 @@ def test_admin_can_access_teacher_routes(
         json={"name": "Aula administrada"},
     )
 
-    assert response.status_code == 201
+    assert response.status_code == 403
 
 
 def test_get_current_active_user_returns_user() -> None:
@@ -188,12 +188,14 @@ def test_get_current_active_user_returns_user() -> None:
     assert get_current_active_user(user) is user
 
 
-def test_get_current_teacher_user_allows_teacher_and_admin() -> None:
+def test_get_current_teacher_user_allows_teacher_only() -> None:
     teacher = User(email=TEACHER_EMAIL, hashed_password="hash", role=UserRole.TEACHER)
     admin = User(email=SEEDED_ADMIN_EMAIL, hashed_password="hash", role=UserRole.ADMIN)
 
     assert get_current_teacher_user(teacher) is teacher
-    assert get_current_teacher_user(admin) is admin
+    with pytest.raises(HTTPException) as exc_info:
+        get_current_teacher_user(admin)
+    assert exc_info.value.status_code == 403
 
 
 def test_get_current_teacher_user_rejects_student() -> None:

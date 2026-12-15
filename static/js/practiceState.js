@@ -179,7 +179,9 @@
     if (!panel) {
       return;
     }
-    if (!currentUser()) {
+    var user = currentUser();
+    var role = user && user.role ? String(user.role).toLowerCase() : null;
+    if (!user || role !== "student") {
       panel.hidden = true;
       return;
     }

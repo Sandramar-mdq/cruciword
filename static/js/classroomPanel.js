@@ -25,7 +25,15 @@
   }
 
   function isTeacher(role) {
-    return role === "teacher" || role === "admin";
+    return role === "teacher";
+  }
+
+  function isStudent(role) {
+    return role === "student";
+  }
+
+  function isAdmin(role) {
+    return role === "admin";
   }
 
   function listKey() {
@@ -96,6 +104,7 @@
     }
     var items = Array.isArray(classrooms) ? classrooms : [];
     state.list = items;
+    notifySession();
     list.textContent = "";
 
     if (!items.length) {
@@ -151,6 +160,9 @@
         );
         actions.appendChild(actionButton("NUEVO CÓDIGO", "regenerate", classroom.id, true));
       }
+      if (isStudent(state.role)) {
+        actions.appendChild(actionButton("SALIR DEL AULA", "leave", classroom.id, true));
+      }
       item.appendChild(actions);
       list.appendChild(item);
     });
@@ -163,6 +175,7 @@
     }
     detail.hidden = false;
     state.detail = classroom;
+    notifySession();
     var listSection = query("[data-classroom-lists]");
     if (listSection) {
       listSection.hidden = false;
@@ -177,10 +190,10 @@
       meta.textContent =
         "CÓDIGO " +
         String(classroom.join_code || "").toUpperCase() +
-        " · " +
+        " ? " +
         Number(classroom.student_count || 0) +
         " ESTUDIANTES" +
-        (classroom.status === "archived" ? " · ARCHIVADA" : "");
+        (classroom.status === "archived" ? " ? ARCHIVADA" : "");
     }
     if (students) {
       students.textContent = "";
@@ -189,7 +202,17 @@
         students.appendChild(element("li", "cw-classroom-empty", "Sin estudiantes vinculados."));
       } else {
         people.forEach(function (student) {
-          students.appendChild(element("li", "cw-classroom-student", student.username));
+          var row = element("li", "cw-classroom-student cw-classroom-student--row");
+          row.appendChild(element("span", "cw-classroom-student__name", student.username));
+          if (isTeacher(state.role) && classroom && classroom.id) {
+            var remove = element("button", "cw-button cw-button--secondary cw-classroom-student__remove", "DAR DE BAJA");
+            remove.type = "button";
+            remove.setAttribute("data-student-action", "remove");
+            remove.setAttribute("data-classroom-id", String(classroom.id));
+            remove.setAttribute("data-student-id", String(student.id));
+            row.appendChild(remove);
+          }
+          students.appendChild(row);
         });
       }
     }
@@ -406,7 +429,7 @@
         label: "REPASOS TERMINADOS",
         value: String(Number(snapshot.retention_completed || 0))
       },
-      { label: "ÚLTIMA ACTIVIDAD", value: formatProgressDate(snapshot.last_activity_at) }
+      { label: "? LTIMA ACTIVIDAD", value: formatProgressDate(snapshot.last_activity_at) }
     ];
 
     cards.forEach(function (card) {
@@ -869,6 +892,27 @@
       });
   }
 
+  function notifySession() {
+    if (api() && typeof api().setTeacherClassroomCount === "function") {
+      if (isTeacher(state.role)) {
+        api().setTeacherClassroomCount(Array.isArray(state.list) ? state.list.length : 0);
+      } else {
+        api().setTeacherClassroomCount(null);
+      }
+    }
+    if (api() && typeof api().setActiveClassroom === "function") {
+      if (isStudent(state.role)) {
+        var name = state.detail && state.detail.name ? state.detail.name : null;
+        if (!name && Array.isArray(state.list) && state.list.length === 1) {
+          name = state.list[0].name;
+        }
+        api().setActiveClassroom(name);
+      } else {
+        api().setActiveClassroom(null);
+      }
+    }
+  }
+
   function applyVisibility(user) {
     state.user = user || null;
     state.role = user && user.role ? String(user.role).toLowerCase() : null;
@@ -879,11 +923,12 @@
     var create = query("[data-classroom-create]");
     var join = query("[data-classroom-join]");
     var intro = query("[data-classrooms-intro]");
+    var adminNote = query("[data-classrooms-admin-note]");
 
     if (!panel) {
       return;
     }
-    panel.hidden = !state.user;
+    panel.hidden = !(state.user && (isTeacher(state.role) || isStudent(state.role)));
     if (detail) {
       detail.hidden = true;
     }
@@ -901,18 +946,34 @@
     if (!state.user) {
       state.list = [];
       renderList([]);
+      notifySession();
       return;
+    }
+    if (isAdmin(state.role)) {
+      if (adminNote) {
+        adminNote.hidden = false;
+        adminNote.textContent = "La gesti? n de aulas y alumnos es del rol Docente. Desde Admin puedes supervisar usuarios y cat? logos globales.";
+      }
+      state.list = [];
+      renderList([]);
+      feedback("");
+      notifySession();
+      return;
+    }
+    if (adminNote) {
+      adminNote.hidden = true;
+      adminNote.textContent = "";
     }
     if (create) {
       create.hidden = !isTeacher(state.role);
     }
     if (join) {
-      join.hidden = isTeacher(state.role);
+      join.hidden = !isStudent(state.role);
     }
     if (intro) {
       intro.textContent = isTeacher(state.role)
-        ? "Crea aulas, comparte el código y asigna listas desde el detalle."
-        : "Entra con el código de tu docente. Tus aulas y listas quedan guardadas aquí.";
+        ? "Crea aulas, comparte el c? digo y asigna listas desde el detalle."
+        : "Entra con el c? digo de tu docente. Tus aulas y listas quedan guardadas aquí .";
     }
     refresh();
   }
@@ -1069,6 +1130,64 @@
     });
   }
 
+  function removeStudent(classroomId, studentId) {
+    if (!api() || !isTeacher(state.role)) {
+      return Promise.resolve(null);
+    }
+    var ok = window.confirm("Vas a quitar a este estudiante del aula. Podrá volver a entrar con el c? digo cuando quiera. ¿Continuar? ");
+    if (!ok) {
+      return Promise.resolve(null);
+    }
+    setBusy(true);
+    return api()
+      .removeClassroomStudent(classroomId, studentId)
+      .then(function () {
+        feedback("Estudiante dado de baja del aula.");
+        return showDetail(classroomId).then(function () {
+          return refresh();
+        });
+      })
+      .catch(function (error) {
+        feedback(error && error.message ? error.message : "No se pudo dar de baja al estudiante.");
+        return null;
+      })
+      .then(function (result) {
+        setBusy(false);
+        return result;
+      });
+  }
+
+  function leaveClassroomAction(classroomId) {
+    if (!api() || !isStudent(state.role)) {
+      return Promise.resolve(null);
+    }
+    var ok = window.confirm("Vas a salir de esta aula. Puedes volver a entrar m? s tarde con el c? digo. ¿Continuar? ");
+    if (!ok) {
+      return Promise.resolve(null);
+    }
+    setBusy(true);
+    return api()
+      .leaveClassroom(classroomId)
+      .then(function () {
+        feedback("Saliste del aula. Puedes volver cuando quieras.");
+        var detail = query("[data-classroom-detail]");
+        if (detail) {
+          detail.hidden = true;
+        }
+        state.detail = null;
+        notifySession();
+        return refresh();
+      })
+      .catch(function (error) {
+        feedback(error && error.message ? error.message : "No se pudo salir del aula en este momento.");
+        return null;
+      })
+      .then(function (result) {
+        setBusy(false);
+        return result;
+      });
+  }
+
   function handleListClick(event) {
     var button = event.target.closest("[data-classroom-action]");
     if (!button) {
@@ -1078,6 +1197,10 @@
     var action = button.getAttribute("data-classroom-action");
     if (action === "detail") {
       showDetail(id);
+      return;
+    }
+    if (action === "leave") {
+      leaveClassroomAction(id);
       return;
     }
     var classroom = state.list.filter(function (item) {
@@ -1095,7 +1218,7 @@
         id,
         { status: classroom.status === "archived" ? "active" : "archived" },
         "Estado del aula actualizado.",
-        "Cambio guardado aquí. Se enviará al volver la conexión."
+        "Cambio guardado aquí . Se enviará al volver la conexi? n."
       );
       return;
     }
@@ -1103,13 +1226,21 @@
       mutateClassroom(
         id,
         { regenerate_code: true },
-        "Código del aula renovado.",
-        "Cambio guardado aquí. Se enviará al volver la conexión."
+        "C? digo del aula renovado.",
+        "Cambio guardado aquí . Se enviará al volver la conexi? n."
       );
     }
   }
 
   function handleClassroomListClick(event) {
+    var studentButton = event.target.closest("[data-student-action]");
+    if (studentButton) {
+      var studentAction = studentButton.getAttribute("data-student-action");
+      if (studentAction === "remove") {
+        removeStudent(studentButton.getAttribute("data-classroom-id"), studentButton.getAttribute("data-student-id"));
+      }
+      return;
+    }
     var button = event.target.closest("[data-list-action]");
     if (!button) {
       return;

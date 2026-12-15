@@ -1708,6 +1708,52 @@ main,
   letter-spacing: inherit;
 }
 
+.cw-session-bar {
+  background-color: var(--cw-bg);
+  border: 2px solid var(--cw-outline);
+  border-radius: 4px;
+  box-shadow: 2px 2px 0 var(--cw-shadow);
+  color: var(--cw-ink);
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 0;
+  max-width: 100%;
+  padding: 0.45rem 0.75rem;
+  width: fit-content;
+}
+
+.cw-session-bar__text {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.cw-auth-fields[hidden] {
+  display: none !important;
+}
+
+.cw-admin__section {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--cw-outline);
+}
+
+.cw-classroom-student--row {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: space-between;
+}
+
+.cw-classroom-student__name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cw-classroom-student__remove {
+  flex: 0 0 auto;
+}
+
 .cw-header-lead {
   color: var(--cw-muted);
   font-size: 0.98rem;

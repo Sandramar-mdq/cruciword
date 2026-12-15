@@ -189,7 +189,7 @@ def test_owner_gets_non_punitive_aggregates(
         assert individual not in body
 
 
-def test_admin_gets_progress_for_foreign_classroom(
+def test_admin_cannot_get_teacher_classroom_progress(
     test_env: tuple[TestClient, sessionmaker[Session]],
     admin_headers: dict[str, str],
 ) -> None:
@@ -204,9 +204,7 @@ def test_admin_gets_progress_for_foreign_classroom(
         headers=admin_headers,
     )
 
-    assert response.status_code == 200
-    assert response.json()["classroom_id"] == classroom["id"]
-    assert response.json()["students_enrolled"] == 0
+    assert response.status_code == 403
 
 
 def test_other_teacher_and_student_cannot_see_group_progress(

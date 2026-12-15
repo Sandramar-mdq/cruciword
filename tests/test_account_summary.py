@@ -140,7 +140,7 @@ def test_account_summary_shows_level_and_progress_for_puzzle_and_pack() -> None:
     results = _run(
         [
             {
-                "user": {"id": 7, "username": "ana"},
+                "user": {"id": 7, "username": "ana", "role": "student"},
                 "selection": {
                     "source": "puzzles",
                     "level": "A1",
@@ -154,7 +154,7 @@ def test_account_summary_shows_level_and_progress_for_puzzle_and_pack() -> None:
                 },
             },
             {
-                "user": {"id": 7, "username": "ana"},
+                "user": {"id": 7, "username": "ana", "role": "student"},
                 "selection": {
                     "source": "packs",
                     "level": "A2",
@@ -185,7 +185,7 @@ def test_account_summary_handles_missing_selection_guest_and_logout() -> None:
     results = _run(
         [
             {
-                "user": {"id": 7, "username": "ana"},
+                "user": {"id": 7, "username": "ana", "role": "student"},
                 "selection": None,
                 "record": {},
             },
@@ -195,7 +195,7 @@ def test_account_summary_handles_missing_selection_guest_and_logout() -> None:
                 "record": {},
             },
             {
-                "user": {"id": 7, "username": "ana"},
+                "user": {"id": 7, "username": "ana", "role": "student"},
                 "selection": {"source": "puzzles", "level": "B1", "puzzle_id": "9"},
                 "record": {
                     "bestScore": 3,

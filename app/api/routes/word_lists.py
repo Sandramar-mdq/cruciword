@@ -8,7 +8,6 @@ from sqlalchemy.orm import Session
 
 from app.api.deps import (
     get_current_user,
-    has_teacher_privileges,
     require_teacher,
     role_value,
 )
@@ -145,21 +144,21 @@ def _get_owned_classroom(
     classroom_id: int,
     user: User,
 ) -> Classroom:
-    """Devuelve un aula editable por el docente o por un administrador."""
-    query = select(Classroom).where(Classroom.id == classroom_id)
-    if role_value(user) != "admin":
-        query = query.where(Classroom.teacher_id == user.id)
-    classroom = db.scalar(query)
+    """Devuelve un aula editable por el docente dueño."""
+    classroom = db.scalar(
+        select(Classroom).where(
+            Classroom.id == classroom_id,
+            Classroom.teacher_id == user.id,
+        )
+    )
     if classroom is None:
         raise _not_found()
     return classroom
 
 
 def _has_classroom_access(db: Session, classroom_id: int, user: User) -> bool:
-    """Verifica alcance admin, propiedad docente o pertenencia estudiantil."""
-    if role_value(user) == "admin":
-        return db.scalar(select(Classroom.id).where(Classroom.id == classroom_id)) is not None
-    if has_teacher_privileges(user):
+    """Verifica propiedad docente o pertenencia estudiantil."""
+    if role_value(user) == "teacher":
         return (
             db.scalar(
                 select(Classroom.id).where(
@@ -373,10 +372,11 @@ def list_available_word_lists(
     current_user: Annotated[User, Depends(require_teacher)],
 ) -> list[WordListSummary]:
     """Lista las listas del docente para asignarlas a sus aulas."""
-    query = select(WordList)
-    if role_value(current_user) != "admin":
-        query = query.where(WordList.teacher_id == current_user.id)
-    word_lists = db.scalars(query.order_by(WordList.id)).all()
+    word_lists = db.scalars(
+        select(WordList)
+        .where(WordList.teacher_id == current_user.id)
+        .order_by(WordList.id)
+    ).all()
     return [_to_summary(word_list) for word_list in word_lists]
 
 
@@ -391,9 +391,7 @@ def get_word_list(
     if word_list is None:
         raise _not_found()
 
-    if role_value(current_user) == "admin":
-        return _to_response(word_list)
-    if has_teacher_privileges(current_user):
+    if role_value(current_user) == "teacher":
         if word_list.teacher_id != current_user.id:
             raise _not_found()
         return _to_response(word_list)

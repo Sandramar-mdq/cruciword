@@ -311,7 +311,7 @@ def test_classroom_detail_is_hidden_from_outsider(
     assert response.status_code == 404
 
 
-def test_admin_can_read_and_patch_foreign_classroom(
+def test_admin_cannot_manage_teacher_classrooms(
     test_env: tuple[TestClient, sessionmaker[Session]],
     admin_headers: dict[str, str],
 ) -> None:
@@ -319,23 +319,25 @@ def test_admin_can_read_and_patch_foreign_classroom(
     teacher_headers = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_auth=admin_headers)
     classroom = _create_classroom(client, teacher_headers, "Global")
 
+    listed = client.get("/api/classrooms", headers=admin_headers)
     patched = client.patch(
         f"/api/classrooms/{classroom['id']}",
         headers=admin_headers,
         json={"name": "Renombrada por admin", "status": "archived"},
     )
     detail = client.get(f"/api/classrooms/{classroom['id']}", headers=admin_headers)
+    created = client.post("/api/classrooms", headers=admin_headers, json={"name": "Admin aula"})
 
-    assert patched.status_code == 200
-    assert patched.json()["name"] == "Renombrada por admin"
-    assert patched.json()["status"] == "archived"
-    assert detail.status_code == 200
+    assert listed.status_code == 403
+    assert patched.status_code == 403
+    assert detail.status_code == 404
+    assert created.status_code == 403
 
     with session_factory() as db:
         stored = db.get(Classroom, classroom["id"])
         assert stored is not None
-        assert stored.name == "Renombrada por admin"
-        assert stored.status == ClassroomStatus.ARCHIVED
+        assert stored.name == "Global"
+        assert stored.status == ClassroomStatus.ACTIVE
 
 
 def test_teacher_cannot_patch_foreign_classroom(
@@ -469,31 +471,17 @@ def test_enrolled_endpoint_lists_only_joined_classrooms(
     assert teacher_response.json() == []
 
 
-def test_admin_lists_all_classrooms_with_counts(
+def test_admin_cannot_list_classrooms_as_teacher(
     test_env: tuple[TestClient, sessionmaker[Session]],
     admin_headers: dict[str, str],
 ) -> None:
     client, _ = test_env
     teacher_headers = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_auth=admin_headers)
-    other_headers = _auth_headers(
-        client, OTHER_TEACHER_EMAIL, "teacher", admin_auth=admin_headers
-    )
-    student_headers = _auth_headers(client, STUDENT_EMAIL)
-    own = _create_classroom(client, teacher_headers, "Uno")
-    foreign = _create_classroom(client, other_headers, "Dos")
-    assert client.post(
-        "/api/classrooms/join",
-        headers=student_headers,
-        json={"join_code": own["join_code"]},
-    ).status_code == 200
+    _create_classroom(client, teacher_headers, "Uno")
 
     response = client.get("/api/classrooms", headers=admin_headers)
-    counts = {item["id"]: item["student_count"] for item in response.json()}
 
-    assert response.status_code == 200
-    assert set(counts) == {own["id"], foreign["id"]}
-    assert counts[own["id"]] == 1
-    assert counts[foreign["id"]] == 0
+    assert response.status_code == 403
 
 
 def test_create_classroom_retries_colliding_code(
@@ -663,3 +651,51 @@ def test_classroom_keeps_student_cap_and_idempotency(
     )
     assert detail_response.json()["student_count"] == MAX_STUDENTS_PER_CLASSROOM
     assert len(detail_response.json()["students"]) == MAX_STUDENTS_PER_CLASSROOM
+
+def test_student_can_leave_classroom(
+    test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
+) -> None:
+    client, _ = test_env
+    teacher_headers = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_auth=admin_headers)
+    student_headers = _auth_headers(client, STUDENT_EMAIL)
+    classroom = _create_classroom(client, teacher_headers, "Para salir")
+    joined = client.post(
+        "/api/classrooms/join",
+        headers=student_headers,
+        json={"join_code": classroom["join_code"]},
+    )
+    assert joined.status_code == 200
+
+    left = client.delete(f"/api/classrooms/{classroom['id']}/membership", headers=student_headers)
+    assert left.status_code == 204
+
+    detail = client.get(f"/api/classrooms/{classroom['id']}", headers=teacher_headers)
+    assert detail.status_code == 200
+    assert detail.json()["student_count"] == 0
+
+
+def test_teacher_can_remove_student_from_own_classroom(
+    test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
+) -> None:
+    client, _ = test_env
+    teacher_headers = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_auth=admin_headers)
+    student_headers = _auth_headers(client, STUDENT_EMAIL)
+    classroom = _create_classroom(client, teacher_headers, "Aula")
+    assert client.post(
+        "/api/classrooms/join",
+        headers=student_headers,
+        json={"join_code": classroom["join_code"]},
+    ).status_code == 200
+    me = client.get("/api/users/me", headers=student_headers).json()
+
+    removed = client.delete(
+        f"/api/classrooms/{classroom['id']}/students/{me['id']}",
+        headers=teacher_headers,
+    )
+    assert removed.status_code == 204
+
+    listed = client.get(f"/api/classrooms/{classroom['id']}", headers=teacher_headers)
+    assert listed.json()["student_count"] == 0
+

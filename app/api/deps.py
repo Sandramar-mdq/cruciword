@@ -95,11 +95,23 @@ def get_optional_current_user(
 def get_current_teacher_user(
     current_user: Annotated[User, Depends(get_current_active_user)],
 ) -> User:
-    """Permite el acceso a docentes y administradores."""
-    if not has_teacher_privileges(current_user):
+    """Permite el acceso solo a usuarios con rol docente."""
+    if role_value(current_user) != UserRole.TEACHER.value:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Esta acción requiere un rol de profesor.",
+        )
+    return current_user
+
+
+def require_student(
+    current_user: Annotated[User, Depends(get_current_active_user)],
+) -> User:
+    """Permite el acceso solo a cuentas de estudiante."""
+    if role_value(current_user) != UserRole.STUDENT.value:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Esta acción está disponible para cuentas de estudiante.",
         )
     return current_user
 

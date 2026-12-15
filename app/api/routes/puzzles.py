@@ -10,7 +10,6 @@ from sqlalchemy.orm import Session
 from app.api.deps import (
     get_current_user,
     get_optional_current_user,
-    has_teacher_privileges,
     role_value,
 )
 from app.db.database import get_db
@@ -144,12 +143,7 @@ def _get_puzzle_or_404(db: Session, puzzle_id: int) -> Puzzle:
 
 def _has_classroom_access(db: Session, classroom_id: int, user: User) -> bool:
     """Permite paso a admin, docente dueño o alumno matriculado."""
-    if role_value(user) == "admin":
-        return (
-            db.scalar(select(Classroom.id).where(Classroom.id == classroom_id))
-            is not None
-        )
-    if has_teacher_privileges(user):
+    if role_value(user) == "teacher":
         return (
             db.scalar(
                 select(Classroom.id).where(
@@ -159,15 +153,17 @@ def _has_classroom_access(db: Session, classroom_id: int, user: User) -> bool:
             )
             is not None
         )
-    return (
-        db.scalar(
-            select(student_classrooms.c.student_id).where(
-                student_classrooms.c.classroom_id == classroom_id,
-                student_classrooms.c.student_id == user.id,
+    if role_value(user) == "student":
+        return (
+            db.scalar(
+                select(student_classrooms.c.student_id).where(
+                    student_classrooms.c.classroom_id == classroom_id,
+                    student_classrooms.c.student_id == user.id,
+                )
             )
+            is not None
         )
-        is not None
-    )
+    return False
 
 
 def _ensure_puzzle_access(db: Session, puzzle: Puzzle, user: User | None) -> None:

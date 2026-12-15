@@ -1,0 +1,81 @@
+<section class="cw-card cw-admin" id="admin-panel" data-admin-panel hidden aria-labelledby="admin-titulo">
+  <p class="cw-kicker">Administración</p>
+  <h2 class="cw-subtitle" id="admin-titulo">PANEL DE ADMINISTRACIÓN</h2>
+  <p class="cw-lead">Supervisa usuarios, códigos docentes, listas globales y métricas básicas.</p>
+
+  <div class="cw-admin__section">
+    <h3 class="cw-classroom-list-title">MÉTRICAS</h3>
+    <div class="cw-actions">
+      <button type="button" class="cw-button cw-button--secondary" data-admin-refresh-metrics>ACTUALIZAR MÉTRICAS</button>
+    </div>
+    <ul class="cw-classroom-list" data-admin-metrics></ul>
+  </div>
+
+  <div class="cw-admin__section">
+    <h3 class="cw-classroom-list-title">USUARIOS</h3>
+    <form class="cw-classroom-form" data-admin-user-form autocomplete="off">
+      <input type="hidden" name="user_id" value="" />
+      <label for="cw-admin-user-name">USUARIO / EMAIL</label>
+      <input id="cw-admin-user-name" name="username" type="text" required autocomplete="off" />
+      <label for="cw-admin-user-pass">CONTRASEÑA <span class="cw-muted">(dejar vacía al editar para no cambiar)</span></label>
+      <input id="cw-admin-user-pass" name="password" type="password" minlength="6" autocomplete="new-password" />
+      <label for="cw-admin-user-role">ROL</label>
+      <select id="cw-admin-user-role" name="role">
+        <option value="student">ALUMNO</option>
+        <option value="teacher">DOCENTE</option>
+        <option value="admin">ADMIN</option>
+      </select>
+      <div class="cw-actions">
+        <button type="submit" class="cw-button" data-admin-user-submit>GUARDAR USUARIO</button>
+        <button type="button" class="cw-button cw-button--secondary" data-admin-user-cancel hidden>CANCELAR EDICIÓN</button>
+      </div>
+    </form>
+    <div class="cw-demo-filters">
+      <label class="cw-field-label" for="cw-admin-user-filter">FILTRAR POR ROL</label>
+      <select id="cw-admin-user-filter" data-admin-user-filter>
+        <option value="">TODOS</option>
+        <option value="student">ALUMNO</option>
+        <option value="teacher">DOCENTE</option>
+        <option value="admin">ADMIN</option>
+      </select>
+      <button type="button" class="cw-button cw-button--secondary" data-admin-refresh-users>ACTUALIZAR LISTA</button>
+    </div>
+    <ul class="cw-classroom-list" data-admin-users></ul>
+    <p class="cw-feedback" data-admin-users-status role="status" aria-live="polite"></p>
+  </div>
+
+  <div class="cw-admin__section">
+    <h3 class="cw-classroom-list-title">CÓDIGOS DOCENTES</h3>
+    <div class="cw-actions">
+      <button type="button" class="cw-button" data-admin-generate-code>GENERAR CÓDIGO</button>
+      <button type="button" class="cw-button cw-button--secondary" data-admin-refresh-codes>ACTUALIZAR CÓDIGOS</button>
+    </div>
+    <p class="cw-feedback" data-admin-code-result role="status" aria-live="polite"></p>
+    <ul class="cw-classroom-list" data-admin-codes></ul>
+  </div>
+
+  <div class="cw-admin__section">
+    <h3 class="cw-classroom-list-title">LISTAS GLOBALES</h3>
+    <form class="cw-classroom-form" data-admin-list-form autocomplete="off">
+      <input type="hidden" name="list_id" value="" />
+      <label for="cw-admin-list-name">NOMBRE</label>
+      <input id="cw-admin-list-name" name="name" type="text" required maxlength="120" autocomplete="off" />
+      <label for="cw-admin-list-desc">DESCRIPCIÓN (opcional)</label>
+      <textarea id="cw-admin-list-desc" name="description" rows="2" maxlength="500" placeholder="Ejemplo: Vocabulario base de animales"></textarea>
+      <label for="cw-admin-list-words">PALABRAS (una por línea o separadas por comas)</label>
+      <textarea id="cw-admin-list-words" name="words_text" rows="4" placeholder="Ejemplo:
+APPLE, manzana
+HOUSE, casa"></textarea>
+      <p class="cw-muted cw-admin__help">Formato: <code>PALABRA, traducción</code> (una por línea). También podés separar con punto y coma. Las palabras se guardan en mayúsculas (A-Z, sin espacios ni acentos). Mínimo 1 palabra por lista.</p>
+      <div class="cw-actions">
+        <button type="submit" class="cw-button" data-admin-list-submit>GUARDAR LISTA</button>
+        <button type="button" class="cw-button cw-button--secondary" data-admin-list-cancel hidden>CANCELAR EDICIÓN</button>
+      </div>
+    </form>
+    <div class="cw-actions">
+      <button type="button" class="cw-button cw-button--secondary" data-admin-refresh-lists>ACTUALIZAR LISTAS</button>
+    </div>
+    <ul class="cw-classroom-list" data-admin-lists></ul>
+    <p class="cw-feedback" data-admin-lists-status role="status" aria-live="polite"></p>
+  </div>
+</section>

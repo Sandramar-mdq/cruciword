@@ -367,7 +367,7 @@ def test_unassign_unknown_list_returns_404(
     assert response.status_code == 404
 
 
-def test_admin_can_manage_assignments_in_foreign_classroom(
+def test_admin_cannot_manage_classroom_assignments(
     test_env: tuple[TestClient, sessionmaker[Session]],
     admin_headers: dict[str, str],
 ) -> None:
@@ -387,9 +387,8 @@ def test_admin_can_manage_assignments_in_foreign_classroom(
         json={"word_list_ids": [created["id"]]},
     )
 
-    assert removed.status_code == 204
-    assert assigned.status_code == 201
-    assert [item["id"] for item in assigned.json()] == [created["id"]]
+    assert removed.status_code == 403
+    assert assigned.status_code == 403
 
 
 def test_available_lists_endpoint_returns_own_lists_only(
@@ -413,8 +412,7 @@ def test_available_lists_endpoint_returns_own_lists_only(
     assert teacher_response.status_code == 200
     assert [item["id"] for item in teacher_response.json()] == [own["id"]]
     assert teacher_response.json()[0]["word_count"] == 1
-    assert admin_response.status_code == 200
-    assert len(admin_response.json()) == 2
+    assert admin_response.status_code == 403
 
 
 def test_assignment_endpoints_require_auth(

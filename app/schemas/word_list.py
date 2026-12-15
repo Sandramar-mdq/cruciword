@@ -81,6 +81,9 @@ class WordListCreate(BaseModel):
                 unique.append(item)
         return unique
 
+class AdminWordListCreate(WordListCreate):
+    """Lista global de vocabulario creada por administración."""
+
 
 class WordListUpdate(BaseModel):
     """Cambios parciales de una lista docente."""
@@ -110,6 +113,9 @@ class WordListUpdate(BaseModel):
                 seen.add(key)
                 unique.append(item)
         return unique
+
+class AdminWordListUpdate(WordListUpdate):
+    """Cambios parciales de una lista global de administración."""
 
 
 class WordListSummary(BaseModel):

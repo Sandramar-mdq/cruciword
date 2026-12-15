@@ -203,8 +203,7 @@ def test_teacher_owner_and_admin_can_access_classroom_puzzle(
 
     assert owner.status_code == 200
     assert foreign.status_code == 404
-    assert admin.status_code == 200
-    assert admin.json()["classroom_id"] == classroom["id"]
+    assert admin.status_code == 404
 
 
 def test_public_puzzle_stays_open_without_session(

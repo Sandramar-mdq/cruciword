@@ -1,7 +1,13 @@
 (function () {
   "use strict";
 
-  var state = { token: null, user: null, flushing: false };
+  var state = {
+    token: null,
+    user: null,
+    flushing: false,
+    activeClassroomName: null,
+    teacherClassroomCount: null
+  };
 
   function store() {
     return window.CruciStorage;
@@ -24,6 +30,8 @@
   function clearSession() {
     state.token = null;
     state.user = null;
+    state.activeClassroomName = null;
+    state.teacherClassroomCount = null;
     if (store()) {
       store().clearSession();
       if (typeof store().clearProfile === "function") {
@@ -74,11 +82,82 @@
     }).length;
   }
 
+  function roleLabel(role) {
+    if (role === "teacher") {
+      return "Docente";
+    }
+    if (role === "admin") {
+      return "Admin";
+    }
+    return "Alumno";
+  }
+
+  function sessionBarText() {
+    if (!state.user) {
+      return "Modo invitado";
+    }
+    var role = currentRole() || "student";
+    var base = "Usuario: " + String(state.user.username) + " ? Rol: " + roleLabel(role);
+    if (role === "student") {
+      return base + " ? Aula: " + (state.activeClassroomName || "Sin aula");
+    }
+    if (role === "teacher") {
+      var count = state.teacherClassroomCount;
+      var countText = count === null || count === undefined ? "0/5" : String(count) + "/5";
+      return base + " ? Aulas: " + countText;
+    }
+    return base;
+  }
+
+  function renderSessionBar() {
+    var node = document.querySelector("[data-session-bar-text]");
+    if (node) {
+      node.textContent = sessionBarText();
+    }
+  }
+
+  function emitSessionState() {
+    renderSessionBar();
+    document.dispatchEvent(
+      new CustomEvent("cruciword:sessionstate", {
+        detail: {
+          user: state.user,
+          role: currentRole(),
+          activeClassroomName: state.activeClassroomName,
+          teacherClassroomCount: state.teacherClassroomCount
+        }
+      })
+    );
+  }
+
+  function setActiveClassroom(name) {
+    state.activeClassroomName = name ? String(name) : null;
+    emitSessionState();
+  }
+
+  function setTeacherClassroomCount(count) {
+    if (count === null || count === undefined || count === "") {
+      state.teacherClassroomCount = null;
+    } else {
+      var n = Number(count);
+      state.teacherClassroomCount = isFinite(n) && n >= 0 ? n : null;
+    }
+    emitSessionState();
+  }
+
   function updateAuthUI() {
     var loggedIn = !!state.user;
     var logout = document.querySelector("[data-auth-logout]");
     if (logout) {
       logout.hidden = !loggedIn;
+    }
+    var deleteAccount = document.querySelector("[data-account-delete]");
+    if (deleteAccount) {
+      deleteAccount.hidden = !(loggedIn && currentRole() === "student");
+    }
+    var deleteStatus = document.querySelector("[data-account-delete-status]");
+    if (deleteStatus && !(loggedIn && currentRole() === "student")) {
+      deleteStatus.textContent = "";
     }
     var badge = document.querySelector("[data-role-badge]");
     if (badge) {
@@ -91,19 +170,31 @@
     if (kicker) {
       kicker.textContent = loggedIn ? "Sesión activa" : "Opcional";
     }
-    var title = document.querySelector("[data-auth-title]");
+        var title = document.querySelector("[data-auth-title]");
     if (title) {
-      title.textContent = loggedIn ? "Tu progreso guardado" : "Guarda tu progreso";
+      title.textContent = loggedIn ? "Tu sesi? n en este dispositivo" : "Guarda tu progreso";
     }
     var lead = document.querySelector("[data-auth-lead]");
     if (lead) {
       lead.textContent = loggedIn
-        ? "Tu cuenta está lista para guardar y sincronizar tus partidas en este dispositivo."
+        ? "Tu sesi? n está activa en este dispositivo. Puedes cerrar sesi? n cuando quieras."
         : "Puedes jugar sin cuenta. Si quieres llevar tus partidas a otro dispositivo, entra o crea una cuenta cuando quieras.";
+    }
+    var authFields = document.querySelector("[data-auth-fields]");
+    if (authFields) {
+      authFields.hidden = loggedIn;
+      Array.prototype.forEach.call(authFields.querySelectorAll("input"), function (input) {
+        input.disabled = loggedIn;
+        input.required = !loggedIn;
+      });
     }
     var registerButton = document.querySelector('[data-auth-submit="register"]');
     if (registerButton) {
       registerButton.hidden = loggedIn;
+    }
+    var loginButton = document.querySelector('[data-auth-submit="login"]');
+    if (loginButton) {
+      loginButton.hidden = loggedIn;
     }
     var pending = document.querySelector("[data-auth-pending]");
     if (pending) {
@@ -118,9 +209,20 @@
         ? "Sesión iniciada: " + state.user.username + ". Tus partidas se sincronizan solas."
         : "Juega libremente; la cuenta solo sirve para sincronizar."
     );
+    var teacherCode = document.querySelector("[data-teacher-code-form]");
+    if (teacherCode) {
+      teacherCode.hidden = !(loggedIn && currentRole() === "student");
+      var teacherCodeStatus = teacherCode.querySelector("[data-teacher-code-status]");
+      if (teacherCodeStatus && !(loggedIn && currentRole() === "student")) {
+        teacherCodeStatus.textContent = "";
+      }
+    }
     if (!loggedIn) {
       authConfirm("");
+      state.activeClassroomName = null;
+      state.teacherClassroomCount = null;
     }
+    renderSessionBar();
     document.dispatchEvent(
       new CustomEvent("cruciword:authchange", { detail: { user: state.user } })
     );
@@ -245,7 +347,7 @@
   function listClassrooms(role, includeArchived) {
     var path = role === "student" ? "/api/classrooms/enrolled" : "/api/classrooms";
     if (includeArchived === true && role !== "student") {
-      path += "?include_archived=true";
+      path += "? include_archived=true";
     }
     return request(path).then(function (result) {
       return Array.isArray(result.data) ? result.data : [];
@@ -355,6 +457,27 @@
     }
     return request("/api/classrooms/" + id + "/progress").then(function (result) {
       return result.data;
+    });
+  }
+
+  function leaveClassroom(classroomId) {
+    var id = parseInt(classroomId, 10);
+    if (!isFinite(id) || id <= 0) {
+      return Promise.resolve(null);
+    }
+    return request("/api/classrooms/" + id + "/membership", { method: "DELETE" }).then(function () {
+      return true;
+    });
+  }
+
+  function removeClassroomStudent(classroomId, studentId) {
+    var id = parseInt(classroomId, 10);
+    var sid = parseInt(studentId, 10);
+    if (!isFinite(id) || id <= 0 || !isFinite(sid) || sid <= 0) {
+      return Promise.resolve(null);
+    }
+    return request("/api/classrooms/" + id + "/students/" + sid, { method: "DELETE" }).then(function () {
+      return true;
     });
   }
 
@@ -721,7 +844,102 @@
           clearSession();
           updateAuthUI();
           authConfirm("");
-          authStatus("Sesión cerrada. Tu progreso local sigue aquí.");
+          authStatus("Sesi? n cerrada. Tu progreso local sigue aquí .");
+        });
+      }
+
+      var deleteAccount = document.querySelector("[data-account-delete]");
+      if (deleteAccount) {
+        deleteAccount.addEventListener("click", function () {
+          if (currentRole() !== "student") {
+            return;
+          }
+          var ok = window.confirm("Si eliminas tu cuenta, se quitará tu acceso y tus datos de progreso asociados. Tu progreso local en este dispositivo puede quedar aquí . ¿Quieres continuar? ");
+          if (!ok) {
+            return;
+          }
+          var statusNode = document.querySelector("[data-account-delete-status]");
+          deleteAccount.disabled = true;
+          if (statusNode) {
+            statusNode.textContent = "Un momento...";
+          }
+          request("/api/users/me", { method: "DELETE" })
+            .then(function () {
+              clearSession();
+              updateAuthUI();
+              if (statusNode) {
+                statusNode.textContent = "Cuenta eliminada. Puedes seguir jugando como invitado cuando quieras.";
+              }
+              authStatus("Cuenta eliminada. Puedes seguir jugando como invitado cuando quieras.");
+            })
+            .catch(function (error) {
+              if (statusNode) {
+                statusNode.textContent = error && error.message
+                  ? error.message
+                  : "No se pudo eliminar la cuenta en este momento. Puedes intentarlo de nuevo cuando quieras.";
+              }
+            })
+            .then(function () {
+              deleteAccount.disabled = false;
+            });
+        });
+      }
+
+      var teacherCodeForm = document.querySelector("[data-teacher-code-form]");
+      if (teacherCodeForm) {
+        teacherCodeForm.addEventListener("submit", function (event) {
+          event.preventDefault();
+          var input = teacherCodeForm.elements.teacher_code;
+          var code = input ? String(input.value || "").trim().toUpperCase() : "";
+          var statusNode = teacherCodeForm.querySelector("[data-teacher-code-status]");
+          if (!code) {
+            if (statusNode) {
+              statusNode.textContent = "Escribe el c? digo que te compartieron.";
+            }
+            return;
+          }
+          var button = teacherCodeForm.querySelector('button[type="submit"]');
+          if (button) {
+            button.disabled = true;
+          }
+          if (statusNode) {
+            statusNode.textContent = "Un momento...";
+          }
+          request("/api/users/me/teacher-code/redeem", {
+            method: "POST",
+            body: { code: code }
+          })
+            .then(function (result) {
+              var payload = result && result.data ? result.data : null;
+              if (payload && payload.user) {
+                state.user = payload.user;
+                if (store() && typeof store().setProfile === "function") {
+                  store().setProfile(state.user);
+                }
+              }
+              if (input) {
+                input.value = "";
+              }
+              updateAuthUI();
+              if (statusNode) {
+                statusNode.textContent =
+                  (payload && payload.message) || "Listo. Tu cuenta ya tiene acceso docente.";
+              }
+              authConfirm("");
+            })
+            .catch(function (error) {
+              if (statusNode) {
+                statusNode.textContent =
+                  error && error.message
+                    ? error.message
+                    : "No se pudo canjear el c? digo. Puedes intentarlo de nuevo cuando quieras.";
+              }
+            })
+            .then(function () {
+              if (button) {
+                button.disabled = false;
+              }
+            });
         });
       }
     }
@@ -762,6 +980,9 @@
     restoreSession: restoreSession,
     currentUser: currentUser,
     currentRole: currentRole,
+    setActiveClassroom: setActiveClassroom,
+    setTeacherClassroomCount: setTeacherClassroomCount,
+    renderSessionBar: renderSessionBar,
     listClassrooms: listClassrooms,
     createClassroom: createClassroom,
     joinClassroom: joinClassroom,
@@ -773,6 +994,8 @@
     unassignClassroomList: unassignClassroomList,
     listClassroomPuzzles: listClassroomPuzzles,
     getClassroomProgress: getClassroomProgress,
+    leaveClassroom: leaveClassroom,
+    removeClassroomStudent: removeClassroomStudent,
     getPractice: getPractice,
     savePractice: savePractice,
     checkAnswers: checkAnswers,

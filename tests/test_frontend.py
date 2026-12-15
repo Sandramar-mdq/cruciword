@@ -345,6 +345,7 @@ def test_layout_exposes_role_aware_classroom_controls(client: TestClient) -> Non
     assert "data-role-badge" in html
     assert "data-classrooms-panel" in html
     assert "data-classrooms-intro" in html
+    assert "data-classrooms-admin-note" in html
     assert re.search(
         r'<details[^>]*data-classrooms-panel[^>]*>\s*'
         r'<summary[^>]*cw-classrooms__toggle[^>]*>\s*Aulas virtuales\s*</summary>',
@@ -683,7 +684,7 @@ def test_ambient_sound_control_is_accessible_and_local(client: TestClient) -> No
 def test_service_worker_precaches_new_frontend_modules(client: TestClient) -> None:
     script = client.get("/static/sw.js").text
 
-    assert "cruciword-static-v43" in script
+    assert "cruciword-static-v45" in script
     for path in (
         "storage.js",
         "api.js",
@@ -742,7 +743,7 @@ def test_service_worker_is_served_at_root_with_allowed_scope(
     assert script.status_code == 200
     assert script.headers["service-worker-allowed"] == "/"
     assert script.headers["content-type"].startswith("application/javascript")
-    assert "cruciword-static-v43" in script.text
+    assert "cruciword-static-v45" in script.text
     assert '.register("/sw.js", { scope: "/" })' in app
 
 

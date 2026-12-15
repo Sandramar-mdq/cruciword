@@ -8,7 +8,12 @@ from sqlalchemy import case, delete, distinct, func, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.api.deps import get_current_active_user, get_current_teacher_user, role_value
+from app.api.deps import (
+    get_current_active_user,
+    get_current_teacher_user,
+    require_student,
+    role_value,
+)
 from app.db.database import get_db
 from app.schemas.classroom import (
     ClassroomCreate,
@@ -56,8 +61,8 @@ def _code_conflict() -> HTTPException:
 
 
 def _is_admin(user: User) -> bool:
-    """Indica si el usuario tiene alcance global sobre las aulas."""
-    return role_value(user) == "admin"
+    """Compatibilidad interna: la administración no gestiona aulas docentes."""
+    return False
 
 
 def _student_count(db: Session, classroom_id: int) -> int:
@@ -206,10 +211,11 @@ def _assignable_lists(
     word_list_ids: list[int],
     user: User,
 ) -> list[WordList]:
-    """Resuelve listas existentes que el usuario puede asignar."""
-    query = select(WordList).where(WordList.id.in_(word_list_ids))
-    if not _is_admin(user):
-        query = query.where(WordList.teacher_id == user.id)
+    """Resuelve listas existentes que el docente dueño puede asignar."""
+    query = select(WordList).where(
+        WordList.id.in_(word_list_ids),
+        WordList.teacher_id == user.id,
+    )
     found = {word_list.id: word_list for word_list in db.scalars(query).all()}
     missing = [word_list_id for word_list_id in word_list_ids if word_list_id not in found]
     if missing:
@@ -264,11 +270,13 @@ def _get_writable_classroom(
     classroom_id: int,
     user: User,
 ) -> Classroom:
-    """Devuelve un aula editable por el docente o por un administrador."""
-    query = select(Classroom).where(Classroom.id == classroom_id)
-    if not _is_admin(user):
-        query = query.where(Classroom.teacher_id == user.id)
-    classroom = db.scalar(query)
+    """Devuelve un aula editable por su docente dueño."""
+    classroom = db.scalar(
+        select(Classroom).where(
+            Classroom.id == classroom_id,
+            Classroom.teacher_id == user.id,
+        )
+    )
     if classroom is None:
         raise _not_found()
     return classroom
@@ -279,25 +287,22 @@ def _get_readable_classroom(
     classroom_id: int,
     user: User,
 ) -> Classroom:
-    """Devuelve un aula visible por administrador, docente o matriculado."""
-    if _is_admin(user):
-        classroom = db.get(Classroom, classroom_id)
-    else:
-        classroom = db.scalar(
-            select(Classroom)
-            .outerjoin(
-                student_classrooms,
-                student_classrooms.c.classroom_id == Classroom.id,
-            )
-            .where(
-                Classroom.id == classroom_id,
-                or_(
-                    Classroom.teacher_id == user.id,
-                    student_classrooms.c.student_id == user.id,
-                ),
-            )
-            .distinct()
+    """Devuelve un aula visible por docente dueño o alumno matriculado."""
+    classroom = db.scalar(
+        select(Classroom)
+        .outerjoin(
+            student_classrooms,
+            student_classrooms.c.classroom_id == Classroom.id,
         )
+        .where(
+            Classroom.id == classroom_id,
+            or_(
+                Classroom.teacher_id == user.id,
+                student_classrooms.c.student_id == user.id,
+            ),
+        )
+        .distinct()
+    )
     if classroom is None:
         raise _not_found()
     return classroom
@@ -308,10 +313,8 @@ def _teaching_classrooms(
     user: User,
     include_archived: bool,
 ) -> list[Classroom]:
-    """Lista las aulas impartidas, con alcance global para administradores."""
-    query = select(Classroom)
-    if not _is_admin(user):
-        query = query.where(Classroom.teacher_id == user.id)
+    """Lista las aulas impartidas por el docente autenticado."""
+    query = select(Classroom).where(Classroom.teacher_id == user.id)
     if not include_archived:
         query = query.where(Classroom.status == ClassroomStatus.ACTIVE)
     return db.scalars(query.order_by(Classroom.id)).all()
@@ -347,10 +350,7 @@ def create_classroom(
     current_user: Annotated[User, Depends(get_current_teacher_user)],
 ) -> ClassroomResponse:
     """Crea un aula docente con un código de unión único."""
-    if not _is_admin(current_user) and (
-        _active_teacher_classroom_count(db, current_user.id)
-        >= MAX_ACTIVE_CLASSROOMS_PER_TEACHER
-    ):
+    if _active_teacher_classroom_count(db, current_user.id) >= MAX_ACTIVE_CLASSROOMS_PER_TEACHER:
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
             detail=(
@@ -373,11 +373,17 @@ def list_classrooms(
     current_user: Annotated[User, Depends(get_current_active_user)],
     include_archived: bool = False,
 ) -> list[ClassroomResponse]:
-    """Lista las aulas impartidas o las matriculadas según el rol."""
-    if role_value(current_user) in {"teacher", "admin"}:
+    """Lista las aulas impartidas por el docente o las matriculadas por el estudiante."""
+    role = role_value(current_user)
+    if role == "teacher":
         classrooms = _teaching_classrooms(db, current_user, include_archived)
-    else:
+    elif role == "student":
         classrooms = _enrolled_classrooms(db, current_user.id, include_archived)
+    else:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="La administración no gestiona aulas desde esta sección.",
+        )
     counts = _student_counts(db, [classroom.id for classroom in classrooms])
     return [_to_response(item, counts.get(item.id, 0)) for item in classrooms]
 
@@ -549,7 +555,7 @@ def list_assigned_word_lists(
     db: Annotated[Session, Depends(get_db)],
     current_user: Annotated[User, Depends(get_current_active_user)],
 ) -> list[AssignedWordListResponse]:
-    """Lista las asignaciones visibles para admin, docente o matriculado."""
+    """Lista las asignaciones visibles para docente dueño o alumno matriculado."""
     classroom = _get_readable_classroom(db, classroom_id, current_user)
     return _assigned_lists(db, classroom.id)
 
@@ -560,7 +566,7 @@ def get_classroom_progress(
     db: Annotated[Session, Depends(get_db)],
     current_user: Annotated[User, Depends(get_current_teacher_user)],
 ) -> ClassroomProgressResponse:
-    """Muestra avance agregado del aula al docente propietario o administrador."""
+    """Muestra avance agregado del aula al docente propietario."""
     classroom = _get_writable_classroom(db, classroom_id, current_user)
     return _progress_response(db, classroom.id)
 
@@ -587,6 +593,71 @@ def unassign_word_list(
         delete(classroom_word_lists).where(
             classroom_word_lists.c.classroom_id == classroom.id,
             classroom_word_lists.c.word_list_id == list_id,
+        )
+    )
+    db.commit()
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@router.delete("/{classroom_id}/membership", response_class=Response, status_code=status.HTTP_204_NO_CONTENT)
+def leave_classroom(
+    classroom_id: int,
+    db: Annotated[Session, Depends(get_db)],
+    current_user: Annotated[User, Depends(require_student)],
+) -> Response:
+    """Permite que un estudiante salga de un aula cuando lo desee."""
+    classroom = db.get(Classroom, classroom_id)
+    if classroom is None:
+        raise _not_found()
+    membership = db.scalar(
+        select(student_classrooms.c.student_id).where(
+            student_classrooms.c.student_id == current_user.id,
+            student_classrooms.c.classroom_id == classroom_id,
+        )
+    )
+    if membership is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="No estabas inscrito en este aula.",
+        )
+    db.execute(
+        delete(student_classrooms).where(
+            student_classrooms.c.student_id == current_user.id,
+            student_classrooms.c.classroom_id == classroom_id,
+        )
+    )
+    db.commit()
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@router.delete(
+    "/{classroom_id}/students/{student_id}",
+    response_class=Response,
+    status_code=status.HTTP_204_NO_CONTENT,
+)
+def remove_student_from_classroom(
+    classroom_id: int,
+    student_id: int,
+    db: Annotated[Session, Depends(get_db)],
+    current_user: Annotated[User, Depends(get_current_teacher_user)],
+) -> Response:
+    """Permite al docente quitar a un alumno del aula con un gesto claro."""
+    classroom = _get_writable_classroom(db, classroom_id, current_user)
+    membership = db.scalar(
+        select(student_classrooms.c.student_id).where(
+            student_classrooms.c.student_id == student_id,
+            student_classrooms.c.classroom_id == classroom.id,
+        )
+    )
+    if membership is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Ese alumno no estáinscrito en este aula.",
+        )
+    db.execute(
+        delete(student_classrooms).where(
+            student_classrooms.c.student_id == student_id,
+            student_classrooms.c.classroom_id == classroom.id,
         )
     )
     db.commit()

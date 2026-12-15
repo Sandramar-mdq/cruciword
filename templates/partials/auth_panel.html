@@ -26,30 +26,53 @@
   <p class="cw-feedback cw-auth-pending" data-auth-pending role="status" aria-live="polite" hidden></p>
 
   <form class="cw-auth-form" data-auth-form>
-    <label for="cw-usuario">USUARIO</label>
-    <input
-      id="cw-usuario"
-      name="username"
-      type="text"
-      autocomplete="username"
-      required
-    />
+    <div class="cw-auth-fields" data-auth-fields>
+      <label for="cw-usuario">USUARIO</label>
+      <input
+        id="cw-usuario"
+        name="username"
+        type="text"
+        autocomplete="username"
+        required
+      />
 
-    <label for="cw-clave">CONTRASEÑA</label>
-    <input
-      id="cw-clave"
-      name="password"
-      type="password"
-      autocomplete="current-password"
-      minlength="6"
-      required
-    />
+      <label for="cw-clave">CONTRASEÑA</label>
+      <input
+        id="cw-clave"
+        name="password"
+        type="password"
+        autocomplete="current-password"
+        minlength="6"
+        required
+      />
+    </div>
 
     <div class="cw-actions">
       <button type="submit" class="cw-button" data-auth-submit="login">ENTRAR</button>
       <button type="submit" class="cw-button" data-auth-submit="register">CREAR CUENTA</button>
       <button type="button" class="cw-button" data-auth-logout hidden>SALIR</button>
+      <button type="button" class="cw-button cw-button--secondary" data-account-delete hidden>ELIMINAR MI CUENTA</button>
     </div>
+    <p class="cw-feedback" data-account-delete-status role="status" aria-live="polite"></p>
+  </form>
+
+  <form class="cw-auth-form cw-teacher-code" data-teacher-code-form hidden>
+    <h3 class="cw-account-summary__title">CÓDIGO DOCENTE</h3>
+    <p class="cw-lead">Si la persona administradora te dio un código, puedes ingresarlo aquí para habilitar el acceso docente y crear o gestionar aulas.</p>
+    <label for="cw-teacher-code">CÓDIGO</label>
+    <input
+      id="cw-teacher-code"
+      name="teacher_code"
+      type="text"
+      autocomplete="off"
+      autocapitalize="characters"
+      spellcheck="false"
+      required
+    />
+    <div class="cw-actions">
+      <button type="submit" class="cw-button cw-button--secondary">CANJEAR CÓDIGO</button>
+    </div>
+    <p class="cw-feedback" data-teacher-code-status role="status" aria-live="polite"></p>
   </form>
 
   <p
