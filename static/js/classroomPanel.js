@@ -190,10 +190,10 @@
       meta.textContent =
         "CÓDIGO " +
         String(classroom.join_code || "").toUpperCase() +
-        " ? " +
+        " · " +
         Number(classroom.student_count || 0) +
         " ESTUDIANTES" +
-        (classroom.status === "archived" ? " ? ARCHIVADA" : "");
+        (classroom.status === "archived" ? " · ARCHIVADA" : "");
     }
     if (students) {
       students.textContent = "";
@@ -429,7 +429,7 @@
         label: "REPASOS TERMINADOS",
         value: String(Number(snapshot.retention_completed || 0))
       },
-      { label: "? LTIMA ACTIVIDAD", value: formatProgressDate(snapshot.last_activity_at) }
+      { label: "?LTIMA ACTIVIDAD", value: formatProgressDate(snapshot.last_activity_at) }
     ];
 
     cards.forEach(function (card) {
@@ -952,7 +952,7 @@
     if (isAdmin(state.role)) {
       if (adminNote) {
         adminNote.hidden = false;
-        adminNote.textContent = "La gesti? n de aulas y alumnos es del rol Docente. Desde Admin puedes supervisar usuarios y cat? logos globales.";
+        adminNote.textContent = "La gestión de aulas y alumnos es del rol Docente. Desde Admin puedes supervisar usuarios y catálogos globales.";
       }
       state.list = [];
       renderList([]);
@@ -972,8 +972,8 @@
     }
     if (intro) {
       intro.textContent = isTeacher(state.role)
-        ? "Crea aulas, comparte el c? digo y asigna listas desde el detalle."
-        : "Entra con el c? digo de tu docente. Tus aulas y listas quedan guardadas aquí .";
+        ? "Crea aulas, comparte el código y asigna listas desde el detalle."
+        : "Entra con el código de tu docente. Tus aulas y listas quedan guardadas aquí .";
     }
     refresh();
   }
@@ -1134,7 +1134,7 @@
     if (!api() || !isTeacher(state.role)) {
       return Promise.resolve(null);
     }
-    var ok = window.confirm("Vas a quitar a este estudiante del aula. Podrá volver a entrar con el c? digo cuando quiera. ¿Continuar? ");
+    var ok = window.confirm("Vas a quitar a este estudiante del aula. Podrá volver a entrar con el código cuando quiera. ¿Continuar? ");
     if (!ok) {
       return Promise.resolve(null);
     }
@@ -1161,7 +1161,7 @@
     if (!api() || !isStudent(state.role)) {
       return Promise.resolve(null);
     }
-    var ok = window.confirm("Vas a salir de esta aula. Puedes volver a entrar m? s tarde con el c? digo. ¿Continuar? ");
+    var ok = window.confirm("Vas a salir de esta aula. Puedes volver a entrar más tarde con el código. ¿Continuar? ");
     if (!ok) {
       return Promise.resolve(null);
     }
@@ -1226,7 +1226,7 @@
       mutateClassroom(
         id,
         { regenerate_code: true },
-        "C? digo del aula renovado.",
+        "Código del aula renovado.",
         "Cambio guardado aquí . Se enviará al volver la conexi? n."
       );
     }

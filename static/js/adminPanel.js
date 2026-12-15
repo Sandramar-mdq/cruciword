@@ -76,11 +76,11 @@
   function loadUsers() {
     if (!api()) return Promise.resolve();
     var role = (q("[data-admin-user-filter]") || {}).value || "";
-    var path = "/api/admin/users" + (role ? "? role=" + encodeURIComponent(role) : "");
+    var path = "/api/admin/users" + (role ? "?role=" + encodeURIComponent(role) : "");
     return api().request(path).then(function (r) {
       state.users = Array.isArray(r.data) ? r.data : [];
       renderUsers();
-      setStatus("[data-admin-users-status]", "Usuarios al d? a.");
+      setStatus("[data-admin-users-status]", "Usuarios al día.");
     }).catch(function (err) {
       setStatus("[data-admin-users-status]", err && err.message ? err.message : "No se pudieron cargar los usuarios.");
     });
@@ -97,7 +97,7 @@
     form.elements.role.value = (role === "teacher" || role === "admin") ? role : "student";
     var cancel = q("[data-admin-user-cancel]");
     if (cancel) cancel.hidden = false;
-    setStatus("[data-admin-users-status]", "Editando usuario #" + u.id + ". La contrase? a queda igual si la dejas vac? a.");
+    setStatus("[data-admin-users-status]", "Editando usuario #" + u.id + ". La contraseña queda igual si la dejas vacía.");
   }
 
   function resetUserForm() {
@@ -130,7 +130,7 @@
       req = api().request("/api/admin/users/" + id, { method: "PATCH", body: payload });
     } else {
       if (!pass || pass.length < 6) {
-        setStatus("[data-admin-users-status]", "La contrase? a necesita al menos 6 caracteres.");
+        setStatus("[data-admin-users-status]", "La contraseña necesita al menos 6 caracteres.");
         return;
       }
       payload.password = pass;
@@ -147,7 +147,7 @@
 
   function deleteUser(u) {
     if (!api()) return;
-    var ok = window.confirm("Vas a dar de baja la cuenta de " + u.username + ". ¿Continuar?");
+    var ok = window.confirm("Vas a dar de baja la cuenta de " + u.username + ". ?Continuar?");
     if (!ok) return;
     api().request("/api/admin/users/" + u.id, { method: "DELETE" }).then(function () {
       setStatus("[data-admin-users-status]", "Usuario dado de baja.");
@@ -162,7 +162,7 @@
     if (!list) return;
     list.textContent = "";
     if (!state.codes.length) {
-      list.appendChild(el("li", "cw-classroom-empty", "No hay códigos generados todav? a."));
+      list.appendChild(el("li", "cw-classroom-empty", "No hay códigos generados todavía."));
       return;
     }
     state.codes.forEach(function (c) {
@@ -189,13 +189,13 @@
     var msg = q("[data-admin-code-result]");
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(code).then(function () {
-        if (msg) msg.textContent = "C? digo copiado: " + code;
+        if (msg) msg.textContent = "Código copiado: " + code;
       }).catch(function () {
-        if (msg) msg.textContent = "C? digo: " + code + " (c? pialo manualmente).";
+        if (msg) msg.textContent = "Código: " + code + " (c? pialo manualmente).";
       });
       return;
     }
-    if (msg) msg.textContent = "C? digo: " + code + " (c? pialo manualmente).";
+    if (msg) msg.textContent = "Código: " + code + " (c? pialo manualmente).";
   }
 
   function loadCodes() {
@@ -213,22 +213,22 @@
     setStatus("[data-admin-code-result]", "Generando código...");
     api().request("/api/admin/teacher-codes", { method: "POST", body: {} }).then(function (r) {
       var code = r.data && r.data.code ? r.data.code : "";
-      setStatus("[data-admin-code-result]", code ? "C? digo generado: " + code : "C? digo generado.");
+      setStatus("[data-admin-code-result]", code ? "Código generado: " + code : "Código generado.");
       return loadCodes();
     }).catch(function (err) {
       var msg = err && err.message ? err.message : "No se pudo generar el código.";
       if (err && err.status) { msg = msg + " (HTTP " + err.status + ")."; }
-      if (err && err.status === 500) { msg = msg + " Revisa que la base de datos tenga aplicada la migraci? n m? s reciente (alembic upgrade head)."; }
+      if (err && err.status === 500) { msg = msg + " Revisa que la base de datos tenga aplicada la migración más reciente (alembic upgrade head)."; }
       setStatus("[data-admin-code-result]", msg);
     });
   }
 
   function revokeCode(id) {
     if (!api()) return;
-    var ok = window.confirm("Vas a revocar este código. Ya no podrá canjearse. ¿Continuar?");
+    var ok = window.confirm("Vas a revocar este código. ?Continuar?");
     if (!ok) return;
     api().request("/api/admin/teacher-codes/" + id + "/revoke", { method: "POST" }).then(function () {
-      setStatus("[data-admin-code-result]", "C? digo revocado.");
+      setStatus("[data-admin-code-result]", "Código revocado.");
       return loadCodes();
     }).catch(function (err) {
       setStatus("[data-admin-code-result]", err && err.message ? err.message : "No se pudo revocar el código.");
@@ -256,11 +256,11 @@
       var translation = String(parts.join(",").trim() || "").trim();
       if (!word) { return; }
       if (!/^[A-Z]{2,15}$/.test(word)) {
-        errors.push("L? nea " + (idx + 1) + ": \"" + word + "\" no es v? lido. Usa 2 a 15 letras A-Z (sin espacios ni acentos).");
+        errors.push("Línea " + (idx + 1) + ": \"" + word + "\" no es válido. Usa 2 a 15 letras A-Z (sin espacios ni acentos).");
         return;
       }
       if (!translation) {
-        errors.push("L? nea " + (idx + 1) + ": falta la traducci? n para " + word + " (formato: PALABRA, traducci? n).");
+        errors.push("Línea " + (idx + 1) + ": falta la traducción para " + word + " (formato: PALABRA, traducción).");
         return;
       }
       var key = word;
@@ -284,7 +284,7 @@
     if (!list) return;
     list.textContent = "";
     if (!state.lists.length) {
-      list.appendChild(el("li", "cw-classroom-empty", "No hay listas globales todav? a."));
+      list.appendChild(el("li", "cw-classroom-empty", "No hay listas globales todavía."));
       return;
     }
     state.lists.forEach(function (item) {
@@ -311,7 +311,7 @@
     return api().request("/api/admin/word-lists").then(function (r) {
       state.lists = Array.isArray(r.data) ? r.data : [];
       renderLists();
-      setStatus("[data-admin-lists-status]", "Listas al d? a.");
+      setStatus("[data-admin-lists-status]", "Listas al día.");
     }).catch(function (err) {
       setStatus("[data-admin-lists-status]", err && err.message ? err.message : "No se pudieron cargar las listas.");
     });
@@ -374,7 +374,7 @@
       return;
     }
     if (!id && !parsed.words.length) {
-      setStatus("[data-admin-lists-status]", "Agrega al menos una palabra (formato: PALABRA, traducci? n).");
+      setStatus("[data-admin-lists-status]", "Agrega al menos una palabra (formato: PALABRA, traducción).");
       return;
     }
     var payload = {
@@ -402,7 +402,7 @@
 
   function deleteList(item) {
     if (!api()) return;
-    var ok = window.confirm("Vas a dar de baja la lista \"" + item.name + "\". ¿Continuar?");
+    var ok = window.confirm("Vas a dar de baja la lista \"" + item.name + "\". ?Continuar?");
     if (!ok) return;
     api().request("/api/admin/word-lists/" + item.id, { method: "DELETE" }).then(function () {
       setStatus("[data-admin-lists-status]", "Lista dada de baja.");

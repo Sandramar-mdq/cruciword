@@ -97,14 +97,14 @@
       return "Modo invitado";
     }
     var role = currentRole() || "student";
-    var base = "Usuario: " + String(state.user.username) + " ? Rol: " + roleLabel(role);
+    var base = "Usuario: " + String(state.user.username) + " · Rol: " + roleLabel(role);
     if (role === "student") {
-      return base + " ? Aula: " + (state.activeClassroomName || "Sin aula");
+      return base + " · Aula: " + (state.activeClassroomName || "Sin aula");
     }
     if (role === "teacher") {
       var count = state.teacherClassroomCount;
       var countText = count === null || count === undefined ? "0/5" : String(count) + "/5";
-      return base + " ? Aulas: " + countText;
+      return base + " · Aulas: " + countText;
     }
     return base;
   }
@@ -172,12 +172,12 @@
     }
         var title = document.querySelector("[data-auth-title]");
     if (title) {
-      title.textContent = loggedIn ? "Tu sesi? n en este dispositivo" : "Guarda tu progreso";
+      title.textContent = loggedIn ? "Tu sesión en este dispositivo" : "Guarda tu progreso";
     }
     var lead = document.querySelector("[data-auth-lead]");
     if (lead) {
       lead.textContent = loggedIn
-        ? "Tu sesi? n está activa en este dispositivo. Puedes cerrar sesi? n cuando quieras."
+        ? "Tu sesión está activa en este dispositivo. Puedes cerrar sesión cuando quieras."
         : "Puedes jugar sin cuenta. Si quieres llevar tus partidas a otro dispositivo, entra o crea una cuenta cuando quieras.";
     }
     var authFields = document.querySelector("[data-auth-fields]");
@@ -844,7 +844,7 @@
           clearSession();
           updateAuthUI();
           authConfirm("");
-          authStatus("Sesi? n cerrada. Tu progreso local sigue aquí .");
+          authStatus("Sesión cerrada. Tu progreso local sigue aquí.");
         });
       }
 
@@ -894,7 +894,7 @@
           var statusNode = teacherCodeForm.querySelector("[data-teacher-code-status]");
           if (!code) {
             if (statusNode) {
-              statusNode.textContent = "Escribe el c? digo que te compartieron.";
+              statusNode.textContent = "Escribe el código que te compartieron.";
             }
             return;
           }
@@ -932,7 +932,7 @@
                 statusNode.textContent =
                   error && error.message
                     ? error.message
-                    : "No se pudo canjear el c? digo. Puedes intentarlo de nuevo cuando quieras.";
+                    : "No se pudo canjear el código. Puedes intentarlo de nuevo cuando quieras.";
               }
             })
             .then(function () {

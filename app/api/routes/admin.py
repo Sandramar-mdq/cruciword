@@ -335,7 +335,7 @@ def get_admin_metrics(
     db: Annotated[Session, Depends(get_db)],
     admin: Annotated[User, Depends(require_admin)],
 ) -> AdminMetricsResponse:
-    """M?tricas globales básicas para administración."""
+    """Métricas globales básicas para administración."""
     total_users = int(db.scalar(select(func.count()).select_from(User)) or 0)
     students = int(db.scalar(select(func.count()).select_from(User).where(User.role == "student")) or 0)
     teachers = int(db.scalar(select(func.count()).select_from(User).where(User.role == "teacher")) or 0)
