@@ -2,6 +2,8 @@
   "use strict";
 
   var syncTimer = null;
+  var GLOBAL_LIST_MAX_WORDS = 5;
+  var GLOBAL_LIST_TITLE_PATTERN = /\(lista\s+(\d+)\)(?:\s*#\d+)?\s*$/i;
 
   function store() {
     return window.CruciStorage;
@@ -252,9 +254,33 @@
     return record;
   }
 
+  function globalListIdFromDetail(detail) {
+    if (!detail || typeof detail !== "object" || detail.pack_context) {
+      return null;
+    }
+    if (detail.classroom_id !== null && detail.classroom_id !== undefined) {
+      return null;
+    }
+    var match = GLOBAL_LIST_TITLE_PATTERN.exec(String(detail.title || "").trim());
+    if (!match) {
+      return null;
+    }
+    var id = parseInt(match[1], 10);
+    return isFinite(id) && id > 0 ? id : null;
+  }
+
+  function isStaleGlobalDetail(detail) {
+    if (!globalListIdFromDetail(detail)) {
+      return false;
+    }
+    var clues = Array.isArray(detail.clues) ? detail.clues : [];
+    return clues.length > GLOBAL_LIST_MAX_WORDS;
+  }
+
   function getCachedDetail(value) {
     var record = snapshotFor(value || current());
-    return record && record.detail ? record.detail : null;
+    var detail = record && record.detail ? record.detail : null;
+    return isStaleGlobalDetail(detail) ? null : detail;
   }
 
   function timestamp(value) {
@@ -322,6 +348,13 @@
     var selection = normalizeSelection(remote.selection);
     var itemKey = key(selection);
     if (!selection || !itemKey) {
+      return false;
+    }
+    if (
+      remote.snapshot &&
+      typeof remote.snapshot === "object" &&
+      isStaleGlobalDetail(remote.snapshot.detail)
+    ) {
       return false;
     }
     if (typeof storage.savePractice === "function") {
@@ -397,6 +430,8 @@
     key: key,
     selectionFromDetail: selectionFromDetail,
     normalizeSelection: normalizeSelection,
+    globalListIdFromDetail: globalListIdFromDetail,
+    isStaleGlobalDetail: isStaleGlobalDetail,
     snapshotFor: snapshotFor,
     saveSelection: saveSelection,
     saveSnapshot: saveSnapshot,

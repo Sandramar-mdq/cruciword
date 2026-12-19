@@ -1,0 +1,45 @@
+{
+  "pack_id": "B2-P01",
+  "level": "B2",
+  "title": "B2 Starter Pack 1",
+  "version": 1,
+  "seed": 2026,
+  "blocks": [
+    {
+      "block_id": "B2-P01-B01",
+      "title": "Work goals",
+      "theme": "Goals",
+      "order": 1,
+      "description": "Goals, plans, and work words.",
+      "file": "block_01_work_goals.json",
+      "mini_count": 6
+    },
+    {
+      "block_id": "B2-P01-B02",
+      "title": "Opinions",
+      "theme": "Ideas",
+      "order": 2,
+      "description": "Words for opinions and decisions.",
+      "file": "block_02_opinions.json",
+      "mini_count": 6
+    },
+    {
+      "block_id": "B2-P01-B03",
+      "title": "Experience",
+      "theme": "Life",
+      "order": 3,
+      "description": "Experience, learning, and growth words.",
+      "file": "block_03_experience.json",
+      "mini_count": 6
+    },
+    {
+      "block_id": "B2-P01-B04",
+      "title": "Challenges",
+      "theme": "Work",
+      "order": 4,
+      "description": "Challenge and improvement words.",
+      "file": "block_04_challenges.json",
+      "mini_count": 6
+    }
+  ]
+}

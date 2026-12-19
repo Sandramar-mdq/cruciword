@@ -1,0 +1,1663 @@
+{
+  "block_id": "B1-P01-B01",
+  "title": "Learning",
+  "theme": "Study",
+  "order": 1,
+  "description": "Study and learning words for daily practice.",
+  "level": "B1",
+  "minis": [
+    {
+      "mini_id": "B1-P01-B01-M01",
+      "title": "Learning 1",
+      "level": "B1",
+      "theme": "Study",
+      "grid_size": {
+        "rows": 8,
+        "cols": 9
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 1,
+          "col": 3,
+          "length": 5,
+          "answer": "WRITE",
+          "clue": "To make words with a pen or keyboard.",
+          "example": "She writes a note.",
+          "source": "Oxford 3000",
+          "static_hint": "note",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 4,
+          "length": 4,
+          "answer": "READ",
+          "clue": "To look at words and understand them.",
+          "example": "I read every day.",
+          "source": "Oxford 3000",
+          "static_hint": "study",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 3,
+          "col": 2,
+          "length": 4,
+          "answer": "NOTE",
+          "clue": "A short written message.",
+          "example": "I write a note.",
+          "source": "Oxford 3000",
+          "static_hint": "memo",
+          "synonym_hint": ""
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 1,
+          "length": 4,
+          "answer": "WORD",
+          "clue": "A unit of language with meaning.",
+          "example": "This word is new.",
+          "source": "Oxford 3000",
+          "static_hint": "term",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "across",
+          "clue_text": "To make words with a pen or keyboard.",
+          "static_hint": "note",
+          "length": 5,
+          "answer": "WRITE",
+          "definition": "To make words with a pen or keyboard.",
+          "hint": "note"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "To look at words and understand them.",
+          "static_hint": "study",
+          "length": 4,
+          "answer": "READ",
+          "definition": "To look at words and understand them.",
+          "hint": "study"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "clue_text": "A short written message.",
+          "static_hint": "memo",
+          "length": 4,
+          "answer": "NOTE",
+          "definition": "A short written message.",
+          "hint": "memo"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "clue_text": "A unit of language with meaning.",
+          "static_hint": "term",
+          "length": 4,
+          "answer": "WORD",
+          "definition": "A unit of language with meaning.",
+          "hint": "term"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_across",
+          "row": 1,
+          "col": 3,
+          "direction": "across"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 1,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_down",
+          "row": 3,
+          "col": 2,
+          "direction": "down"
+        },
+        {
+          "clue_key": "4_across",
+          "row": 4,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_across": "WRITE",
+        "2_down": "READ",
+        "3_down": "NOTE",
+        "4_across": "WORD"
+      }
+    },
+    {
+      "mini_id": "B1-P01-B01-M02",
+      "title": "Learning 2",
+      "level": "B1",
+      "theme": "Study",
+      "grid_size": {
+        "rows": 6,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 4,
+          "length": 4,
+          "answer": "PLAN",
+          "clue": "A set of actions to reach a goal.",
+          "example": "We made a plan.",
+          "source": "Oxford 3000",
+          "static_hint": "method",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 2,
+          "col": 1,
+          "length": 4,
+          "answer": "GOAL",
+          "clue": "Something you want to reach.",
+          "example": "Her goal is to pass.",
+          "source": "Oxford 3000",
+          "static_hint": "aim",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 2,
+          "length": 4,
+          "answer": "MIND",
+          "clue": "The part of you that thinks.",
+          "example": "Keep an open mind.",
+          "source": "Oxford 3000",
+          "static_hint": "brain",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "A set of actions to reach a goal.",
+          "static_hint": "method",
+          "length": 4,
+          "answer": "PLAN",
+          "definition": "A set of actions to reach a goal.",
+          "hint": "method"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "clue_text": "Something you want to reach.",
+          "static_hint": "aim",
+          "length": 4,
+          "answer": "GOAL",
+          "definition": "Something you want to reach.",
+          "hint": "aim"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "The part of you that thinks.",
+          "static_hint": "brain",
+          "length": 4,
+          "answer": "MIND",
+          "definition": "The part of you that thinks.",
+          "hint": "brain"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_across",
+          "row": 2,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 4,
+          "col": 2,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "PLAN",
+        "2_across": "GOAL",
+        "3_across": "MIND"
+      }
+    },
+    {
+      "mini_id": "B1-P01-B01-M03",
+      "title": "Learning 3",
+      "level": "B1",
+      "theme": "Study",
+      "grid_size": {
+        "rows": 6,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 2,
+          "length": 4,
+          "answer": "NOTE",
+          "clue": "A short written message.",
+          "example": "I write a note.",
+          "source": "Oxford 3000",
+          "static_hint": "memo",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 2,
+          "col": 1,
+          "length": 4,
+          "answer": "BOOK",
+          "clue": "A set of pages you read.",
+          "example": "I read a book.",
+          "source": "Oxford 3000",
+          "static_hint": "text",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 1,
+          "length": 5,
+          "answer": "LEARN",
+          "clue": "To gain knowledge or a skill.",
+          "example": "I learn new words.",
+          "source": "Oxford 3000",
+          "static_hint": "study",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "A short written message.",
+          "static_hint": "memo",
+          "length": 4,
+          "answer": "NOTE",
+          "definition": "A short written message.",
+          "hint": "memo"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "clue_text": "A set of pages you read.",
+          "static_hint": "text",
+          "length": 4,
+          "answer": "BOOK",
+          "definition": "A set of pages you read.",
+          "hint": "text"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "To gain knowledge or a skill.",
+          "static_hint": "study",
+          "length": 5,
+          "answer": "LEARN",
+          "definition": "To gain knowledge or a skill.",
+          "hint": "study"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 2,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_across",
+          "row": 2,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 4,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "NOTE",
+        "2_across": "BOOK",
+        "3_across": "LEARN"
+      }
+    },
+    {
+      "mini_id": "B1-P01-B01-M04",
+      "title": "Learning 4",
+      "level": "B1",
+      "theme": "Study",
+      "grid_size": {
+        "rows": 6,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 4,
+          "length": 4,
+          "answer": "TEST",
+          "clue": "A short check of what you know.",
+          "example": "We take a test.",
+          "source": "Oxford 3000",
+          "static_hint": "quiz",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 2,
+          "col": 1,
+          "length": 4,
+          "answer": "PAGE",
+          "clue": "One side of a sheet in a book.",
+          "example": "Open page five.",
+          "source": "Oxford 3000",
+          "static_hint": "sheet",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 2,
+          "length": 4,
+          "answer": "NOTE",
+          "clue": "A short written message.",
+          "example": "I write a note.",
+          "source": "Oxford 3000",
+          "static_hint": "memo",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "A short check of what you know.",
+          "static_hint": "quiz",
+          "length": 4,
+          "answer": "TEST",
+          "definition": "A short check of what you know.",
+          "hint": "quiz"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "clue_text": "One side of a sheet in a book.",
+          "static_hint": "sheet",
+          "length": 4,
+          "answer": "PAGE",
+          "definition": "One side of a sheet in a book.",
+          "hint": "sheet"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "A short written message.",
+          "static_hint": "memo",
+          "length": 4,
+          "answer": "NOTE",
+          "definition": "A short written message.",
+          "hint": "memo"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_across",
+          "row": 2,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 4,
+          "col": 2,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "TEST",
+        "2_across": "PAGE",
+        "3_across": "NOTE"
+      }
+    },
+    {
+      "mini_id": "B1-P01-B01-M05",
+      "title": "Learning 5",
+      "level": "B1",
+      "theme": "Study",
+      "grid_size": {
+        "rows": 6,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 3,
+          "length": 4,
+          "answer": "GOAL",
+          "clue": "Something you want to reach.",
+          "example": "Her goal is to pass.",
+          "source": "Oxford 3000",
+          "static_hint": "aim",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 5,
+          "length": 4,
+          "answer": "MIND",
+          "clue": "The part of you that thinks.",
+          "example": "Keep an open mind.",
+          "source": "Oxford 3000",
+          "static_hint": "brain",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 3,
+          "col": 1,
+          "length": 5,
+          "answer": "LEARN",
+          "clue": "To gain knowledge or a skill.",
+          "example": "I learn new words.",
+          "source": "Oxford 3000",
+          "static_hint": "study",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "Something you want to reach.",
+          "static_hint": "aim",
+          "length": 4,
+          "answer": "GOAL",
+          "definition": "Something you want to reach.",
+          "hint": "aim"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "The part of you that thinks.",
+          "static_hint": "brain",
+          "length": 4,
+          "answer": "MIND",
+          "definition": "The part of you that thinks.",
+          "hint": "brain"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "To gain knowledge or a skill.",
+          "static_hint": "study",
+          "length": 5,
+          "answer": "LEARN",
+          "definition": "To gain knowledge or a skill.",
+          "hint": "study"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 3,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 1,
+          "col": 5,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 3,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "GOAL",
+        "2_down": "MIND",
+        "3_across": "LEARN"
+      }
+    },
+    {
+      "mini_id": "B1-P01-B01-M06",
+      "title": "Learning 6",
+      "level": "B1",
+      "theme": "Study",
+      "grid_size": {
+        "rows": 9,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          8,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 5,
+          "length": 4,
+          "answer": "PAGE",
+          "clue": "One side of a sheet in a book.",
+          "example": "Open page five.",
+          "source": "Oxford 3000",
+          "static_hint": "sheet",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 1,
+          "length": 5,
+          "answer": "WRITE",
+          "clue": "To make words with a pen or keyboard.",
+          "example": "She writes a note.",
+          "source": "Oxford 3000",
+          "static_hint": "note",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 4,
+          "col": 1,
+          "length": 4,
+          "answer": "WORD",
+          "clue": "A unit of language with meaning.",
+          "example": "This word is new.",
+          "source": "Oxford 3000",
+          "static_hint": "term",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "One side of a sheet in a book.",
+          "static_hint": "sheet",
+          "length": 4,
+          "answer": "PAGE",
+          "definition": "One side of a sheet in a book.",
+          "hint": "sheet"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "clue_text": "To make words with a pen or keyboard.",
+          "static_hint": "note",
+          "length": 5,
+          "answer": "WRITE",
+          "definition": "To make words with a pen or keyboard.",
+          "hint": "note"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "A unit of language with meaning.",
+          "static_hint": "term",
+          "length": 4,
+          "answer": "WORD",
+          "definition": "A unit of language with meaning.",
+          "hint": "term"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 5,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_across",
+          "row": 4,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 4,
+          "col": 1,
+          "direction": "down"
+        }
+      ],
+      "solutions": {
+        "1_down": "PAGE",
+        "2_across": "WRITE",
+        "2_down": "WORD"
+      }
+    }
+  ]
+}

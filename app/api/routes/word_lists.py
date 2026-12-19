@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, status
@@ -34,9 +35,23 @@ from models import (
     WordList,
     classroom_word_lists,
     student_classrooms,
+    word_list_words,
 )
 
 router = APIRouter()
+
+GLOBAL_MAX_WORDS = 5
+GLOBAL_LIST_TITLE_PATTERN = re.compile(r"\(lista\s+\d+\)(?:\s*#\d+)?\s*$")
+
+
+def is_stale_global_list_puzzle(puzzle: Puzzle) -> bool:
+    """Detecta crucigramas públicos de lista global con más de 5 palabras."""
+    title = (puzzle.title or "").strip()
+    return (
+        puzzle.classroom_id is None
+        and GLOBAL_LIST_TITLE_PATTERN.search(title) is not None
+        and len(puzzle.puzzle_words) > GLOBAL_MAX_WORDS
+    )
 
 
 def _not_found() -> HTTPException:
@@ -64,12 +79,21 @@ def _resolve_words(db: Session, word_ids: list[int]) -> list[Word]:
     return [found[word_id] for word_id in word_ids]
 
 
+def _word_is_shared(db: Session, word: Word) -> bool:
+    """Evita mutar un Word ya usado por listas/puzzles (compartido)."""
+    used_in_list = db.scalar(select(word_list_words.c.word_id).where(word_list_words.c.word_id == word.id).limit(1))
+    if used_in_list is not None:
+        return True
+    used_in_puzzle = db.scalar(select(PuzzleWord.id).where(PuzzleWord.word_id == word.id).limit(1))
+    return used_in_puzzle is not None
+
+
 def _resolve_or_create_words(
     db: Session,
     word_ids: list[int],
     word_inputs: list[WordInput],
 ) -> list[Word]:
-    """Combina palabras del banco con nuevas palabras aportadas por el docente."""
+    """Combina palabras del banco con nuevas palabras; no muta Words compartidos."""
     resolved = _resolve_words(db, word_ids)
     seen_ids = {word.id for word in resolved}
     result = list(resolved)
@@ -90,10 +114,19 @@ def _resolve_or_create_words(
                 theme=payload.theme,
                 definition_en=payload.definition_en,
                 synonym_hint=payload.synonym_hint,
+                example=payload.example,
                 is_power=payload.is_power,
             )
             db.add(word)
             db.flush()
+        elif not _word_is_shared(db, word):
+            # Actualiza solo si no está compartido (evita mutación destructiva no declarada).
+            word.translation = payload.translation
+            word.theme = payload.theme
+            word.definition_en = payload.definition_en
+            word.synonym_hint = payload.synonym_hint
+            word.example = payload.example
+            word.is_power = payload.is_power
         if word.id not in seen_ids:
             seen_ids.add(word.id)
             result.append(word)
@@ -136,6 +169,67 @@ def _unique_puzzle_title(db: Session, word_list: WordList, level: Level) -> str:
         candidate = f"{base}{suffix} #{index}"
         index += 1
     return candidate
+
+
+def _list_title_pattern(word_list_id: int) -> re.Pattern[str]:
+    return re.compile(rf"\(lista\s+{word_list_id}\)(?:\s*#\d+)?\s*$", re.IGNORECASE)
+
+
+def _puzzles_for_word_list(
+    db: Session, word_list: WordList
+) -> list[Puzzle]:
+    """Localiza puzzles ligados a una lista por convención de título + scope."""
+    pattern = _list_title_pattern(word_list.id)
+    query = select(Puzzle).where(Puzzle.classroom_id == word_list.classroom_id)
+    puzzles = db.scalars(query.order_by(Puzzle.id)).all()
+    return [puzzle for puzzle in puzzles if pattern.search((puzzle.title or "").strip())]
+
+
+def _sync_puzzles_for_word_list(db: Session, word_list: WordList) -> None:
+    """Regenera o invalida snapshots puzzle_words cuando cambia la lista."""
+    puzzles = _puzzles_for_word_list(db, word_list)
+    if not puzzles:
+        return
+    try:
+        generated = generate_puzzle(word_list.words)
+    except GridGenerationError:
+        generated = None
+
+    for puzzle in puzzles:
+        # Reemplazo explícito para evitar conflictos de unicidad en la sesión.
+        db.query(PuzzleWord).filter(PuzzleWord.puzzle_id == puzzle.id).delete(
+            synchronize_session=False
+        )
+        puzzle.puzzle_words.clear()
+        db.flush()
+        if generated is None:
+            continue
+        puzzle.theme = generated.theme
+        puzzle.level = generated.level
+        puzzle.rows = generated.rows
+        puzzle.cols = generated.cols
+        for entry in generated.entries:
+            db.add(
+                PuzzleWord(
+                    puzzle_id=puzzle.id,
+                    word_id=entry.word_id,
+                    answer=entry.answer,
+                    clue_text=entry.clue_text,
+                    static_hint=entry.static_hint,
+                    audio_url=None,
+                    number=entry.number,
+                    direction=PuzzleDirection(entry.direction),
+                    row=entry.row,
+                    col=entry.col,
+                )
+            )
+
+
+def _delete_puzzles_for_word_list(db: Session, word_list: WordList) -> int:
+    puzzles = _puzzles_for_word_list(db, word_list)
+    for puzzle in puzzles:
+        db.delete(puzzle)  # cascade elimina puzzle_words (y progreso asociado)
+    return len(puzzles)
 
 
 
@@ -211,6 +305,7 @@ def _to_response(word_list: WordList) -> WordListResponse:
                 theme=word.theme,
                 definition_en=word.definition_en,
                 synonym_hint=word.synonym_hint,
+                example=word.example,
                 is_power=word.is_power,
             )
             for word in words
@@ -276,12 +371,15 @@ def update_word_list(
         word_list.name = payload.name
     if "description" in provided:
         word_list.description = payload.description
-    if "word_ids" in provided or "words" in provided:
+    words_changed = "word_ids" in provided or "words" in provided
+    if words_changed:
         word_list.words = _resolve_or_create_words(
             db,
             payload.word_ids or [],
             payload.words or [],
         )
+        # Hook: evita snapshots stale en puzzles generados desde esta lista.
+        _sync_puzzles_for_word_list(db, word_list)
 
     db.commit()
     db.refresh(word_list)
@@ -310,6 +408,9 @@ def generate_puzzle_from_word_list(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
             detail=str(exc),
         ) from exc
+
+    # Hook: refresca snapshots stale de puzzles previos de la lista (excluye el nuevo).
+    _sync_puzzles_for_word_list(db, word_list)
 
     puzzle = Puzzle(
         title=_unique_puzzle_title(db, word_list, generated.level),

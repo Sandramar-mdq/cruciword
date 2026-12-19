@@ -1,0 +1,1480 @@
+{
+  "block_id": "C1-P01-B03",
+  "title": "Subtle meaning",
+  "theme": "Language",
+  "order": 3,
+  "description": "Words for nuance and interpretation.",
+  "level": "C1",
+  "minis": [
+    {
+      "mini_id": "C1-P01-B03-M01",
+      "title": "Subtle meaning 1",
+      "level": "C1",
+      "theme": "Language",
+      "grid_size": {
+        "rows": 9,
+        "cols": 6
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          8,
+          5
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 4,
+          "length": 4,
+          "answer": "FACE",
+          "clue": "To deal with a difficult situation.",
+          "example": "We face the problem.",
+          "source": "Oxford 3000",
+          "static_hint": "confront",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 1,
+          "length": 4,
+          "answer": "EASE",
+          "clue": "Comfort and lack of difficulty.",
+          "example": "She spoke with ease.",
+          "source": "Oxford 3000",
+          "static_hint": "comfort",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 4,
+          "col": 3,
+          "length": 4,
+          "answer": "SIGN",
+          "clue": "A mark or event that shows something.",
+          "example": "A sign of change.",
+          "source": "Oxford 3000",
+          "static_hint": "indicator",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "To deal with a difficult situation.",
+          "static_hint": "confront",
+          "length": 4,
+          "answer": "FACE",
+          "definition": "To deal with a difficult situation.",
+          "hint": "confront"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "clue_text": "Comfort and lack of difficulty.",
+          "static_hint": "comfort",
+          "length": 4,
+          "answer": "EASE",
+          "definition": "Comfort and lack of difficulty.",
+          "hint": "comfort"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "clue_text": "A mark or event that shows something.",
+          "static_hint": "indicator",
+          "length": 4,
+          "answer": "SIGN",
+          "definition": "A mark or event that shows something.",
+          "hint": "indicator"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_across",
+          "row": 4,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "3_down",
+          "row": 4,
+          "col": 3,
+          "direction": "down"
+        }
+      ],
+      "solutions": {
+        "1_down": "FACE",
+        "2_across": "EASE",
+        "3_down": "SIGN"
+      }
+    },
+    {
+      "mini_id": "C1-P01-B03-M02",
+      "title": "Subtle meaning 2",
+      "level": "C1",
+      "theme": "Language",
+      "grid_size": {
+        "rows": 6,
+        "cols": 6
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 1,
+          "length": 4,
+          "answer": "HINT",
+          "clue": "A small sign or suggestion.",
+          "example": "The hint was enough.",
+          "source": "Oxford 3000",
+          "static_hint": "clue",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 3,
+          "length": 4,
+          "answer": "SIGN",
+          "clue": "A mark or event that shows something.",
+          "example": "A sign of change.",
+          "source": "Oxford 3000",
+          "static_hint": "indicator",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 1,
+          "length": 4,
+          "answer": "TONE",
+          "clue": "The attitude in speech or writing.",
+          "example": "His tone was formal.",
+          "source": "Oxford 3000",
+          "static_hint": "manner",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "A small sign or suggestion.",
+          "static_hint": "clue",
+          "length": 4,
+          "answer": "HINT",
+          "definition": "A small sign or suggestion.",
+          "hint": "clue"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "A mark or event that shows something.",
+          "static_hint": "indicator",
+          "length": 4,
+          "answer": "SIGN",
+          "definition": "A mark or event that shows something.",
+          "hint": "indicator"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "The attitude in speech or writing.",
+          "static_hint": "manner",
+          "length": 4,
+          "answer": "TONE",
+          "definition": "The attitude in speech or writing.",
+          "hint": "manner"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 1,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 1,
+          "col": 3,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 4,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "HINT",
+        "2_down": "SIGN",
+        "3_across": "TONE"
+      }
+    },
+    {
+      "mini_id": "C1-P01-B03-M03",
+      "title": "Subtle meaning 3",
+      "level": "C1",
+      "theme": "Language",
+      "grid_size": {
+        "rows": 6,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 4,
+          "length": 4,
+          "answer": "TONE",
+          "clue": "The attitude in speech or writing.",
+          "example": "His tone was formal.",
+          "source": "Oxford 3000",
+          "static_hint": "manner",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 2,
+          "col": 2,
+          "length": 4,
+          "answer": "MOOD",
+          "clue": "The feeling in a room or text.",
+          "example": "The mood was tense.",
+          "source": "Oxford 3000",
+          "static_hint": "atmosphere",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 1,
+          "length": 4,
+          "answer": "EASE",
+          "clue": "Comfort and lack of difficulty.",
+          "example": "She spoke with ease.",
+          "source": "Oxford 3000",
+          "static_hint": "comfort",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "The attitude in speech or writing.",
+          "static_hint": "manner",
+          "length": 4,
+          "answer": "TONE",
+          "definition": "The attitude in speech or writing.",
+          "hint": "manner"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "clue_text": "The feeling in a room or text.",
+          "static_hint": "atmosphere",
+          "length": 4,
+          "answer": "MOOD",
+          "definition": "The feeling in a room or text.",
+          "hint": "atmosphere"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "Comfort and lack of difficulty.",
+          "static_hint": "comfort",
+          "length": 4,
+          "answer": "EASE",
+          "definition": "Comfort and lack of difficulty.",
+          "hint": "comfort"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_across",
+          "row": 2,
+          "col": 2,
+          "direction": "across"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 4,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "TONE",
+        "2_across": "MOOD",
+        "3_across": "EASE"
+      }
+    },
+    {
+      "mini_id": "C1-P01-B03-M04",
+      "title": "Subtle meaning 4",
+      "level": "C1",
+      "theme": "Language",
+      "grid_size": {
+        "rows": 8,
+        "cols": 6
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          5
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 4,
+          "length": 4,
+          "answer": "CLUE",
+          "clue": "A piece of information that helps answer.",
+          "example": "The clue was useful.",
+          "source": "Oxford 3000",
+          "static_hint": "hint",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 3,
+          "col": 2,
+          "length": 4,
+          "answer": "EASE",
+          "clue": "Comfort and lack of difficulty.",
+          "example": "She spoke with ease.",
+          "source": "Oxford 3000",
+          "static_hint": "comfort",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 1,
+          "length": 4,
+          "answer": "FACE",
+          "clue": "To deal with a difficult situation.",
+          "example": "We face the problem.",
+          "source": "Oxford 3000",
+          "static_hint": "confront",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "A piece of information that helps answer.",
+          "static_hint": "hint",
+          "length": 4,
+          "answer": "CLUE",
+          "definition": "A piece of information that helps answer.",
+          "hint": "hint"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "Comfort and lack of difficulty.",
+          "static_hint": "comfort",
+          "length": 4,
+          "answer": "EASE",
+          "definition": "Comfort and lack of difficulty.",
+          "hint": "comfort"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "To deal with a difficult situation.",
+          "static_hint": "confront",
+          "length": 4,
+          "answer": "FACE",
+          "definition": "To deal with a difficult situation.",
+          "hint": "confront"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 3,
+          "col": 2,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 4,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "CLUE",
+        "2_down": "EASE",
+        "3_across": "FACE"
+      }
+    },
+    {
+      "mini_id": "C1-P01-B03-M05",
+      "title": "Subtle meaning 5",
+      "level": "C1",
+      "theme": "Language",
+      "grid_size": {
+        "rows": 6,
+        "cols": 6
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 1,
+          "length": 4,
+          "answer": "HINT",
+          "clue": "A small sign or suggestion.",
+          "example": "The hint was enough.",
+          "source": "Oxford 3000",
+          "static_hint": "clue",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 4,
+          "length": 4,
+          "answer": "CLUE",
+          "clue": "A piece of information that helps answer.",
+          "example": "The clue was useful.",
+          "source": "Oxford 3000",
+          "static_hint": "hint",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 1,
+          "length": 4,
+          "answer": "TONE",
+          "clue": "The attitude in speech or writing.",
+          "example": "His tone was formal.",
+          "source": "Oxford 3000",
+          "static_hint": "manner",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "A small sign or suggestion.",
+          "static_hint": "clue",
+          "length": 4,
+          "answer": "HINT",
+          "definition": "A small sign or suggestion.",
+          "hint": "clue"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "A piece of information that helps answer.",
+          "static_hint": "hint",
+          "length": 4,
+          "answer": "CLUE",
+          "definition": "A piece of information that helps answer.",
+          "hint": "hint"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "The attitude in speech or writing.",
+          "static_hint": "manner",
+          "length": 4,
+          "answer": "TONE",
+          "definition": "The attitude in speech or writing.",
+          "hint": "manner"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 1,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 1,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 4,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "HINT",
+        "2_down": "CLUE",
+        "3_across": "TONE"
+      }
+    },
+    {
+      "mini_id": "C1-P01-B03-M06",
+      "title": "Subtle meaning 6",
+      "level": "C1",
+      "theme": "Language",
+      "grid_size": {
+        "rows": 6,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 1,
+          "col": 3,
+          "length": 3,
+          "answer": "WIT",
+          "clue": "Clever and quick intelligence.",
+          "example": "Her wit is sharp.",
+          "source": "Oxford 3000",
+          "static_hint": "humour",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 5,
+          "length": 4,
+          "answer": "TONE",
+          "clue": "The attitude in speech or writing.",
+          "example": "His tone was formal.",
+          "source": "Oxford 3000",
+          "static_hint": "manner",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 1,
+          "length": 5,
+          "answer": "GRACE",
+          "clue": "A simple, elegant quality.",
+          "example": "He handled it with grace.",
+          "source": "Oxford 3000",
+          "static_hint": "poise",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "across",
+          "clue_text": "Clever and quick intelligence.",
+          "static_hint": "humour",
+          "length": 3,
+          "answer": "WIT",
+          "definition": "Clever and quick intelligence.",
+          "hint": "humour"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "The attitude in speech or writing.",
+          "static_hint": "manner",
+          "length": 4,
+          "answer": "TONE",
+          "definition": "The attitude in speech or writing.",
+          "hint": "manner"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "A simple, elegant quality.",
+          "static_hint": "poise",
+          "length": 5,
+          "answer": "GRACE",
+          "definition": "A simple, elegant quality.",
+          "hint": "poise"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_across",
+          "row": 1,
+          "col": 3,
+          "direction": "across"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 1,
+          "col": 5,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 4,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_across": "WIT",
+        "2_down": "TONE",
+        "3_across": "GRACE"
+      }
+    }
+  ]
+}

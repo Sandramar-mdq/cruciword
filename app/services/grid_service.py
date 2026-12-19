@@ -3,8 +3,47 @@ from __future__ import annotations
 from collections.abc import Sequence
 from dataclasses import dataclass
 from string import ascii_uppercase
+from typing import Any
 
 from models import Puzzle
+
+
+def _compact_dict(data: dict[str, Any]) -> dict[str, Any]:
+    return {key: value for key, value in data.items() if value not in (None, "", [], {})}
+
+
+def _normalize_text(value: str | None) -> str | None:
+    if value is None:
+        return None
+    cleaned = " ".join(str(value).strip().split())
+    return cleaned or None
+
+
+def _entry_origin(puzzle: Puzzle, word: Any) -> dict[str, Any]:
+    scope = "classroom" if puzzle.classroom_id is not None else "global"
+    classroom = getattr(puzzle, "classroom", None)
+    owner_id = getattr(classroom, "teacher_id", None)
+    if owner_id is None and word is not None:
+        # Sin relación directa puzzle->word_list: inferimos dueño por listas del aula.
+        owner_id = None
+    return _compact_dict(
+        {
+            "scope": scope,
+            "owner_id": owner_id,
+            "classroom_id": puzzle.classroom_id,
+        }
+    )
+
+
+def _entry_lineage(puzzle: Puzzle, puzzle_word: Any) -> dict[str, Any]:
+    return _compact_dict(
+        {
+            "word_id": getattr(puzzle_word, "word_id", None),
+            "puzzle_id": puzzle.id,
+            "puzzle_word_id": getattr(puzzle_word, "id", None),
+            "list_id": None,
+        }
+    )
 
 
 @dataclass(frozen=True)
@@ -18,6 +57,9 @@ class GridEntry:
     row: int
     col: int
     synonym_hint: str | None = None
+    example: str | None = None
+    origin: dict[str, Any] | None = None
+    lineage: dict[str, Any] | None = None
 
 
 def _direction_value(value: object) -> str:
@@ -118,17 +160,30 @@ def build_grid_data(
         direction = _direction_value(entry.direction)
         key = _clue_key(entry.number, direction)
         answer = _answer(entry)
+        definition = _normalize_text(entry.clue_text) or ""
+        hint = _normalize_text(entry.synonym_hint) or _normalize_text(entry.static_hint)
+        example = _normalize_text(entry.example)
         clue: dict[str, object] = {
             "number": entry.number,
             "direction": direction,
-            "clue_text": entry.clue_text,
-            "static_hint": entry.static_hint,
+            # Campos legados (compat): se mantienen, pero el contrato canónico es definition/hint.
+            "clue_text": definition,
+            "static_hint": _normalize_text(entry.static_hint),
             "audio_url": entry.audio_url,
             "length": len(answer),
+            # Contrato unificado.
+            "answer": answer,
+            "definition": definition,
+            "hint": hint,
+            "example": example,
+            "origin": entry.origin or {},
+            "lineage": entry.lineage or {},
         }
         if entry.synonym_hint:
-            clue["synonym_hint"] = entry.synonym_hint
-        clues.append(clue)
+            clue["synonym_hint"] = _normalize_text(entry.synonym_hint)
+        if example:
+            clue["example"] = example
+        clues.append(_compact_dict(clue))
         placements.append(
             {
                 "clue_key": key,
@@ -151,16 +206,20 @@ def build_grid_data(
 def puzzle_grid_data(puzzle: Puzzle) -> dict[str, object]:
     entries = [
         GridEntry(
-            answer=word.answer,
-            clue_text=word.clue_text,
-            static_hint=word.static_hint,
-            audio_url=word.audio_url,
-            number=word.number,
-            direction=_direction_value(word.direction),
-            row=word.row,
-            col=word.col,
-            synonym_hint=word.word.synonym_hint if word.word else None,
+            answer=pw.answer,
+            clue_text=pw.clue_text,
+            static_hint=pw.static_hint,
+            audio_url=pw.audio_url,
+            number=pw.number,
+            direction=_direction_value(pw.direction),
+            row=pw.row,
+            col=pw.col,
+            # Snapshot vivo de Word solo como respaldo de campos no persistidos en PuzzleWord.
+            synonym_hint=getattr(pw.word, "synonym_hint", None) if pw.word else None,
+            example=getattr(pw.word, "example", None) if pw.word else None,
+            origin=_entry_origin(puzzle, pw.word),
+            lineage=_entry_lineage(puzzle, pw),
         )
-        for word in sorted(puzzle.puzzle_words, key=lambda item: item.number)
+        for pw in sorted(puzzle.puzzle_words, key=lambda item: item.number)
     ]
     return build_grid_data(puzzle.rows, puzzle.cols, entries)

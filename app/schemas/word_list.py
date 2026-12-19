@@ -4,7 +4,7 @@ from datetime import datetime
 from string import ascii_uppercase
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import AliasChoices, BaseModel, ConfigDict, Field, field_validator
 
 
 class WordSummary(BaseModel):
@@ -19,18 +19,26 @@ class WordSummary(BaseModel):
     theme: str
     definition_en: str
     synonym_hint: str | None
+    example: str | None = None
     is_power: bool
 
 
 class WordInput(BaseModel):
-    """Palabra nueva que el docente desea sumar a su lista."""
+    """Palabra nueva que el docente desea sumar a su lista (contrato 5 columnas)."""
+
+    model_config = ConfigDict(populate_by_name=True)
 
     word: str = Field(min_length=2, max_length=80)
     translation: str = Field(min_length=1, max_length=160)
     level: Literal["A1", "A2", "B1", "B2", "C1"] = "A1"
     theme: str = Field(min_length=1, max_length=60)
     definition_en: str = Field(min_length=1, max_length=1000)
-    synonym_hint: str | None = Field(default=None, max_length=120)
+    synonym_hint: str | None = Field(
+        default=None,
+        max_length=120,
+        validation_alias=AliasChoices("synonym_hint", "hint"),
+    )
+    example: str | None = Field(default=None, max_length=500)
     is_power: bool = False
 
     @field_validator("word")
@@ -52,6 +60,15 @@ class WordInput(BaseModel):
         if not cleaned:
             raise ValueError("Este campo no puede quedar vacío.")
         return cleaned
+
+    @field_validator("example", "synonym_hint")
+    @classmethod
+    def strip_optional_text(cls, value: str | None) -> str | None:
+        """Normaliza pistas y oraciones opcionales sin exigirlas."""
+        if value is None:
+            return None
+        cleaned = value.strip()
+        return cleaned or None
 
 
 class WordListCreate(BaseModel):

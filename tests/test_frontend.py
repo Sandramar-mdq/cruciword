@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import re
 from pathlib import Path
@@ -137,6 +137,7 @@ def test_manifest_metadata_and_icons(client: TestClient) -> None:
         ("/static/js/feedback.js", "CruciFeedback"),
         ("/static/js/telemetry.js", "CruciTelemetry"),
         ("/static/js/wordContext.js", "CruciWordContext"),
+        ("/static/js/helpPanel.js", "data-help-toggle"),
         ("/static/js/app.js", "serviceWorker"),
         ("/static/sw.js", "CACHE_NAME"),
         ("/static/icons/icon.svg", "<svg"),
@@ -234,7 +235,7 @@ def test_layout_exposes_keyboard_clue_audio_and_auth_controls(
     assert "data-clue-definition=" in html
     assert "data-clue-example=" in html
     assert 'data-clue-synonym="drinking container"' in html
-    assert 'data-clue-audio-text="A small container with a handle that you drink from. drinking container"' in html
+    assert 'data-clue-definition="A small container with a handle that you drink from."' in html
     assert "Sinónimo:" in html
     assert "drinking container" in html
     assert "definición y ayuda en inglés" in html
@@ -323,6 +324,11 @@ def test_words_in_context_are_local_and_light(client: TestClient) -> None:
     assert "CONTEXT_BY_CLUE" in script
     assert "EMOJI_BY_KEYWORD" in script
     assert "renderInitial" in script
+    assert "toggle(false)" in script
+    assert "text(clue.example)" in script
+    assert "text(clue.clue_text) || text(clue.static_hint)" not in script
+    assert "MISSING_EXAMPLE" in script
+    assert "Sin oración de ejemplo para esta palabra." in script
     assert "document.createTextNode" in script
     for phrase in (
         "I drink tea from a cup.",
@@ -337,6 +343,14 @@ def test_words_in_context_are_local_and_light(client: TestClient) -> None:
     assert "<strong>" not in script
     assert "<b>" not in script
     assert "innerHTML" not in script
+
+
+def test_board_forwards_payload_examples_to_context(client: TestClient) -> None:
+    script = client.get("/static/js/board.js").text
+
+    assert "var example = normalizedPart(item.example);" in script
+    assert 'clue.setAttribute("data-clue-example", example);' in script
+    assert "window.CruciWordContext.render(detail);" in script
 
 
 def test_layout_exposes_role_aware_classroom_controls(client: TestClient) -> None:
@@ -406,8 +420,13 @@ def test_check_button_is_central_and_prominent(client: TestClient) -> None:
     assert 'aria-describedby="cw-check-status"' in html
     assert html.index("data-clue-list") < html.index("data-check-bar")
     assert html.index("data-check-bar") < html.index("data-board-grid")
+    assert html.index("data-check-status") < html.index("data-clue-hint")
+    assert html.index("data-clue-hint") < html.index("data-clue-audio")
+    assert html.index("data-clue-audio") < html.index("data-context-toggle")
     assert html.index("data-check-bar") < html.index("data-check-status")
-    assert html.index("data-check-status") < html.index("data-next-mini")
+    assert html.index("data-context-toggle") < html.index("data-next-mini")
+    assert html.index("COMPROBAR MIS RESPUESTAS") < html.index("data-check-status")
+    assert html.index("data-check-status") < html.index("PEDIR PISTA")
     assert "cw-key--check" not in html
     assert ".cw-check-bar {" in css
     assert ".cw-button--check {" in css
@@ -563,6 +582,50 @@ def test_keyboard_supports_touch_and_physical_input(client: TestClient) -> None:
     assert 'document.querySelector("[data-summary-dialog][open]")' in script
 
 
+def test_practice_picker_keeps_levels_only_and_compact_single_row(client: TestClient) -> None:
+    html = client.get("/").text
+    css = client.get("/static/css/themes.css").text
+    script = client.get("/static/js/packSelector.js").text
+
+    assert '<option value="lists">Listas globales</option>' not in html
+    assert "data-list-controls" not in html
+    for level in ("A1", "A2", "B1", "B2", "C1"):
+        assert f'<option value="{level}">{level}</option>' in html
+    for category in (
+        "Primeras palabras",
+        "Hogar y ciudad",
+        "Viaje y memoria",
+        "Logros y retos",
+        "Ideas precisas",
+    ):
+        assert category not in html
+    assert ".cw-demo-filters[data-puzzle-controls]" in css
+    assert "grid-template-columns: auto minmax(0, 0.8fr) auto minmax(0, 1.2fr);" in css
+    assert "white-space: nowrap;" in css
+    assert 'source === "lists"' not in script
+    assert "loadLists" not in script
+    assert "data-list-controls" not in script
+
+
+def test_pack_controls_group_fields_in_three_columns(client: TestClient) -> None:
+    html = client.get("/").text
+    css = client.get("/static/css/themes.css").text
+
+    assert 'class="cw-demo-filters cw-demo-filters--packs" data-pack-controls' in html
+    assert html.count('class="cw-demo-field"') == 3
+    for field_id in ("cw-pack-select", "cw-block-select", "cw-mini-select"):
+        assert f'for="{field_id}"' in html
+        assert f'id="{field_id}"' in html
+    assert ".cw-demo-filters[data-pack-controls] {" in css
+    assert "align-items: end;" in css
+    assert "grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr) minmax(0, 1.25fr);" in css
+    assert ".cw-demo-filters[data-pack-controls] .cw-field-label {" in css
+    assert "white-space: nowrap;" in css
+    assert ".cw-demo-filters[data-pack-controls] [data-pack-status] {" in css
+    assert "grid-column: 1 / -1;" in css
+    assert ".cw-demo-field {" in css
+
+
 def test_pack_selector_loads_blocks_and_minis_on_demand(client: TestClient) -> None:
     script = client.get("/static/js/packSelector.js").text
 
@@ -684,7 +747,7 @@ def test_ambient_sound_control_is_accessible_and_local(client: TestClient) -> No
 def test_service_worker_precaches_new_frontend_modules(client: TestClient) -> None:
     script = client.get("/static/sw.js").text
 
-    assert "cruciword-static-v45" in script
+    assert "cruciword-static-v58" in script
     for path in (
         "storage.js",
         "api.js",
@@ -701,6 +764,7 @@ def test_service_worker_precaches_new_frontend_modules(client: TestClient) -> No
         "postGameSummary.js",
         "grid-engine.js",
         "wordContext.js",
+        "helpPanel.js",
         "board.js",
         "navigation.js",
         "keyboard.js",
@@ -743,7 +807,7 @@ def test_service_worker_is_served_at_root_with_allowed_scope(
     assert script.status_code == 200
     assert script.headers["service-worker-allowed"] == "/"
     assert script.headers["content-type"].startswith("application/javascript")
-    assert "cruciword-static-v45" in script.text
+    assert "cruciword-static-v58" in script.text
     assert '.register("/sw.js", { scope: "/" })' in app
 
 

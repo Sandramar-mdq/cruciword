@@ -1,0 +1,1846 @@
+{
+  "block_id": "A2-P01-B04",
+  "title": "People and school",
+  "theme": "People",
+  "order": 4,
+  "description": "People, family, and school words for daily life.",
+  "level": "A2",
+  "minis": [
+    {
+      "mini_id": "A2-P01-B04-M01",
+      "title": "People and school 1",
+      "level": "A2",
+      "theme": "People",
+      "grid_size": {
+        "rows": 7,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 1,
+          "length": 3,
+          "answer": "PAL",
+          "clue": "A person you like and spend time with.",
+          "example": "My pal helps me.",
+          "source": "Oxford 3000",
+          "static_hint": "close friend",
+          "synonym_hint": "friend"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 2,
+          "col": 1,
+          "length": 4,
+          "answer": "AUNT",
+          "clue": "The sister of your mother or father.",
+          "example": "My aunt lives near us.",
+          "source": "Oxford 3000",
+          "static_hint": "parent's sister",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 2,
+          "col": 4,
+          "length": 4,
+          "answer": "TEAM",
+          "clue": "A group of people who work or play together.",
+          "example": "Our team is ready.",
+          "source": "Oxford 3000",
+          "static_hint": "group together",
+          "synonym_hint": ""
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 5,
+          "col": 2,
+          "length": 4,
+          "answer": "NAME",
+          "clue": "The word used to call a person or thing.",
+          "example": "My name is Ana.",
+          "source": "Oxford 3000",
+          "static_hint": "personal word",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "A person you like and spend time with.",
+          "static_hint": "close friend",
+          "length": 3,
+          "answer": "PAL",
+          "definition": "A person you like and spend time with.",
+          "hint": "friend",
+          "synonym_hint": "friend"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "clue_text": "The sister of your mother or father.",
+          "static_hint": "parent's sister",
+          "length": 4,
+          "answer": "AUNT",
+          "definition": "The sister of your mother or father.",
+          "hint": "parent's sister"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "clue_text": "A group of people who work or play together.",
+          "static_hint": "group together",
+          "length": 4,
+          "answer": "TEAM",
+          "definition": "A group of people who work or play together.",
+          "hint": "group together"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "clue_text": "The word used to call a person or thing.",
+          "static_hint": "personal word",
+          "length": 4,
+          "answer": "NAME",
+          "definition": "The word used to call a person or thing.",
+          "hint": "personal word"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 1,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_across",
+          "row": 2,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "3_down",
+          "row": 2,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "clue_key": "4_across",
+          "row": 5,
+          "col": 2,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "PAL",
+        "2_across": "AUNT",
+        "3_down": "TEAM",
+        "4_across": "NAME"
+      }
+    },
+    {
+      "mini_id": "A2-P01-B04-M02",
+      "title": "People and school 2",
+      "level": "A2",
+      "theme": "People",
+      "grid_size": {
+        "rows": 7,
+        "cols": 9
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          8
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 5,
+          "length": 5,
+          "answer": "SMILE",
+          "clue": "A happy expression on your face.",
+          "example": "She has a big smile.",
+          "source": "Oxford 3000",
+          "static_hint": "happy face look",
+          "synonym_hint": "grin"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 7,
+          "length": 3,
+          "answer": "PAL",
+          "clue": "A person you like and spend time with.",
+          "example": "My pal helps me.",
+          "source": "Oxford 3000",
+          "static_hint": "close friend",
+          "synonym_hint": "friend"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 3,
+          "col": 4,
+          "length": 4,
+          "answer": "GIRL",
+          "clue": "A young female person.",
+          "example": "The girl is reading.",
+          "source": "Oxford 3000",
+          "static_hint": "young female",
+          "synonym_hint": ""
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 5,
+          "col": 1,
+          "length": 5,
+          "answer": "UNCLE",
+          "clue": "The brother of your mother or father.",
+          "example": "My uncle is kind.",
+          "source": "Oxford 3000",
+          "static_hint": "parent's brother",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "A happy expression on your face.",
+          "static_hint": "happy face look",
+          "length": 5,
+          "answer": "SMILE",
+          "definition": "A happy expression on your face.",
+          "hint": "grin",
+          "synonym_hint": "grin"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "A person you like and spend time with.",
+          "static_hint": "close friend",
+          "length": 3,
+          "answer": "PAL",
+          "definition": "A person you like and spend time with.",
+          "hint": "friend",
+          "synonym_hint": "friend"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "A young female person.",
+          "static_hint": "young female",
+          "length": 4,
+          "answer": "GIRL",
+          "definition": "A young female person.",
+          "hint": "young female"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "clue_text": "The brother of your mother or father.",
+          "static_hint": "parent's brother",
+          "length": 5,
+          "answer": "UNCLE",
+          "definition": "The brother of your mother or father.",
+          "hint": "parent's brother"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 5,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 1,
+          "col": 7,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 3,
+          "col": 4,
+          "direction": "across"
+        },
+        {
+          "clue_key": "4_across",
+          "row": 5,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "SMILE",
+        "2_down": "PAL",
+        "3_across": "GIRL",
+        "4_across": "UNCLE"
+      }
+    },
+    {
+      "mini_id": "A2-P01-B04-M03",
+      "title": "People and school 3",
+      "level": "A2",
+      "theme": "People",
+      "grid_size": {
+        "rows": 8,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 4,
+          "length": 5,
+          "answer": "UNCLE",
+          "clue": "The brother of your mother or father.",
+          "example": "My uncle is kind.",
+          "source": "Oxford 3000",
+          "static_hint": "parent's brother",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 3,
+          "col": 2,
+          "length": 4,
+          "answer": "TEAM",
+          "clue": "A group of people who work or play together.",
+          "example": "Our team is ready.",
+          "source": "Oxford 3000",
+          "static_hint": "group together",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 1,
+          "length": 5,
+          "answer": "HELLO",
+          "clue": "A word you say when you meet someone.",
+          "example": "Say hello to your friend.",
+          "source": "Oxford 3000",
+          "static_hint": "greeting word",
+          "synonym_hint": "hi"
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "The brother of your mother or father.",
+          "static_hint": "parent's brother",
+          "length": 5,
+          "answer": "UNCLE",
+          "definition": "The brother of your mother or father.",
+          "hint": "parent's brother"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "A group of people who work or play together.",
+          "static_hint": "group together",
+          "length": 4,
+          "answer": "TEAM",
+          "definition": "A group of people who work or play together.",
+          "hint": "group together"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "A word you say when you meet someone.",
+          "static_hint": "greeting word",
+          "length": 5,
+          "answer": "HELLO",
+          "definition": "A word you say when you meet someone.",
+          "hint": "hi",
+          "synonym_hint": "hi"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 3,
+          "col": 2,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 4,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "UNCLE",
+        "2_down": "TEAM",
+        "3_across": "HELLO"
+      }
+    },
+    {
+      "mini_id": "A2-P01-B04-M04",
+      "title": "People and school 4",
+      "level": "A2",
+      "theme": "People",
+      "grid_size": {
+        "rows": 6,
+        "cols": 8
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 3,
+          "length": 4,
+          "answer": "NAME",
+          "clue": "The word used to call a person or thing.",
+          "example": "My name is Ana.",
+          "source": "Oxford 3000",
+          "static_hint": "personal word",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 2,
+          "col": 1,
+          "length": 4,
+          "answer": "TEAM",
+          "clue": "A group of people who work or play together.",
+          "example": "Our team is ready.",
+          "source": "Oxford 3000",
+          "static_hint": "group together",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 2,
+          "length": 5,
+          "answer": "HELLO",
+          "clue": "A word you say when you meet someone.",
+          "example": "Say hello to your friend.",
+          "source": "Oxford 3000",
+          "static_hint": "greeting word",
+          "synonym_hint": "hi"
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "The word used to call a person or thing.",
+          "static_hint": "personal word",
+          "length": 4,
+          "answer": "NAME",
+          "definition": "The word used to call a person or thing.",
+          "hint": "personal word"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "clue_text": "A group of people who work or play together.",
+          "static_hint": "group together",
+          "length": 4,
+          "answer": "TEAM",
+          "definition": "A group of people who work or play together.",
+          "hint": "group together"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "A word you say when you meet someone.",
+          "static_hint": "greeting word",
+          "length": 5,
+          "answer": "HELLO",
+          "definition": "A word you say when you meet someone.",
+          "hint": "hi",
+          "synonym_hint": "hi"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 3,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_across",
+          "row": 2,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 4,
+          "col": 2,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "NAME",
+        "2_across": "TEAM",
+        "3_across": "HELLO"
+      }
+    },
+    {
+      "mini_id": "A2-P01-B04-M05",
+      "title": "People and school 5",
+      "level": "A2",
+      "theme": "People",
+      "grid_size": {
+        "rows": 10,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          9,
+          5
+        ],
+        [
+          9,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 2,
+          "length": 4,
+          "answer": "GIRL",
+          "clue": "A young female person.",
+          "example": "The girl is reading.",
+          "source": "Oxford 3000",
+          "static_hint": "young female",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 1,
+          "length": 5,
+          "answer": "CLASS",
+          "clue": "A group of students who learn together.",
+          "example": "Our class is small.",
+          "source": "Oxford 3000",
+          "static_hint": "student group",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 4,
+          "col": 4,
+          "length": 5,
+          "answer": "SMILE",
+          "clue": "A happy expression on your face.",
+          "example": "She has a big smile.",
+          "source": "Oxford 3000",
+          "static_hint": "happy face look",
+          "synonym_hint": "grin"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 7,
+          "col": 1,
+          "length": 5,
+          "answer": "CHILD",
+          "clue": "A young person.",
+          "example": "The child is happy.",
+          "source": "Oxford 3000",
+          "static_hint": "young person",
+          "synonym_hint": "kid"
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "A young female person.",
+          "static_hint": "young female",
+          "length": 4,
+          "answer": "GIRL",
+          "definition": "A young female person.",
+          "hint": "young female"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "clue_text": "A group of students who learn together.",
+          "static_hint": "student group",
+          "length": 5,
+          "answer": "CLASS",
+          "definition": "A group of students who learn together.",
+          "hint": "student group"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "clue_text": "A happy expression on your face.",
+          "static_hint": "happy face look",
+          "length": 5,
+          "answer": "SMILE",
+          "definition": "A happy expression on your face.",
+          "hint": "grin",
+          "synonym_hint": "grin"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "clue_text": "A young person.",
+          "static_hint": "young person",
+          "length": 5,
+          "answer": "CHILD",
+          "definition": "A young person.",
+          "hint": "kid",
+          "synonym_hint": "kid"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 2,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_across",
+          "row": 4,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "3_down",
+          "row": 4,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "clue_key": "4_across",
+          "row": 7,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "GIRL",
+        "2_across": "CLASS",
+        "3_down": "SMILE",
+        "4_across": "CHILD"
+      }
+    },
+    {
+      "mini_id": "A2-P01-B04-M06",
+      "title": "People and school 6",
+      "level": "A2",
+      "theme": "People",
+      "grid_size": {
+        "rows": 8,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 2,
+          "length": 5,
+          "answer": "UNCLE",
+          "clue": "The brother of your mother or father.",
+          "example": "My uncle is kind.",
+          "source": "Oxford 3000",
+          "static_hint": "parent's brother",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 2,
+          "col": 4,
+          "length": 5,
+          "answer": "SMILE",
+          "clue": "A happy expression on your face.",
+          "example": "She has a big smile.",
+          "source": "Oxford 3000",
+          "static_hint": "happy face look",
+          "synonym_hint": "grin"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 5,
+          "col": 1,
+          "length": 5,
+          "answer": "HELLO",
+          "clue": "A word you say when you meet someone.",
+          "example": "Say hello to your friend.",
+          "source": "Oxford 3000",
+          "static_hint": "greeting word",
+          "synonym_hint": "hi"
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "The brother of your mother or father.",
+          "static_hint": "parent's brother",
+          "length": 5,
+          "answer": "UNCLE",
+          "definition": "The brother of your mother or father.",
+          "hint": "parent's brother"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "A happy expression on your face.",
+          "static_hint": "happy face look",
+          "length": 5,
+          "answer": "SMILE",
+          "definition": "A happy expression on your face.",
+          "hint": "grin",
+          "synonym_hint": "grin"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "A word you say when you meet someone.",
+          "static_hint": "greeting word",
+          "length": 5,
+          "answer": "HELLO",
+          "definition": "A word you say when you meet someone.",
+          "hint": "hi",
+          "synonym_hint": "hi"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 2,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 2,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 5,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "UNCLE",
+        "2_down": "SMILE",
+        "3_across": "HELLO"
+      }
+    }
+  ]
+}

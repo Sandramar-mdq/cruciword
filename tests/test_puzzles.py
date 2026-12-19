@@ -2,8 +2,9 @@ from __future__ import annotations
 
 from fastapi.testclient import TestClient
 from sqlalchemy import select
-from sqlalchemy.orm import Session, sessionmaker
+from sqlalchemy.orm import Session, selectinload, sessionmaker
 
+from app.db.seed import seed
 from models import Level, Puzzle, PuzzleDirection, PuzzleWord, UserProgress, Word
 
 
@@ -39,14 +40,16 @@ def _seed_puzzle(
     level: Level = Level.A1,
     classroom_id: int | None = None,
     words: list[PuzzleWord] | None = None,
+    rows: int = 5,
+    cols: int = 5,
 ) -> int:
     with session_factory() as db:
         puzzle = Puzzle(
             title=title,
             theme="Día Soleado",
             level=level,
-            rows=5,
-            cols=5,
+            rows=rows,
+            cols=cols,
             classroom_id=classroom_id,
             puzzle_words=words or _puzzle_words(),
         )
@@ -157,6 +160,76 @@ def test_puzzle_detail_exposes_linked_synonym_without_answer(
     assert body["clues"][0]["synonym_hint"] == "red fruit"
     assert all("answer" not in clue for clue in body["clues"])
     assert "solutions" not in body
+
+
+def test_puzzle_detail_exposes_linked_example(
+    test_env: tuple[TestClient, sessionmaker[Session]],
+) -> None:
+    client, session_factory = test_env
+    word = Word(
+        word="CONFIDENT",
+        translation="seguro de sí",
+        level=Level.B2,
+        theme="Work",
+        definition_en="Feeling sure about something.",
+        synonym_hint="sure",
+        example="She feels confident about the exam.",
+    )
+    puzzle_id = _seed_puzzle(
+        session_factory,
+        title="Confianza",
+        level=Level.B2,
+        rows=10,
+        cols=10,
+        words=[
+            PuzzleWord(
+                word=word,
+                answer="CONFIDENT",
+                clue_text="Feeling sure about something.",
+                static_hint="sure",
+                audio_url=None,
+                number=1,
+                direction=PuzzleDirection.ACROSS,
+                row=0,
+                col=0,
+            )
+        ],
+    )
+
+    response = client.get(f"/api/puzzles/{puzzle_id}")
+    body = response.json()
+
+    assert response.status_code == 200
+    assert body["clues"][0]["example"] == "She feels confident about the exam."
+    assert all("answer" not in clue for clue in body["clues"])
+
+
+def test_seeded_b2_puzzle_payload_includes_examples(
+    test_env: tuple[TestClient, sessionmaker[Session]],
+) -> None:
+    client, session_factory = test_env
+    with session_factory() as db:
+        seed(db)
+
+    summaries = client.get("/api/puzzles").json()
+    target = next(
+        item for item in summaries if item["title"] == "Oportunidades y confianza"
+    )
+    response = client.get(f"/api/puzzles/{target['id']}")
+    body = response.json()
+
+    assert response.status_code == 200
+    assert len(body["clues"]) == 3
+    assert all(clue["example"] and clue["example"].strip() for clue in body["clues"])
+
+    with session_factory() as db:
+        puzzle = db.scalar(
+            select(Puzzle)
+            .options(selectinload(Puzzle.puzzle_words))
+            .where(Puzzle.id == target["id"])
+        )
+        assert puzzle is not None
+        assert all(item.word_id is not None for item in puzzle.puzzle_words)
 
 
 def test_puzzle_detail_missing_returns_404(

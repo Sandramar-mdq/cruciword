@@ -1,0 +1,45 @@
+{
+  "pack_id": "B1-P01",
+  "level": "B1",
+  "title": "B1 Starter Pack 1",
+  "version": 1,
+  "seed": 2026,
+  "blocks": [
+    {
+      "block_id": "B1-P01-B01",
+      "title": "Learning",
+      "theme": "Study",
+      "order": 1,
+      "description": "Study and learning words for daily practice.",
+      "file": "block_01_learning.json",
+      "mini_count": 6
+    },
+    {
+      "block_id": "B1-P01-B02",
+      "title": "Travel",
+      "theme": "Places",
+      "order": 2,
+      "description": "Places and simple words for travel.",
+      "file": "block_02_travel.json",
+      "mini_count": 6
+    },
+    {
+      "block_id": "B1-P01-B03",
+      "title": "Work",
+      "theme": "Jobs",
+      "order": 3,
+      "description": "Work and workplace words.",
+      "file": "block_03_work.json",
+      "mini_count": 6
+    },
+    {
+      "block_id": "B1-P01-B04",
+      "title": "Health",
+      "theme": "Life",
+      "order": 4,
+      "description": "Health and everyday wellbeing words.",
+      "file": "block_04_health.json",
+      "mini_count": 6
+    }
+  ]
+}

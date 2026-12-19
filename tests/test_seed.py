@@ -3,9 +3,9 @@ from __future__ import annotations
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload, sessionmaker
 
-from app.db.seed import SEED_PUZZLES, SEED_WORDS, seed
+from app.db.seed import SEED_LIBRARY, SEED_PUZZLES, seed
 from app.services.grid_service import GridEntry, validate_grid_data
-from models import Level, Puzzle, PuzzleWord, Word
+from models import Level, Puzzle, PuzzleDirection, PuzzleWord, Word
 
 
 def test_seed_loads_words_and_puzzles_for_all_levels(
@@ -16,8 +16,9 @@ def test_seed_loads_words_and_puzzles_for_all_levels(
     with session_factory() as db:
         result = seed(db)
 
-    assert result.words_added == 28
-    assert result.puzzles_added == 5
+    assert result.words_added == len(SEED_LIBRARY)
+    assert result.puzzles_added == len(SEED_PUZZLES)
+
 
     with session_factory() as db:
         words = db.scalars(select(Word)).all()
@@ -26,9 +27,10 @@ def test_seed_loads_words_and_puzzles_for_all_levels(
         ).all()
         puzzle_words = db.scalars(select(PuzzleWord)).all()
 
-    assert len(words) == len(SEED_WORDS) == 28
-    assert len(puzzles) == len(SEED_PUZZLES) == 5
-    assert len(puzzle_words) == 20
+    assert len(words) == len(SEED_LIBRARY)
+    assert len(puzzles) == len(SEED_PUZZLES)
+    assert len(puzzle_words) == 43
+
     assert {getattr(word.level, "value", word.level) for word in words} == {
         level.value for level in Level
     }
@@ -37,6 +39,8 @@ def test_seed_loads_words_and_puzzles_for_all_levels(
     }
     assert all(word.synonym_hint for word in words)
     assert all(word.definition_en for word in words)
+    assert all(word.example for word in words)
+
     assert {puzzle.title for puzzle in puzzles} == {spec.title for spec in SEED_PUZZLES}
     assert all(puzzle.rows > 0 and puzzle.cols > 0 for puzzle in puzzles)
     assert all(puzzle.puzzle_words for puzzle in puzzles)
@@ -63,17 +67,65 @@ def test_seed_is_idempotent(
     assert first.words_skipped == 0
     assert first.puzzles_skipped == 0
     assert second.words_added == 0
-    assert second.words_skipped == 28
+    assert second.words_skipped == len(SEED_LIBRARY)
     assert second.puzzles_added == 0
-    assert second.puzzles_skipped == 5
+    assert second.puzzles_skipped == len(SEED_PUZZLES)
 
     with session_factory() as db:
-        assert len(db.scalars(select(Word)).all()) == 28
-        assert len(db.scalars(select(Puzzle)).all()) == 5
+        assert len(db.scalars(select(Word)).all()) == len(SEED_LIBRARY)
+        assert len(db.scalars(select(Puzzle)).all()) == len(SEED_PUZZLES)
+
+
+
+def test_seed_repairs_missing_word_links_in_existing_puzzles(
+    test_env: tuple[object, sessionmaker[Session]],
+) -> None:
+    _, session_factory = test_env
+
+    with session_factory() as db:
+        puzzle = Puzzle(
+            title="Oportunidades y confianza",
+            theme="Work",
+            level=Level.B2,
+            rows=5,
+            cols=5,
+        )
+        db.add(puzzle)
+        db.flush()
+        db.add(
+            PuzzleWord(
+                puzzle_id=puzzle.id,
+                answer="CONFIDENT",
+                clue_text="Feeling sure about something.",
+                static_hint="sure",
+                audio_url=None,
+                number=1,
+                direction=PuzzleDirection.ACROSS,
+                row=0,
+                col=0,
+            )
+        )
+        db.commit()
+
+    with session_factory() as db:
+        result = seed(db)
+
+    assert result.words_linked == 1
+
+    with session_factory() as db:
+        stored = db.scalar(
+            select(PuzzleWord).where(PuzzleWord.answer == "CONFIDENT")
+        )
+        assert stored is not None
+        assert stored.word_id is not None
+        assert stored.word is not None
+        assert stored.word.example == "She feels confident about the exam."
 
 
 def test_seed_puzzle_grids_are_coherent_and_linked_to_words() -> None:
-    lexical_bank = {(word.word, word.level) for word in SEED_WORDS}
+
+    lexical_bank = {(word.word, word.level) for word in SEED_LIBRARY}
+
 
     for spec in SEED_PUZZLES:
         ordered = sorted(spec.words, key=lambda word: (word.row, word.col))

@@ -78,6 +78,7 @@ def test_expected_columns() -> None:
             "theme",
             "definition_en",
             "synonym_hint",
+            "example",
             "is_power",
             "sponsored_by",
         },

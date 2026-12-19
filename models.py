@@ -254,6 +254,7 @@ class Word(Base):
     theme: Mapped[str] = mapped_column(String(60), index=True, nullable=False)
     definition_en: Mapped[str] = mapped_column(Text, nullable=False)
     synonym_hint: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    example: Mapped[str | None] = mapped_column(String(500), nullable=True)
     is_power: Mapped[bool] = mapped_column(
         Boolean,
         default=False,
@@ -581,3 +582,30 @@ class AuthTelemetryEvent(Base):
     )
 
     user: Mapped[User] = relationship()
+
+
+class TeacherEnablementCode(Base):
+    __tablename__ = "teacher_enablement_codes"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    code: Mapped[str] = mapped_column(String(32), unique=True, index=True, nullable=False)
+    created_by_admin_id: Mapped[int] = mapped_column(
+        Integer,
+        ForeignKey("users.id", ondelete="CASCADE"),
+        index=True,
+        nullable=False,
+    )
+    redeemed_by_user_id: Mapped[int | None] = mapped_column(
+        Integer,
+        ForeignKey("users.id", ondelete="SET NULL"),
+        index=True,
+        nullable=True,
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+    redeemed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+    created_by_admin: Mapped[User] = relationship(foreign_keys=[created_by_admin_id])
+    redeemed_by_user: Mapped[User | None] = relationship(foreign_keys=[redeemed_by_user_id])

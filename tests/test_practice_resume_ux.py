@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import json
 import re
@@ -224,16 +224,39 @@ def test_portada_keeps_account_first_and_single_entry_action(
     assert "The children were happy at the party." in html
 
 
-def test_tablero_places_context_after_keyboard_and_audio_help_after_button(
+def test_tablero_groups_hints_with_check_and_keeps_context_near_board(
     test_env: tuple[TestClient, object],
 ) -> None:
     html = _client(test_env).get("/").text
 
+    assert html.index("data-check-bar") < html.index("data-check-status")
+    assert html.index("data-check-status") < html.index("data-clue-hint")
+    assert html.index("data-clue-hint") < html.index("data-clue-audio")
+    assert html.index("data-clue-audio") < html.index("data-context-toggle")
+    assert html.index("data-context-toggle") < html.index("data-board-grid")
     assert html.index("ESCUCHAR PISTA") < html.index("data-audio-help")
-    assert html.index("data-audio-help") < html.index("data-clue-list")
-    assert html.index("cw-keyboard") < html.index("data-context-toggle")
-    assert html.index("data-context-toggle") < html.index("data-context-panel")
+    assert html.index("data-board-grid") < html.index("data-context-panel")
+    assert html.index("data-context-panel") < html.index("cw-keyboard")
     assert re.search(r"data-context-panel[^>]*\bhidden\b", html)
+    assert html.index("data-board-grid") < html.index("data-help-toggle")
+    assert html.index("data-help-toggle") < html.index("data-help-panel")
+    assert html.index("data-help-panel") < html.index('id="pista-ejemplo"')
+    assert re.search(r"data-help-panel[^>]*\bhidden\b", html)
+
+
+def test_global_list_resume_guards_against_stale_multiword_puzzle(
+    test_env: tuple[TestClient, object],
+) -> None:
+    client = _client(test_env)
+    practice = client.get("/static/js/practiceState.js").text
+    board = client.get("/static/js/board.js").text
+
+    assert "GLOBAL_LIST_MAX_WORDS = 5" in practice
+    assert "isStaleGlobalDetail" in practice
+    assert "globalListIdFromDetail" in practice
+    assert "isStaleGlobalDetail" in board
+    assert "recoverStaleGlobalDetail" in board
+    assert "generateGlobalListPuzzle" in board
 
 
 def test_practice_state_and_new_api_contract_are_offline_first(
@@ -267,4 +290,4 @@ def test_practice_state_and_new_api_contract_are_offline_first(
     assert "migrateLegacyPractice" in storage
     assert "cruciword:practice:user:" in storage or "scopeSuffix" in storage
     assert "practiceState.js" in worker
-    assert "cruciword-static-v44" in worker
+    assert "cruciword-static-v56" in worker

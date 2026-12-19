@@ -1,0 +1,45 @@
+{
+  "pack_id": "A2-P01",
+  "level": "A2",
+  "title": "A2 Starter Pack 1",
+  "version": 1,
+  "seed": 2026,
+  "blocks": [
+    {
+      "block_id": "A2-P01-B01",
+      "title": "Home and rooms",
+      "theme": "Home",
+      "order": 1,
+      "description": "Common words for home, rooms, and furniture.",
+      "file": "block_01_home_and_rooms.json",
+      "mini_count": 6
+    },
+    {
+      "block_id": "A2-P01-B02",
+      "title": "City and travel",
+      "theme": "City",
+      "order": 2,
+      "description": "Places and transport words for getting around.",
+      "file": "block_02_city_and_travel.json",
+      "mini_count": 6
+    },
+    {
+      "block_id": "A2-P01-B03",
+      "title": "Food and meals",
+      "theme": "Food",
+      "order": 3,
+      "description": "Useful food and drink words for everyday meals.",
+      "file": "block_03_food_and_meals.json",
+      "mini_count": 6
+    },
+    {
+      "block_id": "A2-P01-B04",
+      "title": "People and school",
+      "theme": "People",
+      "order": 4,
+      "description": "People, family, and school words for daily life.",
+      "file": "block_04_people_and_school.json",
+      "mini_count": 6
+    }
+  ]
+}

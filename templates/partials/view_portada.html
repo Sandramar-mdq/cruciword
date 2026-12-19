@@ -38,28 +38,34 @@
         </select>
       </div>
 
-      <div class="cw-demo-filters" data-pack-controls hidden>
-        <label class="cw-field-label" for="cw-pack-select">Pack</label>
-        <select id="cw-pack-select" data-pack-select></select>
-        <label class="cw-field-label" for="cw-block-select">Bloque</label>
-        <select id="cw-block-select" data-block-select></select>
-        <label class="cw-field-label" for="cw-mini-select">Minicrucigrama</label>
-        <select id="cw-mini-select" data-mini-select></select>
+      <div class="cw-demo-filters cw-demo-filters--packs" data-pack-controls hidden>
+        <div class="cw-demo-field">
+          <label class="cw-field-label" for="cw-pack-select">Pack</label>
+          <select id="cw-pack-select" data-pack-select></select>
+        </div>
+        <div class="cw-demo-field">
+          <label class="cw-field-label" for="cw-block-select">Bloque</label>
+          <select id="cw-block-select" data-block-select></select>
+        </div>
+        <div class="cw-demo-field">
+          <label class="cw-field-label" for="cw-mini-select">Minicrucigrama</label>
+          <select id="cw-mini-select" data-mini-select></select>
+        </div>
         <p class="cw-feedback" data-pack-status role="status" aria-live="polite"></p>
       </div>
 
-      <div class="cw-demo-filters" data-puzzle-controls>
+      <div class="cw-demo-filters cw-demo-filters--puzzle" data-puzzle-controls>
         <label class="cw-field-label" for="cw-level-select">Nivel</label>
         <select id="cw-level-select" data-level-select>
-          <option value="A1">A1 · Primeras palabras</option>
-          <option value="A2">A2 · Hogar y ciudad</option>
-          <option value="B1">B1 · Viaje y memoria</option>
-          <option value="B2">B2 · Logros y retos</option>
-          <option value="C1">C1 · Ideas precisas</option>
+          <option value="A1">A1</option>
+          <option value="A2">A2</option>
+          <option value="B1">B1</option>
+          <option value="B2">B2</option>
+          <option value="C1">C1</option>
         </select>
         <label class="cw-field-label" for="cw-puzzle-select">Crucigrama</label>
         <select id="cw-puzzle-select" data-puzzle-select>
-          <option value="1">Primeras palabras · A1</option>
+          <option value="1">A1</option>
         </select>
       </div>
 

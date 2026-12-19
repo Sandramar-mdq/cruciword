@@ -15,38 +15,7 @@
       {{ arrow("left") }}
       VOLVER A PORTADA
     </button>
-    <div class="cw-demo-tools">
-      <button
-        type="button"
-        class="cw-button cw-hint-button"
-        data-clue-hint
-        aria-controls="cw-clue-hint"
-        aria-expanded="false"
-        aria-label="Pedir una pista adicional"
-      >
-        PEDIR PISTA
-      </button>
-      <button
-        type="button"
-        class="cw-button cw-audio-button"
-        data-clue-audio
-        aria-pressed="false"
-        aria-label="Escuchar la definición y la ayuda en voz alta"
-      >
-        ESCUCHAR PISTA
-      </button>
-    </div>
   </div>
-
-  {% include "partials/audio_help.html" %}
-
-  <p
-    class="cw-audio-status"
-    data-audio-status
-    role="status"
-    aria-live="polite"
-    hidden
-  ></p>
 
   <div class="cw-card cw-card--comic cw-demo">
     <div class="cw-demo-head">
@@ -85,6 +54,37 @@
       <p id="cw-check-status" class="cw-feedback" data-check-status role="status" aria-live="polite">
         Escribe y pulsa ✓ cuando quieras ver tu avance.
       </p>
+      <div class="cw-demo-tools cw-check-bar__tools">
+        <button
+          type="button"
+          class="cw-button cw-hint-button"
+          data-clue-hint
+          aria-controls="cw-clue-hint"
+          aria-expanded="false"
+          aria-label="Pedir una pista adicional"
+        >
+          PEDIR PISTA
+        </button>
+        <button
+          type="button"
+          class="cw-button cw-audio-button"
+          data-clue-audio
+          aria-pressed="false"
+          aria-label="Escuchar la definición y la ayuda en voz alta"
+        >
+          ESCUCHAR PISTA
+        </button>
+        <button
+          type="button"
+          class="cw-button cw-button--secondary"
+          data-context-toggle
+          aria-expanded="false"
+          aria-controls="cw-context-panel"
+        >
+          PALABRAS EN CONTEXTO
+          {{ chevron() }}
+        </button>
+      </div>
       <button
         type="button"
         class="cw-button cw-button--secondary cw-check-next"
@@ -95,6 +95,16 @@
         {{ arrow("right") }}
       </button>
     </div>
+
+    {% include "partials/audio_help.html" %}
+
+    <p
+      class="cw-audio-status"
+      data-audio-status
+      role="status"
+      aria-live="polite"
+      hidden
+    ></p>
 
     <div class="cw-board-panel">
       <div class="cw-board-panel__clue">
@@ -142,46 +152,6 @@
       </div>
     </div>
 
-    <div class="cw-example-clue" id="pista-ejemplo">
-      <h3 class="cw-subtitle">Así se ve una pista</h3>
-      <div class="cw-speech">
-        <span class="cw-kicker">Pista 1 · definición</span>
-        <p><strong>HAPPY</strong> — feeling pleased or glad.</p>
-        <p class="cw-clue-example">
-          <strong>Ejemplo:</strong> The children were happy at the party.
-        </p>
-      </div>
-      <div class="cw-grid" aria-hidden="true">
-        <div class="cw-cell cw-cell--active">H</div>
-        <div class="cw-cell">A</div>
-        <div class="cw-cell">P</div>
-        <div class="cw-cell">P</div>
-        <div class="cw-cell">Y</div>
-      </div>
-    </div>
-
-    <p id="cw-keyboard-status" class="cw-feedback" role="status" aria-live="polite">
-      Toca una celda y escribe con el teclado QWERTY o con tu teclado físico. ⇄ cambia la dirección y ✓ comprueba sin prisa.
-    </p>
-    <p id="cw-score-status" class="cw-status" data-score-status>
-      Tu mejor marca: 0 de {{ preview_grid.clues|length }} palabras.
-    </p>
-
-    {% include "partials/virtual_keyboard.html" %}
-
-    <div class="cw-context-control">
-      <button
-        type="button"
-        class="cw-button cw-button--secondary"
-        data-context-toggle
-        aria-expanded="false"
-        aria-controls="cw-context-panel"
-      >
-        PALABRAS EN CONTEXTO
-        {{ chevron() }}
-      </button>
-    </div>
-
     <section
       class="cw-card cw-context"
       id="cw-context-panel"
@@ -198,9 +168,68 @@
       ></ul>
     </section>
 
+    <p id="cw-keyboard-status" class="cw-feedback" role="status" aria-live="polite">
+      Toca una celda y escribe con el teclado QWERTY o con tu teclado físico. ⇄ cambia la dirección y ✓ comprueba sin prisa.
+    </p>
+    <p id="cw-score-status" class="cw-status" data-score-status>
+      Tu mejor marca: 0 de {{ preview_grid.clues|length }} palabras.
+    </p>
+
+    {% include "partials/virtual_keyboard.html" %}
+
     <div class="cw-demo-actions">
       <button type="button" class="cw-button" data-save-progress>GUARDAR MI PROGRESO</button>
       <p id="cw-sync-status" class="cw-feedback" role="status" aria-live="polite"></p>
     </div>
+  </div>
+
+  <div class="cw-help" data-help>
+    <button
+      type="button"
+      class="cw-button cw-button--secondary cw-help__toggle"
+      data-help-toggle
+      aria-controls="cw-help-panel"
+      aria-expanded="false"
+    >
+      AYUDA
+    </button>
+    <section
+      class="cw-card cw-help__panel"
+      id="cw-help-panel"
+      data-help-panel
+      role="dialog"
+      aria-modal="false"
+      aria-labelledby="cw-help-title"
+      hidden
+    >
+      <div class="cw-help__head">
+        <h2 class="cw-subtitle" id="cw-help-title">AYUDA</h2>
+        <button
+          type="button"
+          class="cw-button cw-button--secondary"
+          data-help-close
+          aria-label="Cerrar ayuda"
+        >
+          CERRAR
+        </button>
+      </div>
+      <div class="cw-example-clue" id="pista-ejemplo">
+        <h3 class="cw-subtitle">Así se ve una pista</h3>
+        <div class="cw-speech">
+          <span class="cw-kicker">Pista 1 · definición</span>
+          <p><strong>HAPPY</strong> — feeling pleased or glad.</p>
+          <p class="cw-clue-example">
+            <strong>Ejemplo:</strong> The children were happy at the party.
+          </p>
+        </div>
+        <div class="cw-grid" aria-hidden="true">
+          <div class="cw-cell cw-cell--active">H</div>
+          <div class="cw-cell">A</div>
+          <div class="cw-cell">P</div>
+          <div class="cw-cell">P</div>
+          <div class="cw-cell">Y</div>
+        </div>
+      </div>
+    </section>
   </div>
 </section>

@@ -1,0 +1,1742 @@
+{
+  "block_id": "A2-P01-B02",
+  "title": "City and travel",
+  "theme": "City",
+  "order": 2,
+  "description": "Places and transport words for getting around.",
+  "level": "A2",
+  "minis": [
+    {
+      "mini_id": "A2-P01-B02-M01",
+      "title": "City and travel 1",
+      "level": "A2",
+      "theme": "City",
+      "grid_size": {
+        "rows": 7,
+        "cols": 6
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 1,
+          "length": 4,
+          "answer": "PARK",
+          "clue": "A public place with grass and trees.",
+          "example": "We play in the park.",
+          "source": "Oxford 3000",
+          "static_hint": "green public place",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 2,
+          "col": 3,
+          "length": 4,
+          "answer": "BANK",
+          "clue": "A place where people keep money.",
+          "example": "She works at a bank.",
+          "source": "Oxford 3000",
+          "static_hint": "money place",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 3,
+          "col": 1,
+          "length": 4,
+          "answer": "ROAD",
+          "clue": "A way for cars, buses, and bikes to travel.",
+          "example": "The road is long.",
+          "source": "Oxford 3000",
+          "static_hint": "travel way",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "A public place with grass and trees.",
+          "static_hint": "green public place",
+          "length": 4,
+          "answer": "PARK",
+          "definition": "A public place with grass and trees.",
+          "hint": "green public place"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "A place where people keep money.",
+          "static_hint": "money place",
+          "length": 4,
+          "answer": "BANK",
+          "definition": "A place where people keep money.",
+          "hint": "money place"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "A way for cars, buses, and bikes to travel.",
+          "static_hint": "travel way",
+          "length": 4,
+          "answer": "ROAD",
+          "definition": "A way for cars, buses, and bikes to travel.",
+          "hint": "travel way"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 1,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 2,
+          "col": 3,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 3,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "PARK",
+        "2_down": "BANK",
+        "3_across": "ROAD"
+      }
+    },
+    {
+      "mini_id": "A2-P01-B02-M02",
+      "title": "City and travel 2",
+      "level": "A2",
+      "theme": "City",
+      "grid_size": {
+        "rows": 7,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 3,
+          "length": 4,
+          "answer": "LANE",
+          "clue": "A narrow road in a city or town.",
+          "example": "I live on a quiet lane.",
+          "source": "Oxford 3000",
+          "static_hint": "narrow road",
+          "synonym_hint": "road"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 2,
+          "col": 1,
+          "length": 5,
+          "answer": "TRAIN",
+          "clue": "A vehicle that travels on rails.",
+          "example": "The train is fast.",
+          "source": "Oxford 3000",
+          "static_hint": "rail vehicle",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 2,
+          "col": 1,
+          "length": 4,
+          "answer": "TRIP",
+          "clue": "A short journey to another place.",
+          "example": "We take a trip by bus.",
+          "source": "Oxford 3000",
+          "static_hint": "short journey",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "A narrow road in a city or town.",
+          "static_hint": "narrow road",
+          "length": 4,
+          "answer": "LANE",
+          "definition": "A narrow road in a city or town.",
+          "hint": "road",
+          "synonym_hint": "road"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "clue_text": "A vehicle that travels on rails.",
+          "static_hint": "rail vehicle",
+          "length": 5,
+          "answer": "TRAIN",
+          "definition": "A vehicle that travels on rails.",
+          "hint": "rail vehicle"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "A short journey to another place.",
+          "static_hint": "short journey",
+          "length": 4,
+          "answer": "TRIP",
+          "definition": "A short journey to another place.",
+          "hint": "short journey"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 3,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_across",
+          "row": 2,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 2,
+          "col": 1,
+          "direction": "down"
+        }
+      ],
+      "solutions": {
+        "1_down": "LANE",
+        "2_across": "TRAIN",
+        "2_down": "TRIP"
+      }
+    },
+    {
+      "mini_id": "A2-P01-B02-M03",
+      "title": "City and travel 3",
+      "level": "A2",
+      "theme": "City",
+      "grid_size": {
+        "rows": 7,
+        "cols": 9
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          8
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 5,
+          "length": 4,
+          "answer": "LANE",
+          "clue": "A narrow road in a city or town.",
+          "example": "I live on a quiet lane.",
+          "source": "Oxford 3000",
+          "static_hint": "narrow road",
+          "synonym_hint": "road"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 2,
+          "col": 3,
+          "length": 5,
+          "answer": "TRAIN",
+          "clue": "A vehicle that travels on rails.",
+          "example": "The train is fast.",
+          "source": "Oxford 3000",
+          "static_hint": "rail vehicle",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 2,
+          "col": 3,
+          "length": 4,
+          "answer": "TRIP",
+          "clue": "A short journey to another place.",
+          "example": "We take a trip by bus.",
+          "source": "Oxford 3000",
+          "static_hint": "short journey",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 5,
+          "col": 1,
+          "length": 3,
+          "answer": "MAP",
+          "clue": "A drawing that shows places.",
+          "example": "Use a map to find the place.",
+          "source": "Oxford 3000",
+          "static_hint": "place drawing",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "A narrow road in a city or town.",
+          "static_hint": "narrow road",
+          "length": 4,
+          "answer": "LANE",
+          "definition": "A narrow road in a city or town.",
+          "hint": "road",
+          "synonym_hint": "road"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "clue_text": "A vehicle that travels on rails.",
+          "static_hint": "rail vehicle",
+          "length": 5,
+          "answer": "TRAIN",
+          "definition": "A vehicle that travels on rails.",
+          "hint": "rail vehicle"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "A short journey to another place.",
+          "static_hint": "short journey",
+          "length": 4,
+          "answer": "TRIP",
+          "definition": "A short journey to another place.",
+          "hint": "short journey"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "A drawing that shows places.",
+          "static_hint": "place drawing",
+          "length": 3,
+          "answer": "MAP",
+          "definition": "A drawing that shows places.",
+          "hint": "place drawing"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 5,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_across",
+          "row": 2,
+          "col": 3,
+          "direction": "across"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 2,
+          "col": 3,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 5,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "LANE",
+        "2_across": "TRAIN",
+        "2_down": "TRIP",
+        "3_across": "MAP"
+      }
+    },
+    {
+      "mini_id": "A2-P01-B02-M04",
+      "title": "City and travel 4",
+      "level": "A2",
+      "theme": "City",
+      "grid_size": {
+        "rows": 6,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 1,
+          "col": 1,
+          "length": 3,
+          "answer": "CAR",
+          "clue": "A vehicle with four wheels.",
+          "example": "The car is new.",
+          "source": "Oxford 3000",
+          "static_hint": "four-wheel vehicle",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 3,
+          "length": 4,
+          "answer": "ROAD",
+          "clue": "A way for cars, buses, and bikes to travel.",
+          "example": "The road is long.",
+          "source": "Oxford 3000",
+          "static_hint": "travel way",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 3,
+          "col": 2,
+          "length": 4,
+          "answer": "PARK",
+          "clue": "A public place with grass and trees.",
+          "example": "We play in the park.",
+          "source": "Oxford 3000",
+          "static_hint": "green public place",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "across",
+          "clue_text": "A vehicle with four wheels.",
+          "static_hint": "four-wheel vehicle",
+          "length": 3,
+          "answer": "CAR",
+          "definition": "A vehicle with four wheels.",
+          "hint": "four-wheel vehicle"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "A way for cars, buses, and bikes to travel.",
+          "static_hint": "travel way",
+          "length": 4,
+          "answer": "ROAD",
+          "definition": "A way for cars, buses, and bikes to travel.",
+          "hint": "travel way"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "A public place with grass and trees.",
+          "static_hint": "green public place",
+          "length": 4,
+          "answer": "PARK",
+          "definition": "A public place with grass and trees.",
+          "hint": "green public place"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_across",
+          "row": 1,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 1,
+          "col": 3,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 3,
+          "col": 2,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_across": "CAR",
+        "2_down": "ROAD",
+        "3_across": "PARK"
+      }
+    },
+    {
+      "mini_id": "A2-P01-B02-M05",
+      "title": "City and travel 5",
+      "level": "A2",
+      "theme": "City",
+      "grid_size": {
+        "rows": 7,
+        "cols": 9
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          8
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 1,
+          "col": 5,
+          "length": 3,
+          "answer": "BUS",
+          "clue": "A large vehicle that carries many people.",
+          "example": "I go to school by bus.",
+          "source": "Oxford 3000",
+          "static_hint": "big public vehicle",
+          "synonym_hint": ""
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 5,
+          "length": 4,
+          "answer": "BANK",
+          "clue": "A place where people keep money.",
+          "example": "She works at a bank.",
+          "source": "Oxford 3000",
+          "static_hint": "money place",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 2,
+          "col": 2,
+          "length": 4,
+          "answer": "TRIP",
+          "clue": "A short journey to another place.",
+          "example": "We take a trip by bus.",
+          "source": "Oxford 3000",
+          "static_hint": "short journey",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 3,
+          "col": 1,
+          "length": 5,
+          "answer": "TRAIN",
+          "clue": "A vehicle that travels on rails.",
+          "example": "The train is fast.",
+          "source": "Oxford 3000",
+          "static_hint": "rail vehicle",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "across",
+          "clue_text": "A large vehicle that carries many people.",
+          "static_hint": "big public vehicle",
+          "length": 3,
+          "answer": "BUS",
+          "definition": "A large vehicle that carries many people.",
+          "hint": "big public vehicle"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "A place where people keep money.",
+          "static_hint": "money place",
+          "length": 4,
+          "answer": "BANK",
+          "definition": "A place where people keep money.",
+          "hint": "money place"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "A short journey to another place.",
+          "static_hint": "short journey",
+          "length": 4,
+          "answer": "TRIP",
+          "definition": "A short journey to another place.",
+          "hint": "short journey"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "A vehicle that travels on rails.",
+          "static_hint": "rail vehicle",
+          "length": 5,
+          "answer": "TRAIN",
+          "definition": "A vehicle that travels on rails.",
+          "hint": "rail vehicle"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_across",
+          "row": 1,
+          "col": 5,
+          "direction": "across"
+        },
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 5,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 2,
+          "col": 2,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 3,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_across": "BUS",
+        "1_down": "BANK",
+        "2_down": "TRIP",
+        "3_across": "TRAIN"
+      }
+    },
+    {
+      "mini_id": "A2-P01-B02-M06",
+      "title": "City and travel 6",
+      "level": "A2",
+      "theme": "City",
+      "grid_size": {
+        "rows": 9,
+        "cols": 6
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          8,
+          5
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 4,
+          "length": 4,
+          "answer": "LANE",
+          "clue": "A narrow road in a city or town.",
+          "example": "I live on a quiet lane.",
+          "source": "Oxford 3000",
+          "static_hint": "narrow road",
+          "synonym_hint": "road"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 1,
+          "length": 4,
+          "answer": "CAFE",
+          "clue": "A small place where you buy drinks and snacks.",
+          "example": "We meet at the cafe.",
+          "source": "teacher-authored",
+          "static_hint": "coffee place",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 4,
+          "col": 1,
+          "length": 4,
+          "answer": "CITY",
+          "clue": "A large town with many people and streets.",
+          "example": "The city is busy.",
+          "source": "Oxford 3000",
+          "static_hint": "large town",
+          "synonym_hint": "town"
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "A narrow road in a city or town.",
+          "static_hint": "narrow road",
+          "length": 4,
+          "answer": "LANE",
+          "definition": "A narrow road in a city or town.",
+          "hint": "road",
+          "synonym_hint": "road"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "clue_text": "A small place where you buy drinks and snacks.",
+          "static_hint": "coffee place",
+          "length": 4,
+          "answer": "CAFE",
+          "definition": "A small place where you buy drinks and snacks.",
+          "hint": "coffee place"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "A large town with many people and streets.",
+          "static_hint": "large town",
+          "length": 4,
+          "answer": "CITY",
+          "definition": "A large town with many people and streets.",
+          "hint": "town",
+          "synonym_hint": "town"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_across",
+          "row": 4,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 4,
+          "col": 1,
+          "direction": "down"
+        }
+      ],
+      "solutions": {
+        "1_down": "LANE",
+        "2_across": "CAFE",
+        "2_down": "CITY"
+      }
+    }
+  ]
+}

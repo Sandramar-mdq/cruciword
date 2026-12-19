@@ -1,0 +1,1670 @@
+{
+  "block_id": "C1-P01-B02",
+  "title": "Abstract thought",
+  "theme": "Ideas",
+  "order": 2,
+  "description": "Words for ideas and careful thought.",
+  "level": "C1",
+  "minis": [
+    {
+      "mini_id": "C1-P01-B02-M01",
+      "title": "Abstract thought 1",
+      "level": "C1",
+      "theme": "Ideas",
+      "grid_size": {
+        "rows": 8,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 5,
+          "length": 5,
+          "answer": "VALUE",
+          "clue": "The importance or worth of something.",
+          "example": "The value is clear.",
+          "source": "Oxford 3000",
+          "static_hint": "worth",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 3,
+          "col": 1,
+          "length": 4,
+          "answer": "RISK",
+          "clue": "The chance of something bad happening.",
+          "example": "The risk is small.",
+          "source": "Oxford 3000",
+          "static_hint": "danger",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 5,
+          "col": 1,
+          "length": 5,
+          "answer": "SCOPE",
+          "clue": "The range of a subject or activity.",
+          "example": "The scope is wide.",
+          "source": "Oxford 3000",
+          "static_hint": "range",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "The importance or worth of something.",
+          "static_hint": "worth",
+          "length": 5,
+          "answer": "VALUE",
+          "definition": "The importance or worth of something.",
+          "hint": "worth"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "The chance of something bad happening.",
+          "static_hint": "danger",
+          "length": 4,
+          "answer": "RISK",
+          "definition": "The chance of something bad happening.",
+          "hint": "danger"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "The range of a subject or activity.",
+          "static_hint": "range",
+          "length": 5,
+          "answer": "SCOPE",
+          "definition": "The range of a subject or activity.",
+          "hint": "range"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 5,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 3,
+          "col": 1,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 5,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "VALUE",
+        "2_down": "RISK",
+        "3_across": "SCOPE"
+      }
+    },
+    {
+      "mini_id": "C1-P01-B02-M02",
+      "title": "Abstract thought 2",
+      "level": "C1",
+      "theme": "Ideas",
+      "grid_size": {
+        "rows": 7,
+        "cols": 6
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 3,
+          "length": 4,
+          "answer": "VIEW",
+          "clue": "A way of thinking about something.",
+          "example": "In my view, it works.",
+          "source": "Oxford 3000",
+          "static_hint": "opinion",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 2,
+          "col": 1,
+          "length": 4,
+          "answer": "RISK",
+          "clue": "The chance of something bad happening.",
+          "example": "The risk is small.",
+          "source": "Oxford 3000",
+          "static_hint": "danger",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 3,
+          "col": 1,
+          "length": 4,
+          "answer": "IDEA",
+          "clue": "A thought or plan.",
+          "example": "That is a good idea.",
+          "source": "Oxford 3000",
+          "static_hint": "notion",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "A way of thinking about something.",
+          "static_hint": "opinion",
+          "length": 4,
+          "answer": "VIEW",
+          "definition": "A way of thinking about something.",
+          "hint": "opinion"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "The chance of something bad happening.",
+          "static_hint": "danger",
+          "length": 4,
+          "answer": "RISK",
+          "definition": "The chance of something bad happening.",
+          "hint": "danger"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "A thought or plan.",
+          "static_hint": "notion",
+          "length": 4,
+          "answer": "IDEA",
+          "definition": "A thought or plan.",
+          "hint": "notion"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 3,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 2,
+          "col": 1,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 3,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "VIEW",
+        "2_down": "RISK",
+        "3_across": "IDEA"
+      }
+    },
+    {
+      "mini_id": "C1-P01-B02-M03",
+      "title": "Abstract thought 3",
+      "level": "C1",
+      "theme": "Ideas",
+      "grid_size": {
+        "rows": 6,
+        "cols": 6
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 4,
+          "length": 4,
+          "answer": "EDGE",
+          "clue": "A sharp or advanced advantage.",
+          "example": "She has an edge in the debate.",
+          "source": "Oxford 3000",
+          "static_hint": "advantage",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 2,
+          "col": 1,
+          "length": 4,
+          "answer": "MIND",
+          "clue": "The part of you that thinks.",
+          "example": "Keep an open mind.",
+          "source": "Oxford 3000",
+          "static_hint": "brain",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 1,
+          "length": 4,
+          "answer": "CORE",
+          "clue": "The most important part.",
+          "example": "The core issue is trust.",
+          "source": "Oxford 3000",
+          "static_hint": "center",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "A sharp or advanced advantage.",
+          "static_hint": "advantage",
+          "length": 4,
+          "answer": "EDGE",
+          "definition": "A sharp or advanced advantage.",
+          "hint": "advantage"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "clue_text": "The part of you that thinks.",
+          "static_hint": "brain",
+          "length": 4,
+          "answer": "MIND",
+          "definition": "The part of you that thinks.",
+          "hint": "brain"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "The most important part.",
+          "static_hint": "center",
+          "length": 4,
+          "answer": "CORE",
+          "definition": "The most important part.",
+          "hint": "center"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_across",
+          "row": 2,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 4,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "EDGE",
+        "2_across": "MIND",
+        "3_across": "CORE"
+      }
+    },
+    {
+      "mini_id": "C1-P01-B02-M04",
+      "title": "Abstract thought 4",
+      "level": "C1",
+      "theme": "Ideas",
+      "grid_size": {
+        "rows": 7,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 1,
+          "length": 5,
+          "answer": "SHIFT",
+          "clue": "A change in position or opinion.",
+          "example": "There was a shift in the debate.",
+          "source": "Oxford 3000",
+          "static_hint": "change",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 2,
+          "col": 5,
+          "length": 4,
+          "answer": "RISK",
+          "clue": "The chance of something bad happening.",
+          "example": "The risk is small.",
+          "source": "Oxford 3000",
+          "static_hint": "danger",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 5,
+          "col": 1,
+          "length": 5,
+          "answer": "THINK",
+          "clue": "To use your mind to form ideas.",
+          "example": "I think carefully.",
+          "source": "Oxford 3000",
+          "static_hint": "reason",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "A change in position or opinion.",
+          "static_hint": "change",
+          "length": 5,
+          "answer": "SHIFT",
+          "definition": "A change in position or opinion.",
+          "hint": "change"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "The chance of something bad happening.",
+          "static_hint": "danger",
+          "length": 4,
+          "answer": "RISK",
+          "definition": "The chance of something bad happening.",
+          "hint": "danger"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "To use your mind to form ideas.",
+          "static_hint": "reason",
+          "length": 5,
+          "answer": "THINK",
+          "definition": "To use your mind to form ideas.",
+          "hint": "reason"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 1,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 2,
+          "col": 5,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 5,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "SHIFT",
+        "2_down": "RISK",
+        "3_across": "THINK"
+      }
+    },
+    {
+      "mini_id": "C1-P01-B02-M05",
+      "title": "Abstract thought 5",
+      "level": "C1",
+      "theme": "Ideas",
+      "grid_size": {
+        "rows": 7,
+        "cols": 8
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 1,
+          "col": 3,
+          "length": 4,
+          "answer": "FACT",
+          "clue": "A thing that is true.",
+          "example": "Check the fact.",
+          "source": "Oxford 3000",
+          "static_hint": "truth",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 5,
+          "length": 4,
+          "answer": "CORE",
+          "clue": "The most important part.",
+          "example": "The core issue is trust.",
+          "source": "Oxford 3000",
+          "static_hint": "center",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 2,
+          "col": 1,
+          "length": 4,
+          "answer": "RISK",
+          "clue": "The chance of something bad happening.",
+          "example": "The risk is small.",
+          "source": "Oxford 3000",
+          "static_hint": "danger",
+          "synonym_hint": ""
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 1,
+          "length": 5,
+          "answer": "SCOPE",
+          "clue": "The range of a subject or activity.",
+          "example": "The scope is wide.",
+          "source": "Oxford 3000",
+          "static_hint": "range",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "across",
+          "clue_text": "A thing that is true.",
+          "static_hint": "truth",
+          "length": 4,
+          "answer": "FACT",
+          "definition": "A thing that is true.",
+          "hint": "truth"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "The most important part.",
+          "static_hint": "center",
+          "length": 4,
+          "answer": "CORE",
+          "definition": "The most important part.",
+          "hint": "center"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "clue_text": "The chance of something bad happening.",
+          "static_hint": "danger",
+          "length": 4,
+          "answer": "RISK",
+          "definition": "The chance of something bad happening.",
+          "hint": "danger"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "clue_text": "The range of a subject or activity.",
+          "static_hint": "range",
+          "length": 5,
+          "answer": "SCOPE",
+          "definition": "The range of a subject or activity.",
+          "hint": "range"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_across",
+          "row": 1,
+          "col": 3,
+          "direction": "across"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 1,
+          "col": 5,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_down",
+          "row": 2,
+          "col": 1,
+          "direction": "down"
+        },
+        {
+          "clue_key": "4_across",
+          "row": 4,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_across": "FACT",
+        "2_down": "CORE",
+        "3_down": "RISK",
+        "4_across": "SCOPE"
+      }
+    },
+    {
+      "mini_id": "C1-P01-B02-M06",
+      "title": "Abstract thought 6",
+      "level": "C1",
+      "theme": "Ideas",
+      "grid_size": {
+        "rows": 9,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          8,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 5,
+          "length": 4,
+          "answer": "CORE",
+          "clue": "The most important part.",
+          "example": "The core issue is trust.",
+          "source": "Oxford 3000",
+          "static_hint": "center",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 1,
+          "length": 5,
+          "answer": "VALUE",
+          "clue": "The importance or worth of something.",
+          "example": "The value is clear.",
+          "source": "Oxford 3000",
+          "static_hint": "worth",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 4,
+          "col": 1,
+          "length": 4,
+          "answer": "VIEW",
+          "clue": "A way of thinking about something.",
+          "example": "In my view, it works.",
+          "source": "Oxford 3000",
+          "static_hint": "opinion",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 6,
+          "col": 1,
+          "length": 4,
+          "answer": "EDGE",
+          "clue": "A sharp or advanced advantage.",
+          "example": "She has an edge in the debate.",
+          "source": "Oxford 3000",
+          "static_hint": "advantage",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "The most important part.",
+          "static_hint": "center",
+          "length": 4,
+          "answer": "CORE",
+          "definition": "The most important part.",
+          "hint": "center"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "clue_text": "The importance or worth of something.",
+          "static_hint": "worth",
+          "length": 5,
+          "answer": "VALUE",
+          "definition": "The importance or worth of something.",
+          "hint": "worth"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "A way of thinking about something.",
+          "static_hint": "opinion",
+          "length": 4,
+          "answer": "VIEW",
+          "definition": "A way of thinking about something.",
+          "hint": "opinion"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "A sharp or advanced advantage.",
+          "static_hint": "advantage",
+          "length": 4,
+          "answer": "EDGE",
+          "definition": "A sharp or advanced advantage.",
+          "hint": "advantage"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 5,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_across",
+          "row": 4,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 4,
+          "col": 1,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 6,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "CORE",
+        "2_across": "VALUE",
+        "2_down": "VIEW",
+        "3_across": "EDGE"
+      }
+    }
+  ]
+}

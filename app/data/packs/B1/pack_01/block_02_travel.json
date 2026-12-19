@@ -1,0 +1,1542 @@
+{
+  "block_id": "B1-P01-B02",
+  "title": "Travel",
+  "theme": "Places",
+  "order": 2,
+  "description": "Places and simple words for travel.",
+  "level": "B1",
+  "minis": [
+    {
+      "mini_id": "B1-P01-B02-M01",
+      "title": "Travel 1",
+      "level": "B1",
+      "theme": "Places",
+      "grid_size": {
+        "rows": 6,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 1,
+          "col": 1,
+          "length": 4,
+          "answer": "TOUR",
+          "clue": "A guided visit to places.",
+          "example": "The tour starts at nine.",
+          "source": "Oxford 3000",
+          "static_hint": "visit",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 4,
+          "length": 4,
+          "answer": "RAIL",
+          "clue": "Metal lines that trains use.",
+          "example": "The rail is straight.",
+          "source": "Oxford 3000",
+          "static_hint": "track",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 2,
+          "length": 4,
+          "answer": "WALK",
+          "clue": "To move on foot.",
+          "example": "We walk to town.",
+          "source": "Oxford 3000",
+          "static_hint": "stroll",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "across",
+          "clue_text": "A guided visit to places.",
+          "static_hint": "visit",
+          "length": 4,
+          "answer": "TOUR",
+          "definition": "A guided visit to places.",
+          "hint": "visit"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "Metal lines that trains use.",
+          "static_hint": "track",
+          "length": 4,
+          "answer": "RAIL",
+          "definition": "Metal lines that trains use.",
+          "hint": "track"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "To move on foot.",
+          "static_hint": "stroll",
+          "length": 4,
+          "answer": "WALK",
+          "definition": "To move on foot.",
+          "hint": "stroll"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_across",
+          "row": 1,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 1,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 4,
+          "col": 2,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_across": "TOUR",
+        "2_down": "RAIL",
+        "3_across": "WALK"
+      }
+    },
+    {
+      "mini_id": "B1-P01-B02-M02",
+      "title": "Travel 2",
+      "level": "B1",
+      "theme": "Places",
+      "grid_size": {
+        "rows": 7,
+        "cols": 6
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 4,
+          "length": 4,
+          "answer": "STOP",
+          "clue": "A place where a bus halts.",
+          "example": "Get off at the stop.",
+          "source": "Oxford 3000",
+          "static_hint": "station",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 2,
+          "col": 2,
+          "length": 4,
+          "answer": "FARE",
+          "clue": "The price of a trip.",
+          "example": "The fare is five euros.",
+          "source": "Oxford 3000",
+          "static_hint": "price",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 1,
+          "length": 4,
+          "answer": "TRIP",
+          "clue": "A short journey.",
+          "example": "We take a trip.",
+          "source": "Oxford 3000",
+          "static_hint": "journey",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "A place where a bus halts.",
+          "static_hint": "station",
+          "length": 4,
+          "answer": "STOP",
+          "definition": "A place where a bus halts.",
+          "hint": "station"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "The price of a trip.",
+          "static_hint": "price",
+          "length": 4,
+          "answer": "FARE",
+          "definition": "The price of a trip.",
+          "hint": "price"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "A short journey.",
+          "static_hint": "journey",
+          "length": 4,
+          "answer": "TRIP",
+          "definition": "A short journey.",
+          "hint": "journey"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 2,
+          "col": 2,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 4,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "STOP",
+        "2_down": "FARE",
+        "3_across": "TRIP"
+      }
+    },
+    {
+      "mini_id": "B1-P01-B02-M03",
+      "title": "Travel 3",
+      "level": "B1",
+      "theme": "Places",
+      "grid_size": {
+        "rows": 6,
+        "cols": 6
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 1,
+          "col": 1,
+          "length": 4,
+          "answer": "PACK",
+          "clue": "To put things in a bag.",
+          "example": "I pack my suitcase.",
+          "source": "Oxford 3000",
+          "static_hint": "bag",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 3,
+          "length": 4,
+          "answer": "CITY",
+          "clue": "A large town.",
+          "example": "The city is busy.",
+          "source": "Oxford 3000",
+          "static_hint": "town",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 3,
+          "col": 1,
+          "length": 4,
+          "answer": "GATE",
+          "clue": "A place where you leave an airport.",
+          "example": "The gate is ready.",
+          "source": "Oxford 3000",
+          "static_hint": "exit",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "across",
+          "clue_text": "To put things in a bag.",
+          "static_hint": "bag",
+          "length": 4,
+          "answer": "PACK",
+          "definition": "To put things in a bag.",
+          "hint": "bag"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "A large town.",
+          "static_hint": "town",
+          "length": 4,
+          "answer": "CITY",
+          "definition": "A large town.",
+          "hint": "town"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "A place where you leave an airport.",
+          "static_hint": "exit",
+          "length": 4,
+          "answer": "GATE",
+          "definition": "A place where you leave an airport.",
+          "hint": "exit"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_across",
+          "row": 1,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 1,
+          "col": 3,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 3,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_across": "PACK",
+        "2_down": "CITY",
+        "3_across": "GATE"
+      }
+    },
+    {
+      "mini_id": "B1-P01-B02-M04",
+      "title": "Travel 4",
+      "level": "B1",
+      "theme": "Places",
+      "grid_size": {
+        "rows": 6,
+        "cols": 8
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 4,
+          "length": 4,
+          "answer": "WALK",
+          "clue": "To move on foot.",
+          "example": "We walk to town.",
+          "source": "Oxford 3000",
+          "static_hint": "stroll",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 2,
+          "col": 2,
+          "length": 5,
+          "answer": "BEACH",
+          "clue": "A sandy place by the sea.",
+          "example": "We sit on the beach.",
+          "source": "Oxford 3000",
+          "static_hint": "shore",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 1,
+          "length": 4,
+          "answer": "PACK",
+          "clue": "To put things in a bag.",
+          "example": "I pack my suitcase.",
+          "source": "Oxford 3000",
+          "static_hint": "bag",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "To move on foot.",
+          "static_hint": "stroll",
+          "length": 4,
+          "answer": "WALK",
+          "definition": "To move on foot.",
+          "hint": "stroll"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "clue_text": "A sandy place by the sea.",
+          "static_hint": "shore",
+          "length": 5,
+          "answer": "BEACH",
+          "definition": "A sandy place by the sea.",
+          "hint": "shore"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "To put things in a bag.",
+          "static_hint": "bag",
+          "length": 4,
+          "answer": "PACK",
+          "definition": "To put things in a bag.",
+          "hint": "bag"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_across",
+          "row": 2,
+          "col": 2,
+          "direction": "across"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 4,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "WALK",
+        "2_across": "BEACH",
+        "3_across": "PACK"
+      }
+    },
+    {
+      "mini_id": "B1-P01-B02-M05",
+      "title": "Travel 5",
+      "level": "B1",
+      "theme": "Places",
+      "grid_size": {
+        "rows": 8,
+        "cols": 6
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          5
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 2,
+          "length": 4,
+          "answer": "FARE",
+          "clue": "The price of a trip.",
+          "example": "The fare is five euros.",
+          "source": "Oxford 3000",
+          "static_hint": "price",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 3,
+          "col": 1,
+          "length": 4,
+          "answer": "TRIP",
+          "clue": "A short journey.",
+          "example": "We take a trip.",
+          "source": "Oxford 3000",
+          "static_hint": "journey",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 3,
+          "col": 4,
+          "length": 4,
+          "answer": "PACK",
+          "clue": "To put things in a bag.",
+          "example": "I pack my suitcase.",
+          "source": "Oxford 3000",
+          "static_hint": "bag",
+          "synonym_hint": ""
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 6,
+          "col": 1,
+          "length": 4,
+          "answer": "WALK",
+          "clue": "To move on foot.",
+          "example": "We walk to town.",
+          "source": "Oxford 3000",
+          "static_hint": "stroll",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "The price of a trip.",
+          "static_hint": "price",
+          "length": 4,
+          "answer": "FARE",
+          "definition": "The price of a trip.",
+          "hint": "price"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "clue_text": "A short journey.",
+          "static_hint": "journey",
+          "length": 4,
+          "answer": "TRIP",
+          "definition": "A short journey.",
+          "hint": "journey"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "clue_text": "To put things in a bag.",
+          "static_hint": "bag",
+          "length": 4,
+          "answer": "PACK",
+          "definition": "To put things in a bag.",
+          "hint": "bag"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "clue_text": "To move on foot.",
+          "static_hint": "stroll",
+          "length": 4,
+          "answer": "WALK",
+          "definition": "To move on foot.",
+          "hint": "stroll"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 2,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_across",
+          "row": 3,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "3_down",
+          "row": 3,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "clue_key": "4_across",
+          "row": 6,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "FARE",
+        "2_across": "TRIP",
+        "3_down": "PACK",
+        "4_across": "WALK"
+      }
+    },
+    {
+      "mini_id": "B1-P01-B02-M06",
+      "title": "Travel 6",
+      "level": "B1",
+      "theme": "Places",
+      "grid_size": {
+        "rows": 8,
+        "cols": 6
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          5
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 4,
+          "length": 3,
+          "answer": "MAP",
+          "clue": "A drawing that shows places.",
+          "example": "Use a map.",
+          "source": "Oxford 3000",
+          "static_hint": "guide",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 3,
+          "col": 1,
+          "length": 4,
+          "answer": "TRIP",
+          "clue": "A short journey.",
+          "example": "We take a trip.",
+          "source": "Oxford 3000",
+          "static_hint": "journey",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 3,
+          "col": 2,
+          "length": 4,
+          "answer": "ROAD",
+          "clue": "A way for cars to travel.",
+          "example": "The road is long.",
+          "source": "Oxford 3000",
+          "static_hint": "street",
+          "synonym_hint": ""
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 5,
+          "col": 1,
+          "length": 4,
+          "answer": "RAIL",
+          "clue": "Metal lines that trains use.",
+          "example": "The rail is straight.",
+          "source": "Oxford 3000",
+          "static_hint": "track",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "A drawing that shows places.",
+          "static_hint": "guide",
+          "length": 3,
+          "answer": "MAP",
+          "definition": "A drawing that shows places.",
+          "hint": "guide"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "clue_text": "A short journey.",
+          "static_hint": "journey",
+          "length": 4,
+          "answer": "TRIP",
+          "definition": "A short journey.",
+          "hint": "journey"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "clue_text": "A way for cars to travel.",
+          "static_hint": "street",
+          "length": 4,
+          "answer": "ROAD",
+          "definition": "A way for cars to travel.",
+          "hint": "street"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "clue_text": "Metal lines that trains use.",
+          "static_hint": "track",
+          "length": 4,
+          "answer": "RAIL",
+          "definition": "Metal lines that trains use.",
+          "hint": "track"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_across",
+          "row": 3,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "3_down",
+          "row": 3,
+          "col": 2,
+          "direction": "down"
+        },
+        {
+          "clue_key": "4_across",
+          "row": 5,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "MAP",
+        "2_across": "TRIP",
+        "3_down": "ROAD",
+        "4_across": "RAIL"
+      }
+    }
+  ]
+}

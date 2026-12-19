@@ -1,0 +1,1977 @@
+{
+  "block_id": "C1-P01-B01",
+  "title": "Precise language",
+  "theme": "Language",
+  "order": 1,
+  "description": "Precise and careful language words.",
+  "level": "C1",
+  "minis": [
+    {
+      "mini_id": "C1-P01-B01-M01",
+      "title": "Precise language 1",
+      "level": "C1",
+      "theme": "Language",
+      "grid_size": {
+        "rows": 8,
+        "cols": 9
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 1,
+          "length": 4,
+          "answer": "TONE",
+          "clue": "The attitude expressed in writing or speech.",
+          "example": "Her tone was calm.",
+          "source": "Oxford 3000",
+          "static_hint": "manner",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 2,
+          "col": 3,
+          "length": 5,
+          "answer": "SHARP",
+          "clue": "Very intelligent or quick to notice.",
+          "example": "She has a sharp mind.",
+          "source": "Oxford 3000",
+          "static_hint": "keen",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 1,
+          "length": 5,
+          "answer": "EXACT",
+          "clue": "Completely accurate.",
+          "example": "The exact time is nine.",
+          "source": "Oxford 3000",
+          "static_hint": "precise",
+          "synonym_hint": ""
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 6,
+          "col": 3,
+          "length": 5,
+          "answer": "POINT",
+          "clue": "An idea or opinion in a discussion.",
+          "example": "He made a good point.",
+          "source": "Oxford 3000",
+          "static_hint": "idea",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "The attitude expressed in writing or speech.",
+          "static_hint": "manner",
+          "length": 4,
+          "answer": "TONE",
+          "definition": "The attitude expressed in writing or speech.",
+          "hint": "manner"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "Very intelligent or quick to notice.",
+          "static_hint": "keen",
+          "length": 5,
+          "answer": "SHARP",
+          "definition": "Very intelligent or quick to notice.",
+          "hint": "keen"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "Completely accurate.",
+          "static_hint": "precise",
+          "length": 5,
+          "answer": "EXACT",
+          "definition": "Completely accurate.",
+          "hint": "precise"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "clue_text": "An idea or opinion in a discussion.",
+          "static_hint": "idea",
+          "length": 5,
+          "answer": "POINT",
+          "definition": "An idea or opinion in a discussion.",
+          "hint": "idea"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 1,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 2,
+          "col": 3,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 4,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "4_across",
+          "row": 6,
+          "col": 3,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "TONE",
+        "2_down": "SHARP",
+        "3_across": "EXACT",
+        "4_across": "POINT"
+      }
+    },
+    {
+      "mini_id": "C1-P01-B01-M02",
+      "title": "Precise language 2",
+      "level": "C1",
+      "theme": "Language",
+      "grid_size": {
+        "rows": 7,
+        "cols": 9
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          8
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 1,
+          "col": 1,
+          "length": 5,
+          "answer": "POINT",
+          "clue": "An idea or opinion in a discussion.",
+          "example": "He made a good point.",
+          "source": "Oxford 3000",
+          "static_hint": "idea",
+          "synonym_hint": ""
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 1,
+          "length": 5,
+          "answer": "PLAIN",
+          "clue": "Clear and simple to understand.",
+          "example": "The plain answer helped.",
+          "source": "Oxford 3000",
+          "static_hint": "clear",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 5,
+          "length": 4,
+          "answer": "TONE",
+          "clue": "The attitude expressed in writing or speech.",
+          "example": "Her tone was calm.",
+          "source": "Oxford 3000",
+          "static_hint": "manner",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 4,
+          "length": 4,
+          "answer": "TERM",
+          "clue": "A word or expression with a meaning.",
+          "example": "This legal term is hard.",
+          "source": "Oxford 3000",
+          "static_hint": "word",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "across",
+          "clue_text": "An idea or opinion in a discussion.",
+          "static_hint": "idea",
+          "length": 5,
+          "answer": "POINT",
+          "definition": "An idea or opinion in a discussion.",
+          "hint": "idea"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "Clear and simple to understand.",
+          "static_hint": "clear",
+          "length": 5,
+          "answer": "PLAIN",
+          "definition": "Clear and simple to understand.",
+          "hint": "clear"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "The attitude expressed in writing or speech.",
+          "static_hint": "manner",
+          "length": 4,
+          "answer": "TONE",
+          "definition": "The attitude expressed in writing or speech.",
+          "hint": "manner"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "A word or expression with a meaning.",
+          "static_hint": "word",
+          "length": 4,
+          "answer": "TERM",
+          "definition": "A word or expression with a meaning.",
+          "hint": "word"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_across",
+          "row": 1,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 1,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 1,
+          "col": 5,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 4,
+          "col": 4,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_across": "POINT",
+        "1_down": "PLAIN",
+        "2_down": "TONE",
+        "3_across": "TERM"
+      }
+    },
+    {
+      "mini_id": "C1-P01-B01-M03",
+      "title": "Precise language 3",
+      "level": "C1",
+      "theme": "Language",
+      "grid_size": {
+        "rows": 9,
+        "cols": 9
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          8,
+          8
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 5,
+          "length": 5,
+          "answer": "POINT",
+          "clue": "An idea or opinion in a discussion.",
+          "example": "He made a good point.",
+          "source": "Oxford 3000",
+          "static_hint": "idea",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 2,
+          "col": 4,
+          "length": 4,
+          "answer": "WORD",
+          "clue": "A single unit of language.",
+          "example": "Choose the right word.",
+          "source": "Oxford 3000",
+          "static_hint": "term",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 4,
+          "col": 1,
+          "length": 4,
+          "answer": "TERM",
+          "clue": "A word or expression with a meaning.",
+          "example": "This legal term is hard.",
+          "source": "Oxford 3000",
+          "static_hint": "word",
+          "synonym_hint": ""
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 5,
+          "col": 1,
+          "length": 5,
+          "answer": "EXACT",
+          "clue": "Completely accurate.",
+          "example": "The exact time is nine.",
+          "source": "Oxford 3000",
+          "static_hint": "precise",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "An idea or opinion in a discussion.",
+          "static_hint": "idea",
+          "length": 5,
+          "answer": "POINT",
+          "definition": "An idea or opinion in a discussion.",
+          "hint": "idea"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "clue_text": "A single unit of language.",
+          "static_hint": "term",
+          "length": 4,
+          "answer": "WORD",
+          "definition": "A single unit of language.",
+          "hint": "term"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "clue_text": "A word or expression with a meaning.",
+          "static_hint": "word",
+          "length": 4,
+          "answer": "TERM",
+          "definition": "A word or expression with a meaning.",
+          "hint": "word"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "clue_text": "Completely accurate.",
+          "static_hint": "precise",
+          "length": 5,
+          "answer": "EXACT",
+          "definition": "Completely accurate.",
+          "hint": "precise"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 5,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_across",
+          "row": 2,
+          "col": 4,
+          "direction": "across"
+        },
+        {
+          "clue_key": "3_down",
+          "row": 4,
+          "col": 1,
+          "direction": "down"
+        },
+        {
+          "clue_key": "4_across",
+          "row": 5,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "POINT",
+        "2_across": "WORD",
+        "3_down": "TERM",
+        "4_across": "EXACT"
+      }
+    },
+    {
+      "mini_id": "C1-P01-B01-M04",
+      "title": "Precise language 4",
+      "level": "C1",
+      "theme": "Language",
+      "grid_size": {
+        "rows": 7,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 5,
+          "length": 5,
+          "answer": "SENSE",
+          "clue": "A meaning of a word or phrase.",
+          "example": "That word has two senses.",
+          "source": "Oxford 3000",
+          "static_hint": "meaning",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 3,
+          "col": 1,
+          "length": 5,
+          "answer": "PLAIN",
+          "clue": "Clear and simple to understand.",
+          "example": "The plain answer helped.",
+          "source": "Oxford 3000",
+          "static_hint": "clear",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 5,
+          "col": 1,
+          "length": 5,
+          "answer": "STYLE",
+          "clue": "A particular way of writing or speaking.",
+          "example": "His style is direct.",
+          "source": "Oxford 3000",
+          "static_hint": "form",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "A meaning of a word or phrase.",
+          "static_hint": "meaning",
+          "length": 5,
+          "answer": "SENSE",
+          "definition": "A meaning of a word or phrase.",
+          "hint": "meaning"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "clue_text": "Clear and simple to understand.",
+          "static_hint": "clear",
+          "length": 5,
+          "answer": "PLAIN",
+          "definition": "Clear and simple to understand.",
+          "hint": "clear"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "A particular way of writing or speaking.",
+          "static_hint": "form",
+          "length": 5,
+          "answer": "STYLE",
+          "definition": "A particular way of writing or speaking.",
+          "hint": "form"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 5,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_across",
+          "row": 3,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 5,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "SENSE",
+        "2_across": "PLAIN",
+        "3_across": "STYLE"
+      }
+    },
+    {
+      "mini_id": "C1-P01-B01-M05",
+      "title": "Precise language 5",
+      "level": "C1",
+      "theme": "Language",
+      "grid_size": {
+        "rows": 9,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          8,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 1,
+          "length": 5,
+          "answer": "SHARP",
+          "clue": "Very intelligent or quick to notice.",
+          "example": "She has a sharp mind.",
+          "source": "Oxford 3000",
+          "static_hint": "keen",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 3,
+          "col": 4,
+          "length": 5,
+          "answer": "VOICE",
+          "clue": "The sound made when speaking.",
+          "example": "She has a clear voice.",
+          "source": "Oxford 3000",
+          "static_hint": "sound",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 5,
+          "col": 1,
+          "length": 5,
+          "answer": "PLAIN",
+          "clue": "Clear and simple to understand.",
+          "example": "The plain answer helped.",
+          "source": "Oxford 3000",
+          "static_hint": "clear",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "Very intelligent or quick to notice.",
+          "static_hint": "keen",
+          "length": 5,
+          "answer": "SHARP",
+          "definition": "Very intelligent or quick to notice.",
+          "hint": "keen"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "The sound made when speaking.",
+          "static_hint": "sound",
+          "length": 5,
+          "answer": "VOICE",
+          "definition": "The sound made when speaking.",
+          "hint": "sound"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "Clear and simple to understand.",
+          "static_hint": "clear",
+          "length": 5,
+          "answer": "PLAIN",
+          "definition": "Clear and simple to understand.",
+          "hint": "clear"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 1,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 3,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 5,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "SHARP",
+        "2_down": "VOICE",
+        "3_across": "PLAIN"
+      }
+    },
+    {
+      "mini_id": "C1-P01-B01-M06",
+      "title": "Precise language 6",
+      "level": "C1",
+      "theme": "Language",
+      "grid_size": {
+        "rows": 7,
+        "cols": 8
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 1,
+          "col": 1,
+          "length": 5,
+          "answer": "SENSE",
+          "clue": "A meaning of a word or phrase.",
+          "example": "That word has two senses.",
+          "source": "Oxford 3000",
+          "static_hint": "meaning",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 4,
+          "length": 5,
+          "answer": "SHARP",
+          "clue": "Very intelligent or quick to notice.",
+          "example": "She has a sharp mind.",
+          "source": "Oxford 3000",
+          "static_hint": "keen",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 3,
+          "col": 2,
+          "length": 5,
+          "answer": "PLAIN",
+          "clue": "Clear and simple to understand.",
+          "example": "The plain answer helped.",
+          "source": "Oxford 3000",
+          "static_hint": "clear",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "across",
+          "clue_text": "A meaning of a word or phrase.",
+          "static_hint": "meaning",
+          "length": 5,
+          "answer": "SENSE",
+          "definition": "A meaning of a word or phrase.",
+          "hint": "meaning"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "Very intelligent or quick to notice.",
+          "static_hint": "keen",
+          "length": 5,
+          "answer": "SHARP",
+          "definition": "Very intelligent or quick to notice.",
+          "hint": "keen"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "Clear and simple to understand.",
+          "static_hint": "clear",
+          "length": 5,
+          "answer": "PLAIN",
+          "definition": "Clear and simple to understand.",
+          "hint": "clear"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_across",
+          "row": 1,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 1,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 3,
+          "col": 2,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_across": "SENSE",
+        "2_down": "SHARP",
+        "3_across": "PLAIN"
+      }
+    }
+  ]
+}

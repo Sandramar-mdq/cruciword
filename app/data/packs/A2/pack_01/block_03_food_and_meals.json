@@ -1,0 +1,1906 @@
+{
+  "block_id": "A2-P01-B03",
+  "title": "Food and meals",
+  "theme": "Food",
+  "order": 3,
+  "description": "Useful food and drink words for everyday meals.",
+  "level": "A2",
+  "minis": [
+    {
+      "mini_id": "A2-P01-B03-M01",
+      "title": "Food and meals 1",
+      "level": "A2",
+      "theme": "Food",
+      "grid_size": {
+        "rows": 8,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 5,
+          "length": 4,
+          "answer": "FOOD",
+          "clue": "Things people eat to live and grow.",
+          "example": "Good food gives you energy.",
+          "source": "Oxford 3000",
+          "static_hint": "things we eat",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 1,
+          "length": 5,
+          "answer": "BREAD",
+          "clue": "A food made from flour and baked in an oven.",
+          "example": "She buys fresh bread.",
+          "source": "Oxford 3000",
+          "static_hint": "baked food",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 4,
+          "col": 3,
+          "length": 3,
+          "answer": "EGG",
+          "clue": "A round food with a shell that comes from a bird.",
+          "example": "The egg is hot.",
+          "source": "Oxford 3000",
+          "static_hint": "breakfast food",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "Things people eat to live and grow.",
+          "static_hint": "things we eat",
+          "length": 4,
+          "answer": "FOOD",
+          "definition": "Things people eat to live and grow.",
+          "hint": "things we eat"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "clue_text": "A food made from flour and baked in an oven.",
+          "static_hint": "baked food",
+          "length": 5,
+          "answer": "BREAD",
+          "definition": "A food made from flour and baked in an oven.",
+          "hint": "baked food"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "clue_text": "A round food with a shell that comes from a bird.",
+          "static_hint": "breakfast food",
+          "length": 3,
+          "answer": "EGG",
+          "definition": "A round food with a shell that comes from a bird.",
+          "hint": "breakfast food"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 5,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_across",
+          "row": 4,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "3_down",
+          "row": 4,
+          "col": 3,
+          "direction": "down"
+        }
+      ],
+      "solutions": {
+        "1_down": "FOOD",
+        "2_across": "BREAD",
+        "3_down": "EGG"
+      }
+    },
+    {
+      "mini_id": "A2-P01-B03-M02",
+      "title": "Food and meals 2",
+      "level": "A2",
+      "theme": "Food",
+      "grid_size": {
+        "rows": 7,
+        "cols": 9
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          8
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 1,
+          "col": 3,
+          "length": 5,
+          "answer": "SALAD",
+          "clue": "A cold dish of vegetables, often with leaves.",
+          "example": "We have salad with lunch.",
+          "source": "teacher-authored",
+          "static_hint": "vegetable dish",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 4,
+          "length": 5,
+          "answer": "APPLE",
+          "clue": "A round fruit that can be red or green.",
+          "example": "I eat an apple every day.",
+          "source": "Oxford 3000",
+          "static_hint": "round fruit",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 3,
+          "col": 1,
+          "length": 4,
+          "answer": "SOUP",
+          "clue": "A hot liquid food made from vegetables or meat.",
+          "example": "Soup is warm.",
+          "source": "Oxford 3000",
+          "static_hint": "hot liquid food",
+          "synonym_hint": ""
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 5,
+          "col": 4,
+          "length": 3,
+          "answer": "EGG",
+          "clue": "A round food with a shell that comes from a bird.",
+          "example": "The egg is hot.",
+          "source": "Oxford 3000",
+          "static_hint": "breakfast food",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "across",
+          "clue_text": "A cold dish of vegetables, often with leaves.",
+          "static_hint": "vegetable dish",
+          "length": 5,
+          "answer": "SALAD",
+          "definition": "A cold dish of vegetables, often with leaves.",
+          "hint": "vegetable dish"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "A round fruit that can be red or green.",
+          "static_hint": "round fruit",
+          "length": 5,
+          "answer": "APPLE",
+          "definition": "A round fruit that can be red or green.",
+          "hint": "round fruit"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "A hot liquid food made from vegetables or meat.",
+          "static_hint": "hot liquid food",
+          "length": 4,
+          "answer": "SOUP",
+          "definition": "A hot liquid food made from vegetables or meat.",
+          "hint": "hot liquid food"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "clue_text": "A round food with a shell that comes from a bird.",
+          "static_hint": "breakfast food",
+          "length": 3,
+          "answer": "EGG",
+          "definition": "A round food with a shell that comes from a bird.",
+          "hint": "breakfast food"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_across",
+          "row": 1,
+          "col": 3,
+          "direction": "across"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 1,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 3,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "4_across",
+          "row": 5,
+          "col": 4,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_across": "SALAD",
+        "2_down": "APPLE",
+        "3_across": "SOUP",
+        "4_across": "EGG"
+      }
+    },
+    {
+      "mini_id": "A2-P01-B03-M03",
+      "title": "Food and meals 3",
+      "level": "A2",
+      "theme": "Food",
+      "grid_size": {
+        "rows": 8,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 5,
+          "length": 4,
+          "answer": "CAKE",
+          "clue": "A sweet food made with flour, eggs, and sugar.",
+          "example": "We eat cake at parties.",
+          "source": "Oxford 3000",
+          "static_hint": "sweet dessert",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 3,
+          "col": 3,
+          "length": 4,
+          "answer": "FISH",
+          "clue": "An animal that lives in water and can be eaten.",
+          "example": "Fish is good for dinner.",
+          "source": "Oxford 3000",
+          "static_hint": "water animal food",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 1,
+          "length": 5,
+          "answer": "JUICE",
+          "clue": "A drink made from fruit.",
+          "example": "I like orange juice.",
+          "source": "teacher-authored",
+          "static_hint": "fruit drink",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "A sweet food made with flour, eggs, and sugar.",
+          "static_hint": "sweet dessert",
+          "length": 4,
+          "answer": "CAKE",
+          "definition": "A sweet food made with flour, eggs, and sugar.",
+          "hint": "sweet dessert"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "An animal that lives in water and can be eaten.",
+          "static_hint": "water animal food",
+          "length": 4,
+          "answer": "FISH",
+          "definition": "An animal that lives in water and can be eaten.",
+          "hint": "water animal food"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "A drink made from fruit.",
+          "static_hint": "fruit drink",
+          "length": 5,
+          "answer": "JUICE",
+          "definition": "A drink made from fruit.",
+          "hint": "fruit drink"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 5,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 3,
+          "col": 3,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 4,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "CAKE",
+        "2_down": "FISH",
+        "3_across": "JUICE"
+      }
+    },
+    {
+      "mini_id": "A2-P01-B03-M04",
+      "title": "Food and meals 4",
+      "level": "A2",
+      "theme": "Food",
+      "grid_size": {
+        "rows": 9,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          8,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 5,
+          "length": 5,
+          "answer": "APPLE",
+          "clue": "A round fruit that can be red or green.",
+          "example": "I eat an apple every day.",
+          "source": "Oxford 3000",
+          "static_hint": "round fruit",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 4,
+          "col": 3,
+          "length": 4,
+          "answer": "RICE",
+          "clue": "Small white grains that you cook and eat.",
+          "example": "Rice is ready.",
+          "source": "Oxford 3000",
+          "static_hint": "cooked grains",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 5,
+          "col": 1,
+          "length": 5,
+          "answer": "JUICE",
+          "clue": "A drink made from fruit.",
+          "example": "I like orange juice.",
+          "source": "teacher-authored",
+          "static_hint": "fruit drink",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "A round fruit that can be red or green.",
+          "static_hint": "round fruit",
+          "length": 5,
+          "answer": "APPLE",
+          "definition": "A round fruit that can be red or green.",
+          "hint": "round fruit"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "Small white grains that you cook and eat.",
+          "static_hint": "cooked grains",
+          "length": 4,
+          "answer": "RICE",
+          "definition": "Small white grains that you cook and eat.",
+          "hint": "cooked grains"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "A drink made from fruit.",
+          "static_hint": "fruit drink",
+          "length": 5,
+          "answer": "JUICE",
+          "definition": "A drink made from fruit.",
+          "hint": "fruit drink"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 5,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 4,
+          "col": 3,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 5,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "APPLE",
+        "2_down": "RICE",
+        "3_across": "JUICE"
+      }
+    },
+    {
+      "mini_id": "A2-P01-B03-M05",
+      "title": "Food and meals 5",
+      "level": "A2",
+      "theme": "Food",
+      "grid_size": {
+        "rows": 10,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          9,
+          5
+        ],
+        [
+          9,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 3,
+          "length": 4,
+          "answer": "RICE",
+          "clue": "Small white grains that you cook and eat.",
+          "example": "Rice is ready.",
+          "source": "Oxford 3000",
+          "static_hint": "cooked grains",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 1,
+          "length": 5,
+          "answer": "BREAD",
+          "clue": "A food made from flour and baked in an oven.",
+          "example": "She buys fresh bread.",
+          "source": "Oxford 3000",
+          "static_hint": "baked food",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 4,
+          "col": 4,
+          "length": 5,
+          "answer": "APPLE",
+          "clue": "A round fruit that can be red or green.",
+          "example": "I eat an apple every day.",
+          "source": "Oxford 3000",
+          "static_hint": "round fruit",
+          "synonym_hint": ""
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 7,
+          "col": 2,
+          "length": 4,
+          "answer": "MILK",
+          "clue": "A white drink that comes from cows.",
+          "example": "We have milk for breakfast.",
+          "source": "Oxford 3000",
+          "static_hint": "white drink",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "Small white grains that you cook and eat.",
+          "static_hint": "cooked grains",
+          "length": 4,
+          "answer": "RICE",
+          "definition": "Small white grains that you cook and eat.",
+          "hint": "cooked grains"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "clue_text": "A food made from flour and baked in an oven.",
+          "static_hint": "baked food",
+          "length": 5,
+          "answer": "BREAD",
+          "definition": "A food made from flour and baked in an oven.",
+          "hint": "baked food"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "clue_text": "A round fruit that can be red or green.",
+          "static_hint": "round fruit",
+          "length": 5,
+          "answer": "APPLE",
+          "definition": "A round fruit that can be red or green.",
+          "hint": "round fruit"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "clue_text": "A white drink that comes from cows.",
+          "static_hint": "white drink",
+          "length": 4,
+          "answer": "MILK",
+          "definition": "A white drink that comes from cows.",
+          "hint": "white drink"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 3,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_across",
+          "row": 4,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "3_down",
+          "row": 4,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "clue_key": "4_across",
+          "row": 7,
+          "col": 2,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "RICE",
+        "2_across": "BREAD",
+        "3_down": "APPLE",
+        "4_across": "MILK"
+      }
+    },
+    {
+      "mini_id": "A2-P01-B03-M06",
+      "title": "Food and meals 6",
+      "level": "A2",
+      "theme": "Food",
+      "grid_size": {
+        "rows": 6,
+        "cols": 9
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 5,
+          "length": 4,
+          "answer": "RICE",
+          "clue": "Small white grains that you cook and eat.",
+          "example": "Rice is ready.",
+          "source": "Oxford 3000",
+          "static_hint": "cooked grains",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 2,
+          "col": 4,
+          "length": 4,
+          "answer": "FISH",
+          "clue": "An animal that lives in water and can be eaten.",
+          "example": "Fish is good for dinner.",
+          "source": "Oxford 3000",
+          "static_hint": "water animal food",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 1,
+          "length": 5,
+          "answer": "APPLE",
+          "clue": "A round fruit that can be red or green.",
+          "example": "I eat an apple every day.",
+          "source": "Oxford 3000",
+          "static_hint": "round fruit",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "Small white grains that you cook and eat.",
+          "static_hint": "cooked grains",
+          "length": 4,
+          "answer": "RICE",
+          "definition": "Small white grains that you cook and eat.",
+          "hint": "cooked grains"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "clue_text": "An animal that lives in water and can be eaten.",
+          "static_hint": "water animal food",
+          "length": 4,
+          "answer": "FISH",
+          "definition": "An animal that lives in water and can be eaten.",
+          "hint": "water animal food"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "A round fruit that can be red or green.",
+          "static_hint": "round fruit",
+          "length": 5,
+          "answer": "APPLE",
+          "definition": "A round fruit that can be red or green.",
+          "hint": "round fruit"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 5,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_across",
+          "row": 2,
+          "col": 4,
+          "direction": "across"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 4,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "RICE",
+        "2_across": "FISH",
+        "3_across": "APPLE"
+      }
+    }
+  ]
+}

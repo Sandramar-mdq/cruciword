@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from datetime import datetime, timezone
 from typing import Annotated
 
@@ -37,6 +38,19 @@ from models import (
 )
 
 router = APIRouter()
+GLOBAL_HISTORY_TITLE_PATTERN = re.compile(r"^Historial\s*#\d+\s*$", re.IGNORECASE)
+
+
+def _display_title(puzzle: Puzzle) -> str:
+    """Muestra nombre tem?tico para globales legacy con t?tulo gen?rico."""
+    title = (puzzle.title or "").strip()
+    if (
+        puzzle.classroom_id is None
+        and GLOBAL_HISTORY_TITLE_PATTERN.match(title)
+        and (puzzle.theme or "").strip()
+    ):
+        return puzzle.theme.strip()
+    return title or (puzzle.theme or "").strip() or f"Crucigrama #{puzzle.id}"
 
 
 def _grid_size(grid_data: dict[str, object]) -> dict[str, int]:
@@ -64,7 +78,7 @@ def _blocked_cells(grid_data: dict[str, object]) -> list[list[int]]:
 
 
 def _clues(grid_data: dict[str, object]) -> list[ClueSchema]:
-    """Convierte las pistas estáticas sin exponer sus respuestas."""
+    """Convierte pistas al contrato unificado sin exponer respuestas."""
     raw = grid_data.get("clues")
     clues: list[ClueSchema] = []
     if isinstance(raw, list):
@@ -73,27 +87,45 @@ def _clues(grid_data: dict[str, object]) -> list[ClueSchema]:
                 continue
             number = item.get("number")
             direction = item.get("direction")
-            clue_text = item.get("clue_text")
             length = item.get("length")
-            if (
-                not isinstance(number, int)
-                or direction not in {"across", "down"}
-                or not isinstance(clue_text, str)
-                or not isinstance(length, int)
-            ):
+            if not isinstance(number, int) or direction not in {"across", "down"} or not isinstance(length, int):
                 continue
+
+            definition = item.get("definition")
+            clue_text = item.get("clue_text")
+            if not isinstance(definition, str):
+                definition = clue_text if isinstance(clue_text, str) else ""
+            if not isinstance(clue_text, str):
+                clue_text = definition
+            if not definition.strip():
+                # No inventar texto: si no hay definición, omitimos la pista rota.
+                continue
+
+            hint = item.get("hint")
             static_hint = item.get("static_hint")
             synonym_hint = item.get("synonym_hint")
+            if not isinstance(hint, str):
+                hint = synonym_hint if isinstance(synonym_hint, str) else (
+                    static_hint if isinstance(static_hint, str) else None
+                )
+
+            example = item.get("example")
             audio_url = item.get("audio_url")
+            origin = item.get("origin")
+            lineage = item.get("lineage")
             clues.append(
                 ClueSchema(
                     number=number,
                     direction=direction,
+                    answer=None,  # nunca exponer solución en detalle
+                    definition=definition,
+                    hint=hint if isinstance(hint, str) and hint.strip() else None,
+                    example=example if isinstance(example, str) and example.strip() else None,
+                    origin=origin if isinstance(origin, dict) else {},
+                    lineage=lineage if isinstance(lineage, dict) else {},
                     clue_text=clue_text,
                     static_hint=static_hint if isinstance(static_hint, str) else None,
-                    synonym_hint=(
-                        synonym_hint if isinstance(synonym_hint, str) else None
-                    ),
+                    synonym_hint=synonym_hint if isinstance(synonym_hint, str) else None,
                     audio_url=audio_url if isinstance(audio_url, str) else None,
                     length=length,
                 )
@@ -188,7 +220,7 @@ def puzzle_detail_response(puzzle: Puzzle) -> PuzzleDetailResponse:
     grid_data = puzzle_grid_data(puzzle)
     return PuzzleDetailResponse(
         id=puzzle.id,
-        title=puzzle.title,
+        title=_display_title(puzzle),
         cefr_level=getattr(puzzle.level, "value", puzzle.level),
         classroom_id=puzzle.classroom_id,
         grid_size=_grid_size(grid_data),
@@ -248,7 +280,7 @@ def list_puzzles(
     return [
         PuzzleSummary(
             id=puzzle.id,
-            title=puzzle.title,
+            title=_display_title(puzzle),
             theme=puzzle.theme,
             cefr_level=getattr(puzzle.level, "value", puzzle.level),
             classroom_id=puzzle.classroom_id,

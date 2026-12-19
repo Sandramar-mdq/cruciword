@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
@@ -19,6 +20,7 @@ from app.schemas.word_list import (
     WordListSummary,
     WordSummary,
 )
+from app.services.grid_generator import GridGenerationError, generate_puzzle
 from app.services.teacher_code_service import (
     code_status,
     create_teacher_code,
@@ -29,6 +31,8 @@ from models import (
     Classroom,
     Level,
     Puzzle,
+    PuzzleDirection,
+    PuzzleWord,
     TeacherEnablementCode,
     User,
     UserPracticeState,
@@ -65,6 +69,7 @@ def _word_summary(word: Word) -> WordSummary:
         theme=word.theme,
         definition_en=word.definition_en,
         synonym_hint=word.synonym_hint,
+        example=word.example,
         is_power=word.is_power,
     )
 
@@ -107,6 +112,7 @@ def _teacher_code_response(row: TeacherEnablementCode) -> TeacherCodeResponse:
 
 
 def _resolve_or_create_words(db: Session, word_ids: list[int], word_inputs: list) -> list[Word]:
+    """Resuelve/crea palabras sin mutar Words compartidos."""
     resolved: list[Word] = []
     seen: set[int] = set()
     if word_ids:
@@ -130,14 +136,57 @@ def _resolve_or_create_words(db: Session, word_ids: list[int], word_inputs: list
                 theme=payload.theme,
                 definition_en=payload.definition_en,
                 synonym_hint=payload.synonym_hint,
+                example=payload.example,
                 is_power=payload.is_power,
             )
             db.add(word)
             db.flush()
+        # No sobrescribir Word existente (puede ser compartido).
         if word.id not in seen:
             seen.add(word.id)
             resolved.append(word)
     return resolved
+
+
+def _list_title_pattern(word_list_id: int) -> re.Pattern[str]:
+    return re.compile(rf"\(lista\s+{word_list_id}\)(?:\s*#\d+)?\s*$", re.IGNORECASE)
+
+
+def _sync_global_puzzles_for_word_list(db: Session, word_list: WordList) -> None:
+    """Hook global: regenera o limpia snapshots stale de puzzles de lista global."""
+    pattern = _list_title_pattern(word_list.id)
+    puzzles = db.scalars(
+        select(Puzzle).where(Puzzle.classroom_id.is_(None)).order_by(Puzzle.id)
+    ).all()
+    puzzles = [p for p in puzzles if pattern.search((p.title or "").strip())]
+    if not puzzles:
+        return
+    try:
+        generated = generate_puzzle(word_list.words)
+    except GridGenerationError:
+        generated = None
+    for puzzle in puzzles:
+        puzzle.puzzle_words.clear()
+        if generated is None:
+            continue
+        puzzle.theme = generated.theme
+        puzzle.level = generated.level
+        puzzle.rows = generated.rows
+        puzzle.cols = generated.cols
+        for entry in generated.entries:
+            puzzle.puzzle_words.append(
+                PuzzleWord(
+                    word_id=entry.word_id,
+                    answer=entry.answer,
+                    clue_text=entry.clue_text,
+                    static_hint=entry.static_hint,
+                    audio_url=None,
+                    number=entry.number,
+                    direction=PuzzleDirection(entry.direction),
+                    row=entry.row,
+                    col=entry.col,
+                )
+            )
 
 
 @router.post("/users", response_model=UserResponse, status_code=status.HTTP_201_CREATED)
@@ -309,8 +358,10 @@ def update_global_word_list(
         row.name = payload.name
     if "description" in fields:
         row.description = payload.description
-    if "word_ids" in fields or "words" in fields:
+    words_changed = "word_ids" in fields or "words" in fields
+    if words_changed:
         row.words = _resolve_or_create_words(db, payload.word_ids or [], payload.words or [])
+        _sync_global_puzzles_for_word_list(db, row)
     db.add(row)
     db.commit()
     db.refresh(row)
@@ -324,6 +375,8 @@ def delete_global_word_list(
     admin: Annotated[User, Depends(require_admin)],
 ) -> Response:
     row = _word_list_or_404(db, word_list_id)
+    # Hook: invalida puzzles globales ligados por convención antes de borrar la lista.
+    _sync_global_puzzles_for_word_list(db, row)
     db.execute(delete(classroom_word_lists).where(classroom_word_lists.c.word_list_id == row.id))
     db.delete(row)
     db.commit()

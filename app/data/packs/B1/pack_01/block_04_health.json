@@ -1,0 +1,1719 @@
+{
+  "block_id": "B1-P01-B04",
+  "title": "Health",
+  "theme": "Life",
+  "order": 4,
+  "description": "Health and everyday wellbeing words.",
+  "level": "B1",
+  "minis": [
+    {
+      "mini_id": "B1-P01-B04-M01",
+      "title": "Health 1",
+      "level": "B1",
+      "theme": "Life",
+      "grid_size": {
+        "rows": 7,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 2,
+          "length": 4,
+          "answer": "WELL",
+          "clue": "In good health.",
+          "example": "I feel well.",
+          "source": "Oxford 3000",
+          "static_hint": "healthy",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 2,
+          "col": 4,
+          "length": 4,
+          "answer": "REST",
+          "clue": "To relax or sleep.",
+          "example": "Take a rest.",
+          "source": "Oxford 3000",
+          "static_hint": "break",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 3,
+          "col": 1,
+          "length": 5,
+          "answer": "SLEEP",
+          "clue": "To rest at night.",
+          "example": "I sleep eight hours.",
+          "source": "Oxford 3000",
+          "static_hint": "rest",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "In good health.",
+          "static_hint": "healthy",
+          "length": 4,
+          "answer": "WELL",
+          "definition": "In good health.",
+          "hint": "healthy"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "To relax or sleep.",
+          "static_hint": "break",
+          "length": 4,
+          "answer": "REST",
+          "definition": "To relax or sleep.",
+          "hint": "break"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "To rest at night.",
+          "static_hint": "rest",
+          "length": 5,
+          "answer": "SLEEP",
+          "definition": "To rest at night.",
+          "hint": "rest"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 2,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 2,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 3,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "WELL",
+        "2_down": "REST",
+        "3_across": "SLEEP"
+      }
+    },
+    {
+      "mini_id": "B1-P01-B04-M02",
+      "title": "Health 2",
+      "level": "B1",
+      "theme": "Life",
+      "grid_size": {
+        "rows": 7,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 2,
+          "length": 5,
+          "answer": "WATER",
+          "clue": "A clear drink.",
+          "example": "Drink water.",
+          "source": "Oxford 3000",
+          "static_hint": "liquid",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 2,
+          "col": 1,
+          "length": 4,
+          "answer": "CARE",
+          "clue": "To look after someone.",
+          "example": "We care for family.",
+          "source": "Oxford 3000",
+          "static_hint": "help",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 5,
+          "col": 1,
+          "length": 5,
+          "answer": "BREAD",
+          "clue": "A baked food.",
+          "example": "I eat bread.",
+          "source": "Oxford 3000",
+          "static_hint": "loaf",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "A clear drink.",
+          "static_hint": "liquid",
+          "length": 5,
+          "answer": "WATER",
+          "definition": "A clear drink.",
+          "hint": "liquid"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "clue_text": "To look after someone.",
+          "static_hint": "help",
+          "length": 4,
+          "answer": "CARE",
+          "definition": "To look after someone.",
+          "hint": "help"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "A baked food.",
+          "static_hint": "loaf",
+          "length": 5,
+          "answer": "BREAD",
+          "definition": "A baked food.",
+          "hint": "loaf"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 2,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_across",
+          "row": 2,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 5,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "WATER",
+        "2_across": "CARE",
+        "3_across": "BREAD"
+      }
+    },
+    {
+      "mini_id": "B1-P01-B04-M03",
+      "title": "Health 3",
+      "level": "B1",
+      "theme": "Life",
+      "grid_size": {
+        "rows": 6,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 4,
+          "length": 4,
+          "answer": "WELL",
+          "clue": "In good health.",
+          "example": "I feel well.",
+          "source": "Oxford 3000",
+          "static_hint": "healthy",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 2,
+          "col": 1,
+          "length": 4,
+          "answer": "CARE",
+          "clue": "To look after someone.",
+          "example": "We care for family.",
+          "source": "Oxford 3000",
+          "static_hint": "help",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 2,
+          "length": 4,
+          "answer": "MILK",
+          "clue": "A white drink.",
+          "example": "We drink milk.",
+          "source": "Oxford 3000",
+          "static_hint": "drink",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "In good health.",
+          "static_hint": "healthy",
+          "length": 4,
+          "answer": "WELL",
+          "definition": "In good health.",
+          "hint": "healthy"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "clue_text": "To look after someone.",
+          "static_hint": "help",
+          "length": 4,
+          "answer": "CARE",
+          "definition": "To look after someone.",
+          "hint": "help"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "A white drink.",
+          "static_hint": "drink",
+          "length": 4,
+          "answer": "MILK",
+          "definition": "A white drink.",
+          "hint": "drink"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_across",
+          "row": 2,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 4,
+          "col": 2,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "WELL",
+        "2_across": "CARE",
+        "3_across": "MILK"
+      }
+    },
+    {
+      "mini_id": "B1-P01-B04-M04",
+      "title": "Health 4",
+      "level": "B1",
+      "theme": "Life",
+      "grid_size": {
+        "rows": 10,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          9,
+          5
+        ],
+        [
+          9,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 3,
+          "length": 5,
+          "answer": "FRUIT",
+          "clue": "A sweet food from a plant.",
+          "example": "Fruit is good for you.",
+          "source": "Oxford 3000",
+          "static_hint": "produce",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 5,
+          "col": 1,
+          "length": 5,
+          "answer": "WATER",
+          "clue": "A clear drink.",
+          "example": "Drink water.",
+          "source": "Oxford 3000",
+          "static_hint": "liquid",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 5,
+          "col": 1,
+          "length": 4,
+          "answer": "WELL",
+          "clue": "In good health.",
+          "example": "I feel well.",
+          "source": "Oxford 3000",
+          "static_hint": "healthy",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "A sweet food from a plant.",
+          "static_hint": "produce",
+          "length": 5,
+          "answer": "FRUIT",
+          "definition": "A sweet food from a plant.",
+          "hint": "produce"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "clue_text": "A clear drink.",
+          "static_hint": "liquid",
+          "length": 5,
+          "answer": "WATER",
+          "definition": "A clear drink.",
+          "hint": "liquid"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "In good health.",
+          "static_hint": "healthy",
+          "length": 4,
+          "answer": "WELL",
+          "definition": "In good health.",
+          "hint": "healthy"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 3,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_across",
+          "row": 5,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 5,
+          "col": 1,
+          "direction": "down"
+        }
+      ],
+      "solutions": {
+        "1_down": "FRUIT",
+        "2_across": "WATER",
+        "2_down": "WELL"
+      }
+    },
+    {
+      "mini_id": "B1-P01-B04-M05",
+      "title": "Health 5",
+      "level": "B1",
+      "theme": "Life",
+      "grid_size": {
+        "rows": 7,
+        "cols": 8
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 3,
+          "length": 5,
+          "answer": "SLEEP",
+          "clue": "To rest at night.",
+          "example": "I sleep eight hours.",
+          "source": "Oxford 3000",
+          "static_hint": "rest",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 6,
+          "length": 4,
+          "answer": "REST",
+          "clue": "To relax or sleep.",
+          "example": "Take a rest.",
+          "source": "Oxford 3000",
+          "static_hint": "break",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 2,
+          "col": 1,
+          "length": 4,
+          "answer": "WELL",
+          "clue": "In good health.",
+          "example": "I feel well.",
+          "source": "Oxford 3000",
+          "static_hint": "healthy",
+          "synonym_hint": ""
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 2,
+          "length": 5,
+          "answer": "HEART",
+          "clue": "The organ that pumps blood.",
+          "example": "My heart beats fast.",
+          "source": "Oxford 3000",
+          "static_hint": "pump",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "To rest at night.",
+          "static_hint": "rest",
+          "length": 5,
+          "answer": "SLEEP",
+          "definition": "To rest at night.",
+          "hint": "rest"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "To relax or sleep.",
+          "static_hint": "break",
+          "length": 4,
+          "answer": "REST",
+          "definition": "To relax or sleep.",
+          "hint": "break"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "In good health.",
+          "static_hint": "healthy",
+          "length": 4,
+          "answer": "WELL",
+          "definition": "In good health.",
+          "hint": "healthy"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "clue_text": "The organ that pumps blood.",
+          "static_hint": "pump",
+          "length": 5,
+          "answer": "HEART",
+          "definition": "The organ that pumps blood.",
+          "hint": "pump"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 3,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 1,
+          "col": 6,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 2,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "4_across",
+          "row": 4,
+          "col": 2,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "SLEEP",
+        "2_down": "REST",
+        "3_across": "WELL",
+        "4_across": "HEART"
+      }
+    },
+    {
+      "mini_id": "B1-P01-B04-M06",
+      "title": "Health 6",
+      "level": "B1",
+      "theme": "Life",
+      "grid_size": {
+        "rows": 7,
+        "cols": 8
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 4,
+          "length": 5,
+          "answer": "WATER",
+          "clue": "A clear drink.",
+          "example": "Drink water.",
+          "source": "Oxford 3000",
+          "static_hint": "liquid",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 2,
+          "col": 3,
+          "length": 4,
+          "answer": "WALK",
+          "clue": "To move on foot.",
+          "example": "A short walk helps.",
+          "source": "Oxford 3000",
+          "static_hint": "stroll",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 5,
+          "col": 1,
+          "length": 5,
+          "answer": "HEART",
+          "clue": "The organ that pumps blood.",
+          "example": "My heart beats fast.",
+          "source": "Oxford 3000",
+          "static_hint": "pump",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "A clear drink.",
+          "static_hint": "liquid",
+          "length": 5,
+          "answer": "WATER",
+          "definition": "A clear drink.",
+          "hint": "liquid"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "clue_text": "To move on foot.",
+          "static_hint": "stroll",
+          "length": 4,
+          "answer": "WALK",
+          "definition": "To move on foot.",
+          "hint": "stroll"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "The organ that pumps blood.",
+          "static_hint": "pump",
+          "length": 5,
+          "answer": "HEART",
+          "definition": "The organ that pumps blood.",
+          "hint": "pump"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_across",
+          "row": 2,
+          "col": 3,
+          "direction": "across"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 5,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "WATER",
+        "2_across": "WALK",
+        "3_across": "HEART"
+      }
+    }
+  ]
+}

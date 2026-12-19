@@ -201,7 +201,29 @@ def _sanitize_clue(clue: object) -> dict[str, Any] | None:
         or not isinstance(length, int)
     ):
         return None
-    return {key: clue.get(key) for key in _CLUE_KEYS}
+    data = {key: clue.get(key) for key in _CLUE_KEYS}
+    definition = clue.get("definition")
+    if not isinstance(definition, str) or not definition.strip():
+        definition = clue_text
+    data["definition"] = definition
+    synonym_hint = clue.get("synonym_hint")
+    static_hint = clue.get("static_hint")
+    hint = clue.get("hint")
+    if not isinstance(hint, str) or not hint.strip():
+        if isinstance(synonym_hint, str) and synonym_hint.strip():
+            hint = synonym_hint
+        elif isinstance(static_hint, str) and static_hint.strip() and static_hint.strip() != definition.strip():
+            hint = static_hint
+        else:
+            hint = None
+    data["hint"] = hint
+    data["example"] = clue.get("example") if isinstance(clue.get("example"), str) and str(clue.get("example")).strip() else None
+    data["clue_text"] = clue_text
+    if isinstance(static_hint, str):
+        data["static_hint"] = static_hint
+    if isinstance(synonym_hint, str):
+        data["synonym_hint"] = synonym_hint
+    return data
 
 
 def _sanitize_placement(placement: object) -> dict[str, Any] | None:

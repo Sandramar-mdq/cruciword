@@ -240,27 +240,56 @@
     return items.map(function (w) {
       var word = String((w && w.word) || "").trim().toUpperCase();
       var tr = String((w && w.translation) || "").trim();
-      return tr ? (word + ", " + tr) : word;
+      var definitionEn = String((w && w.definition_en) || "").trim();
+      var hint = String((w && (w.synonym_hint != null ? w.synonym_hint : w.hint)) || "").trim();
+      var example = String((w && w.example) || "").trim();
+      if (!word) return "";
+      var fields = [word, tr, definitionEn, hint, example];
+      var sep = fields.join(" ").indexOf(",") >= 0 ? " | " : ", ";
+      return fields.join(sep);
     }).filter(Boolean).join("\n");
   }
 
+  function splitWordLine(line) {
+    if (line.indexOf("|") >= 0) return { parts: line.split("|"), sep: "|" };
+    if (line.indexOf("\t") >= 0) return { parts: line.split("\t"), sep: "\t" };
+    if (line.indexOf(",") >= 0) return { parts: line.split(","), sep: "," };
+    return { parts: line.split(":"), sep: ":" };
+  }
+
   function parseWordsText(text, listName) {
-    var raw = String(text || "").replace(/\r\n? /g, "\n");
+    var raw = String(text || "").replace(/\r\n?/g, "\n");
     var lines = raw.split(/\n|;/).map(function (l) { return l.trim(); }).filter(Boolean);
     var out = [];
     var seen = {};
     var errors = [];
     lines.forEach(function (line, idx) {
-      var parts = line.split(/[\t,|:]/);
-      var word = String(parts.shift() || "").trim().toUpperCase();
-      var translation = String(parts.join(",").trim() || "").trim();
+      var split = splitWordLine(line);
+      var parts = split.parts.map(function (p) { return String(p || "").trim(); });
+      if (parts.length < 5) {
+        errors.push("L?nea " + (idx + 1) + ": faltan columnas. Formato esperado (5): PALABRA, traducci?n, definici?n_en, pista/sin?nimo, ejemplo.");
+        return;
+      }
+      var word = String(parts[0] || "").trim().toUpperCase();
+      var translation = String(parts[1] || "").trim();
+      var definitionEn = String(parts[2] || "").trim();
+      var synonymHint = String(parts[3] || "").trim();
+      var example = String((split.sep === "," ? parts.slice(4).join(",") : parts.slice(4).join(split.sep)) || "").trim();
+      if (split.sep !== "," && parts.length > 5) {
+        errors.push("L?nea " + (idx + 1) + ": sobran columnas. Usa exactamente 5: PALABRA, traducci?n, definici?n_en, pista/sin?nimo, ejemplo.");
+        return;
+      }
       if (!word) { return; }
       if (!/^[A-Z]{2,15}$/.test(word)) {
-        errors.push("Línea " + (idx + 1) + ": \"" + word + "\" no es válido. Usa 2 a 15 letras A-Z (sin espacios ni acentos).");
+        errors.push("L?nea " + (idx + 1) + ": \"" + word + "\" no es v?lido. Usa 2 a 15 letras A-Z (sin espacios ni acentos).");
         return;
       }
       if (!translation) {
-        errors.push("Línea " + (idx + 1) + ": falta la traducción para " + word + " (formato: PALABRA, traducción).");
+        errors.push("L?nea " + (idx + 1) + ": falta la traducci?n para " + word + ".");
+        return;
+      }
+      if (!definitionEn) {
+        errors.push("L?nea " + (idx + 1) + ": falta la definici?n en ingl?s para " + word + " (columna 3).");
         return;
       }
       var key = word;
@@ -271,8 +300,9 @@
         translation: translation,
         level: "A1",
         theme: (String(listName || "").trim() || "General").slice(0, 60),
-        definition_en: translation,
-        synonym_hint: null,
+        definition_en: definitionEn,
+        synonym_hint: synonymHint || null,
+        example: example || null,
         is_power: false
       });
     });
@@ -336,12 +366,12 @@
           var detail = r.data || {};
           if (form.elements.list_id.value === String(item.id)) {
             wordsField.value = wordsToText(detail.words || []);
-            wordsField.placeholder = "Ejemplo:\nAPPLE, manzana\nHOUSE, casa";
+            wordsField.placeholder = "Ejemplo (5 columnas):\nAPPLE, manzana, a red fruit, red fruit, I eat an apple every day.\nHOUSE, casa, a place to live, home, My house is big.";
           }
         }).catch(function () {
           if (form.elements.list_id.value === String(item.id)) {
             wordsField.value = "";
-            wordsField.placeholder = "Ejemplo:\nAPPLE, manzana\nHOUSE, casa";
+            wordsField.placeholder = "Ejemplo (5 columnas):\nAPPLE, manzana, a red fruit, red fruit, I eat an apple every day.\nHOUSE, casa, a place to live, home, My house is big.";
             setStatus("[data-admin-lists-status]", "No se pudieron cargar las palabras de la lista. Puedes escribirlas de nuevo.");
           }
         });
@@ -374,7 +404,7 @@
       return;
     }
     if (!id && !parsed.words.length) {
-      setStatus("[data-admin-lists-status]", "Agrega al menos una palabra (formato: PALABRA, traducción).");
+      setStatus("[data-admin-lists-status]", "Agrega al menos una palabra (5 columnas: PALABRA, traducción, definición_en, pista/sinónimo, ejemplo).");
       return;
     }
     var payload = {

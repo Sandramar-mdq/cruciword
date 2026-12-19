@@ -1,0 +1,4 @@
+DETALLES PARA RESOLVER
+
+Detalle menor para anotar (no bloquea)
+El botón PALABRAS EN CONTEXTO queda con la flecha hacia arriba (^) aunque el bloque ya esté desplegado; vale la pena revisarlo cuando retomes los ajustes de UX junto con la visibilidad de las listas globales debajo de packs y el roce del select CRUCIGRAMA.

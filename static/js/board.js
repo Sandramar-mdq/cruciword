@@ -45,6 +45,68 @@
     return window.CruciPractice;
   }
 
+  function globalListIdFromDetail(detail) {
+    var client = practice();
+    if (client && typeof client.globalListIdFromDetail === "function") {
+      return client.globalListIdFromDetail(detail);
+    }
+    if (!detail || detail.pack_context) {
+      return null;
+    }
+    if (detail.classroom_id !== null && detail.classroom_id !== undefined) {
+      return null;
+    }
+    var match = /\(lista\s+(\d+)\)(?:\s*#\d+)?\s*$/i.exec(
+      String(detail.title || "").trim()
+    );
+    var id = match ? parseInt(match[1], 10) : NaN;
+    return isFinite(id) && id > 0 ? id : null;
+  }
+
+  function isStaleGlobalDetail(detail) {
+    var client = practice();
+    if (client && typeof client.isStaleGlobalDetail === "function") {
+      return client.isStaleGlobalDetail(detail);
+    }
+    if (!globalListIdFromDetail(detail)) {
+      return false;
+    }
+    return Array.isArray(detail.clues) && detail.clues.length > 5;
+  }
+
+  function recoverStaleGlobalDetail(stale, options) {
+    var listId = globalListIdFromDetail(stale);
+    var client = api();
+    if (
+      !listId ||
+      !client ||
+      typeof client.generateGlobalListPuzzle !== "function"
+    ) {
+      return Promise.resolve(null);
+    }
+    return client
+      .generateGlobalListPuzzle(listId)
+      .then(function (fresh) {
+        if (
+          !fresh ||
+          fresh.id === undefined ||
+          fresh.id === null ||
+          isStaleGlobalDetail(fresh)
+        ) {
+          return null;
+        }
+        render(fresh, { focusGrid: !!(options && options.focusGrid) });
+        ensurePuzzleOption(fresh.id);
+        if (puzzleSelect) {
+          puzzleSelect.value = String(fresh.id);
+        }
+        return fresh;
+      })
+      .catch(function () {
+        return null;
+      });
+  }
+
   function progressKey(detail) {
     if (detail && detail.pack_context) {
       return (
@@ -465,39 +527,37 @@
     return normalizedLeft.length > 0 && normalizedLeft === comparisonText(right);
   }
 
-  function selectedHint(item, entry) {
+  function clueDefinition(item) {
+    return normalizedPart((item && (item.definition || item.clue_text)) || "");
+  }
+
+  function clueHintText(item) {
+    if (!item) {
+      return "";
+    }
+    var definition = clueDefinition(item);
+    var hint = normalizedPart(item.hint || item.synonym_hint || item.static_hint);
+    if (hint && !sameText(hint, definition)) {
+      return hint;
+    }
+    return "";
+  }
+
+  function selectedHint(item) {
     if (!item) {
       return null;
     }
-    var definition = normalizedPart(item.clue_text);
-    var synonym = normalizedPart(item.synonym_hint);
-    if (synonym && !sameText(synonym, definition)) {
-      return { label: "Sinónimo", text: synonym };
-    }
-    var hint = normalizedPart(item.static_hint);
-    if (hint && !sameText(hint, definition) && !sameText(hint, synonym)) {
-      return { label: "Pista", text: hint };
-    }
-    var resolved = entry || findEntry(item.number + "_" + item.direction);
-    var example = normalizedPart(resolved && resolved.example);
-    if (
-      example &&
-      !sameText(example, definition) &&
-      !sameText(example, hint) &&
-      !sameText(example, synonym)
-    ) {
-      return { label: "Ejemplo", text: example };
+    var hint = clueHintText(item);
+    if (hint) {
+      var label = sameText(hint, normalizedPart(item.synonym_hint)) ? "Sinónimo" : "Pista";
+      return { label: label, text: hint };
     }
     return null;
   }
 
-  function speechText(item, entry) {
-    var definition = normalizedPart(item && item.clue_text);
-    var help = selectedHint(item, entry);
-    var parts = [definition, help && help.text].filter(function (part) {
-      return part && part.length > 0;
-    });
-    return parts.length ? parts.join(". ") + "." : "";
+  function speechText(item) {
+    var definition = clueDefinition(item);
+    return definition ? definition + "." : "";
   }
 
   function resetHint() {
@@ -512,15 +572,15 @@
     }
   }
 
-  function hintMessage(item, entry) {
+  function hintMessage(item) {
     if (!item) {
       return "";
     }
-    var help = selectedHint(item, entry);
+    var help = selectedHint(item);
     if (help) {
       return help.label + ": " + help.text;
     }
-    return item.length ? "La palabra tiene " + item.length + " letras." : "";
+    return "Escucha la definición y fíjate en la palabra activa.";
   }
 
   function showHint() {
@@ -528,12 +588,9 @@
     var message = hintMessage(item);
 
     if (!message && clue) {
-      var synonym = normalizedPart(clue.getAttribute("data-clue-synonym"));
       var fallback = normalizedPart(clue.getAttribute("data-clue-hint-text"));
       var definition = normalizedPart(clue.getAttribute("data-clue-definition"));
-      if (synonym && !sameText(synonym, definition)) {
-        message = "Sinónimo: " + synonym;
-      } else if (fallback && !sameText(fallback, definition)) {
+      if (fallback && !sameText(fallback, definition)) {
         message = "Pista: " + fallback;
       }
     }
@@ -602,17 +659,16 @@
       return;
     }
     state.activeClueKey = String(clueKey);
-    var entry = findEntry(clueKey);
-    var synonym = normalizedPart(item.synonym_hint);
-    var hint = normalizedPart(item.static_hint);
-    var example = normalizedPart(entry && entry.example);
+    var definition = clueDefinition(item);
+    var hint = clueHintText(item);
+    var example = normalizedPart(item.example);
     if (clue) {
-      clue.setAttribute("data-clue-text", item.clue_text);
-      clue.setAttribute("data-clue-definition", item.clue_text);
-      clue.setAttribute("data-clue-synonym", synonym);
+      clue.setAttribute("data-clue-text", definition);
+      clue.setAttribute("data-clue-definition", definition);
+      clue.setAttribute("data-clue-synonym", normalizedPart(item.synonym_hint));
       clue.setAttribute("data-clue-hint-text", hint);
       clue.setAttribute("data-clue-example", example);
-      clue.setAttribute("data-clue-audio-text", speechText(item, entry));
+      clue.setAttribute("data-clue-audio-text", speechText(item));
       clue.setAttribute("data-clue-key", state.activeClueKey);
     }
     if (clueNumber) {
@@ -620,7 +676,7 @@
         "Pista " + item.number + " · definición y ayuda en inglés";
     }
     if (clueCopy) {
-      clueCopy.textContent = item.clue_text;
+      clueCopy.textContent = definition;
     }
     resetHint();
     if (clueList) {
@@ -797,9 +853,10 @@
       button.type = "button";
       button.className = "cw-clue";
       button.setAttribute("data-focus-clue", item.number + "_" + item.direction);
-      label.textContent = item.number + " · " + (item.direction === "across" ? "HORIZONTAL" : "VERTICAL");
+      var directionLabel = item.direction === "across" ? "HORIZONTAL" : "VERTICAL";
+      label.textContent = item.number + " · " + directionLabel;
       button.appendChild(label);
-      button.appendChild(document.createTextNode(" " + item.clue_text));
+      button.appendChild(document.createTextNode(" " + (clueDefinition(item) || "")));
       listItem.appendChild(button);
       clueList.appendChild(listItem);
     });
@@ -1015,6 +1072,9 @@
     return api()
       .request("/api/puzzles/" + id, { auth: true })
       .then(function (result) {
+        if (isStaleGlobalDetail(result.data)) {
+          return recoverStaleGlobalDetail(result.data, { focusGrid: false });
+        }
         render(result.data);
         return result.data;
       })
@@ -1025,6 +1085,9 @@
             ? client.getCachedDetail()
             : null;
         if (cached && String(cached.id) === String(id)) {
+          if (isStaleGlobalDetail(cached)) {
+            return recoverStaleGlobalDetail(cached, { focusGrid: false });
+          }
           render(cached, { focusGrid: false });
           return cached;
         }

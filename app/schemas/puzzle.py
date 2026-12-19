@@ -1,16 +1,22 @@
 from __future__ import annotations
 
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
 
 class ClueSchema(BaseModel):
-    """Pista estática de una palabra del crucigrama."""
+    """Entrada jugable: contrato unificado + campos legados de compatibilidad."""
 
     number: int
     direction: Literal["across", "down"]
-    clue_text: str
+    definition: str
+    hint: str | None = None
+    example: str | None = None
+    origin: dict[str, Any] = Field(default_factory=dict)
+    lineage: dict[str, Any] = Field(default_factory=dict)
+    # Legado (compat, solo salida): no usar como fuente can��nica en UI nueva.
+    clue_text: str = ""
     static_hint: str | None = None
     synonym_hint: str | None = None
     audio_url: str | None = None

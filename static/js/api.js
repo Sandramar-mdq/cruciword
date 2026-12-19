@@ -401,6 +401,25 @@
     });
   }
 
+  function listGlobalWordLists() {
+    return request("/api/word-lists/global", { auth: false }).then(function (result) {
+      return Array.isArray(result.data) ? result.data : [];
+    });
+  }
+
+  function generateGlobalListPuzzle(listId) {
+    var id = parseInt(listId, 10);
+    if (!isFinite(id) || id <= 0) {
+      return Promise.resolve(null);
+    }
+    return request("/api/word-lists/global/" + id + "/puzzles", {
+      method: "POST",
+      auth: false
+    }).then(function (result) {
+      return result.data;
+    });
+  }
+
   function listClassroomLists(classroomId) {
     var id = parseInt(classroomId, 10);
     if (!isFinite(id) || id <= 0) {
@@ -989,6 +1008,8 @@
     getClassroom: getClassroom,
     updateClassroom: updateClassroom,
     listWordLists: listWordLists,
+    listGlobalWordLists: listGlobalWordLists,
+    generateGlobalListPuzzle: generateGlobalListPuzzle,
     listClassroomLists: listClassroomLists,
     assignClassroomLists: assignClassroomLists,
     unassignClassroomList: unassignClassroomList,

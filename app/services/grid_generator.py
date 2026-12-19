@@ -48,6 +48,7 @@ class GeneratedEntry:
     direction: Direction
     row: int
     col: int
+    example: str | None = None
 
 
 @dataclass(frozen=True)
@@ -253,7 +254,11 @@ def _usable_words(words: Sequence[Word]) -> list[tuple[str, Word]]:
     return usable
 
 
-def generate_puzzle(words: Sequence[Word]) -> GeneratedPuzzle:
+def generate_puzzle(
+    words: Sequence[Word],
+    *,
+    max_dimension: int = MAX_GRID_DIMENSION,
+) -> GeneratedPuzzle:
     """Arma un crucigrama conectado usando solo el banco léxico local."""
     if len(words) < MIN_WORDS:
         raise GridGenerationError(
@@ -281,7 +286,7 @@ def generate_puzzle(words: Sequence[Word]) -> GeneratedPuzzle:
         )
 
     normalized, rows, cols = _normalize(placed)
-    if rows > MAX_GRID_DIMENSION or cols > MAX_GRID_DIMENSION:
+    if rows > max_dimension or cols > max_dimension:
         raise GridGenerationError(
             "La grilla sería demasiado grande. "
             "Probá con palabras más cortas o con una lista más breve."
@@ -293,6 +298,7 @@ def generate_puzzle(words: Sequence[Word]) -> GeneratedPuzzle:
     for number, item in _numbered_entries(normalized):
         source = lookup[item.word]
         synonym_hint = (source.synonym_hint or "").strip() or None
+        example = (source.example or "").strip() or None
         static_hint = synonym_hint
         entries.append(
             GeneratedEntry(
@@ -305,6 +311,7 @@ def generate_puzzle(words: Sequence[Word]) -> GeneratedPuzzle:
                 direction=item.direction,
                 row=item.row,
                 col=item.col,
+                example=example,
             )
         )
         grid_entries.append(
@@ -318,6 +325,7 @@ def generate_puzzle(words: Sequence[Word]) -> GeneratedPuzzle:
                 row=item.row,
                 col=item.col,
                 synonym_hint=synonym_hint,
+                example=example,
             )
         )
 

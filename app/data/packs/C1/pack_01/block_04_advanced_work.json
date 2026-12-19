@@ -1,0 +1,1631 @@
+{
+  "block_id": "C1-P01-B04",
+  "title": "Advanced work",
+  "theme": "Work",
+  "order": 4,
+  "description": "Advanced work and responsibility words.",
+  "level": "C1",
+  "minis": [
+    {
+      "mini_id": "C1-P01-B04-M01",
+      "title": "Advanced work 1",
+      "level": "C1",
+      "theme": "Work",
+      "grid_size": {
+        "rows": 6,
+        "cols": 6
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 1,
+          "length": 4,
+          "answer": "PLAN",
+          "clue": "A detailed method for later.",
+          "example": "We plan the work.",
+          "source": "Oxford 3000",
+          "static_hint": "scheme",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 3,
+          "length": 4,
+          "answer": "RATE",
+          "clue": "How fast something happens.",
+          "example": "The rate is low.",
+          "source": "Oxford 3000",
+          "static_hint": "speed",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 2,
+          "col": 1,
+          "length": 4,
+          "answer": "LEAD",
+          "clue": "To guide a group.",
+          "example": "She leads the team.",
+          "source": "Oxford 3000",
+          "static_hint": "guide",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "A detailed method for later.",
+          "static_hint": "scheme",
+          "length": 4,
+          "answer": "PLAN",
+          "definition": "A detailed method for later.",
+          "hint": "scheme"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "How fast something happens.",
+          "static_hint": "speed",
+          "length": 4,
+          "answer": "RATE",
+          "definition": "How fast something happens.",
+          "hint": "speed"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "To guide a group.",
+          "static_hint": "guide",
+          "length": 4,
+          "answer": "LEAD",
+          "definition": "To guide a group.",
+          "hint": "guide"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 1,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 1,
+          "col": 3,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 2,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "PLAN",
+        "2_down": "RATE",
+        "3_across": "LEAD"
+      }
+    },
+    {
+      "mini_id": "C1-P01-B04-M02",
+      "title": "Advanced work 2",
+      "level": "C1",
+      "theme": "Work",
+      "grid_size": {
+        "rows": 6,
+        "cols": 9
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 1,
+          "col": 4,
+          "length": 4,
+          "answer": "TASK",
+          "clue": "A piece of work you must do.",
+          "example": "Finish the task.",
+          "source": "Oxford 3000",
+          "static_hint": "duty",
+          "synonym_hint": ""
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 4,
+          "length": 4,
+          "answer": "TEAM",
+          "clue": "A group working together.",
+          "example": "Our team is ready.",
+          "source": "Oxford 3000",
+          "static_hint": "group",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 2,
+          "col": 1,
+          "length": 4,
+          "answer": "ROLE",
+          "clue": "The part someone plays in a group.",
+          "example": "Her role is clear.",
+          "source": "Oxford 3000",
+          "static_hint": "position",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "across",
+          "clue_text": "A piece of work you must do.",
+          "static_hint": "duty",
+          "length": 4,
+          "answer": "TASK",
+          "definition": "A piece of work you must do.",
+          "hint": "duty"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "A group working together.",
+          "static_hint": "group",
+          "length": 4,
+          "answer": "TEAM",
+          "definition": "A group working together.",
+          "hint": "group"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "clue_text": "The part someone plays in a group.",
+          "static_hint": "position",
+          "length": 4,
+          "answer": "ROLE",
+          "definition": "The part someone plays in a group.",
+          "hint": "position"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_across",
+          "row": 1,
+          "col": 4,
+          "direction": "across"
+        },
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_across",
+          "row": 2,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_across": "TASK",
+        "1_down": "TEAM",
+        "2_across": "ROLE"
+      }
+    },
+    {
+      "mini_id": "C1-P01-B04-M03",
+      "title": "Advanced work 3",
+      "level": "C1",
+      "theme": "Work",
+      "grid_size": {
+        "rows": 6,
+        "cols": 8
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 1,
+          "col": 1,
+          "length": 4,
+          "answer": "GOAL",
+          "clue": "A target you work toward.",
+          "example": "The goal is clear.",
+          "source": "Oxford 3000",
+          "static_hint": "aim",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 4,
+          "length": 4,
+          "answer": "LEAD",
+          "clue": "To guide a group.",
+          "example": "She leads the team.",
+          "source": "Oxford 3000",
+          "static_hint": "guide",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 3,
+          "col": 3,
+          "length": 4,
+          "answer": "FAIR",
+          "clue": "Treating people equally.",
+          "example": "The decision was fair.",
+          "source": "Oxford 3000",
+          "static_hint": "just",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "across",
+          "clue_text": "A target you work toward.",
+          "static_hint": "aim",
+          "length": 4,
+          "answer": "GOAL",
+          "definition": "A target you work toward.",
+          "hint": "aim"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "To guide a group.",
+          "static_hint": "guide",
+          "length": 4,
+          "answer": "LEAD",
+          "definition": "To guide a group.",
+          "hint": "guide"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "Treating people equally.",
+          "static_hint": "just",
+          "length": 4,
+          "answer": "FAIR",
+          "definition": "Treating people equally.",
+          "hint": "just"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_across",
+          "row": 1,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 1,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 3,
+          "col": 3,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_across": "GOAL",
+        "2_down": "LEAD",
+        "3_across": "FAIR"
+      }
+    },
+    {
+      "mini_id": "C1-P01-B04-M04",
+      "title": "Advanced work 4",
+      "level": "C1",
+      "theme": "Work",
+      "grid_size": {
+        "rows": 6,
+        "cols": 8
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 1,
+          "col": 1,
+          "length": 4,
+          "answer": "FAIR",
+          "clue": "Treating people equally.",
+          "example": "The decision was fair.",
+          "source": "Oxford 3000",
+          "static_hint": "just",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 4,
+          "length": 4,
+          "answer": "ROLE",
+          "clue": "The part someone plays in a group.",
+          "example": "Her role is clear.",
+          "source": "Oxford 3000",
+          "static_hint": "position",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 3,
+          "col": 3,
+          "length": 4,
+          "answer": "PLAN",
+          "clue": "A detailed method for later.",
+          "example": "We plan the work.",
+          "source": "Oxford 3000",
+          "static_hint": "scheme",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "across",
+          "clue_text": "Treating people equally.",
+          "static_hint": "just",
+          "length": 4,
+          "answer": "FAIR",
+          "definition": "Treating people equally.",
+          "hint": "just"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "The part someone plays in a group.",
+          "static_hint": "position",
+          "length": 4,
+          "answer": "ROLE",
+          "definition": "The part someone plays in a group.",
+          "hint": "position"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "A detailed method for later.",
+          "static_hint": "scheme",
+          "length": 4,
+          "answer": "PLAN",
+          "definition": "A detailed method for later.",
+          "hint": "scheme"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_across",
+          "row": 1,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 1,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 3,
+          "col": 3,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_across": "FAIR",
+        "2_down": "ROLE",
+        "3_across": "PLAN"
+      }
+    },
+    {
+      "mini_id": "C1-P01-B04-M05",
+      "title": "Advanced work 5",
+      "level": "C1",
+      "theme": "Work",
+      "grid_size": {
+        "rows": 6,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 2,
+          "length": 4,
+          "answer": "FAIR",
+          "clue": "Treating people equally.",
+          "example": "The decision was fair.",
+          "source": "Oxford 3000",
+          "static_hint": "just",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 2,
+          "col": 1,
+          "length": 4,
+          "answer": "RATE",
+          "clue": "How fast something happens.",
+          "example": "The rate is low.",
+          "source": "Oxford 3000",
+          "static_hint": "speed",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 2,
+          "length": 4,
+          "answer": "ROLE",
+          "clue": "The part someone plays in a group.",
+          "example": "Her role is clear.",
+          "source": "Oxford 3000",
+          "static_hint": "position",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "Treating people equally.",
+          "static_hint": "just",
+          "length": 4,
+          "answer": "FAIR",
+          "definition": "Treating people equally.",
+          "hint": "just"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "clue_text": "How fast something happens.",
+          "static_hint": "speed",
+          "length": 4,
+          "answer": "RATE",
+          "definition": "How fast something happens.",
+          "hint": "speed"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "The part someone plays in a group.",
+          "static_hint": "position",
+          "length": 4,
+          "answer": "ROLE",
+          "definition": "The part someone plays in a group.",
+          "hint": "position"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 2,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_across",
+          "row": 2,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 4,
+          "col": 2,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "FAIR",
+        "2_across": "RATE",
+        "3_across": "ROLE"
+      }
+    },
+    {
+      "mini_id": "C1-P01-B04-M06",
+      "title": "Advanced work 6",
+      "level": "C1",
+      "theme": "Work",
+      "grid_size": {
+        "rows": 7,
+        "cols": 9
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          8
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 6,
+          "length": 4,
+          "answer": "PLAN",
+          "clue": "A detailed method for later.",
+          "example": "We plan the work.",
+          "source": "Oxford 3000",
+          "static_hint": "scheme",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 2,
+          "col": 4,
+          "length": 4,
+          "answer": "ROLE",
+          "clue": "The part someone plays in a group.",
+          "example": "Her role is clear.",
+          "source": "Oxford 3000",
+          "static_hint": "position",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 2,
+          "col": 4,
+          "length": 4,
+          "answer": "RULE",
+          "clue": "An official instruction.",
+          "example": "Follow the rule.",
+          "source": "Oxford 3000",
+          "static_hint": "regulation",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 1,
+          "length": 4,
+          "answer": "GOAL",
+          "clue": "A target you work toward.",
+          "example": "The goal is clear.",
+          "source": "Oxford 3000",
+          "static_hint": "aim",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "A detailed method for later.",
+          "static_hint": "scheme",
+          "length": 4,
+          "answer": "PLAN",
+          "definition": "A detailed method for later.",
+          "hint": "scheme"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "clue_text": "The part someone plays in a group.",
+          "static_hint": "position",
+          "length": 4,
+          "answer": "ROLE",
+          "definition": "The part someone plays in a group.",
+          "hint": "position"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "An official instruction.",
+          "static_hint": "regulation",
+          "length": 4,
+          "answer": "RULE",
+          "definition": "An official instruction.",
+          "hint": "regulation"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "A target you work toward.",
+          "static_hint": "aim",
+          "length": 4,
+          "answer": "GOAL",
+          "definition": "A target you work toward.",
+          "hint": "aim"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 6,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_across",
+          "row": 2,
+          "col": 4,
+          "direction": "across"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 2,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 4,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "PLAN",
+        "2_across": "ROLE",
+        "2_down": "RULE",
+        "3_across": "GOAL"
+      }
+    }
+  ]
+}

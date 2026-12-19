@@ -253,7 +253,8 @@ def _inline_word(word: str, translation: str) -> dict[str, object]:
         "level": "A1",
         "theme": "Food",
         "definition_en": f"Definition of {word}.",
-        "synonym_hint": None,
+        "synonym_hint": f"hint {word.lower()}",
+        "example": f"I use {word.lower()} here.",
     }
 
 
@@ -271,7 +272,11 @@ def test_teacher_creates_and_edits_word_list_with_inline_words(
         json={"name": "Frutas", "words": [_inline_word("apple", "manzana")]},
     )
     assert created.status_code == 201
-    assert created.json()["words"][0]["word"] == "APPLE"
+    created_word = created.json()["words"][0]
+    assert created_word["word"] == "APPLE"
+    assert created_word["definition_en"] == "Definition of apple."
+    assert created_word["synonym_hint"] == "hint apple"
+    assert created_word["example"] == "I use apple here."
 
     patched = client.patch(
         f"/api/classrooms/{classroom['id']}/word-lists/{created.json()['id']}",
@@ -288,11 +293,15 @@ def test_teacher_creates_and_edits_word_list_with_inline_words(
     assert body["name"] == "Frutas nuevas"
     assert body["description"] == "Lista editada"
     assert [item["word"] for item in body["words"]] == ["LEMON"]
+    assert body["words"][0]["synonym_hint"] == "hint lemon"
+    assert body["words"][0]["example"] == "I use lemon here."
 
     with session_factory() as db:
         stored = db.scalar(select(Word).where(Word.word == "LEMON", Word.level == Level.A1))
         word_list = db.scalar(select(WordList).where(WordList.id == body["id"]))
         assert stored is not None
+        assert stored.synonym_hint == "hint lemon"
+        assert stored.example == "I use lemon here."
         assert word_list is not None
         assert [word.word for word in word_list.words] == ["LEMON"]
 
@@ -443,3 +452,183 @@ def test_student_cannot_generate_puzzle(
     )
 
     assert response.status_code == 403
+
+def test_generate_puzzle_uses_updated_english_clue_for_existing_word(
+    test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
+) -> None:
+    client, session_factory = test_env
+    headers = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_auth=admin_headers)
+    classroom = _create_classroom(client, headers)
+    with session_factory() as db:
+        db.add(
+            Word(
+                word="MARCH",
+                translation="marzo",
+                level=Level.A1,
+                theme="Calendar",
+                definition_en="marzo",
+                synonym_hint=None,
+            )
+        )
+        db.commit()
+
+    created = client.post(
+        f"/api/classrooms/{classroom['id']}/word-lists",
+        headers=headers,
+        json={
+            "name": "Meses",
+            "words": [
+                {
+                    "word": "MARCH",
+                    "translation": "marzo",
+                    "level": "A1",
+                    "theme": "Calendar",
+                    "definition_en": "early autumn",
+                    "synonym_hint": None,
+                    "is_power": False,
+                },
+                _inline_word("charm", "encanto"),
+            ],
+        },
+    ).json()
+
+    response = client.post(
+        f"/api/classrooms/{classroom['id']}/word-lists/{created['id']}/puzzles",
+        headers=headers,
+    )
+
+    assert response.status_code == 201
+    clues = [item["clue_text"] for item in response.json()["clues"]]
+    assert "early autumn" in clues
+    assert "marzo" not in clues
+
+def test_global_word_list_detail_preserves_example_for_edit(
+    test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
+) -> None:
+    client, _ = test_env
+
+    created = client.post(
+        "/api/admin/word-lists",
+        headers=admin_headers,
+        json={
+            "name": "Global con contexto",
+            "words": [
+                {
+                    "word": "MARCH",
+                    "translation": "marzo",
+                    "level": "A1",
+                    "theme": "Calendar",
+                    "definition_en": "early autumn",
+                    "synonym_hint": "third month",
+                    "example": "We march in March.",
+                    "is_power": False,
+                }
+            ],
+        },
+    )
+    assert created.status_code == 201
+    list_id = created.json()["id"]
+
+    detail = client.get(f"/api/admin/word-lists/{list_id}", headers=admin_headers)
+    assert detail.status_code == 200
+    word = detail.json()["words"][0]
+    assert word["definition_en"] == "early autumn"
+    assert word["synonym_hint"] == "third month"
+    assert word["example"] == "We march in March."
+
+
+def test_inline_word_rejects_missing_definition_en(
+    test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
+) -> None:
+    client, _ = test_env
+    headers = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_auth=admin_headers)
+    classroom = _create_classroom(client, headers)
+
+    response = client.post(
+        f"/api/classrooms/{classroom['id']}/word-lists",
+        headers=headers,
+        json={
+            "name": "Incompleta",
+            "words": [
+                {
+                    "word": "APPLE",
+                    "translation": "manzana",
+                    "level": "A1",
+                    "theme": "Food",
+                    "synonym_hint": "fruit",
+                    "example": "I eat an apple.",
+                }
+            ],
+        },
+    )
+
+    assert response.status_code == 422
+    assert "definition_en" in str(response.json())
+
+
+def test_inline_word_accepts_hint_alias_for_synonym_hint(
+    test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
+) -> None:
+    client, _ = test_env
+    headers = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_auth=admin_headers)
+    classroom = _create_classroom(client, headers)
+
+    response = client.post(
+        f"/api/classrooms/{classroom['id']}/word-lists",
+        headers=headers,
+        json={
+            "name": "Alias",
+            "words": [
+                {
+                    "word": "PEAR",
+                    "translation": "pera",
+                    "level": "A1",
+                    "theme": "Food",
+                    "definition_en": "A sweet green fruit.",
+                    "hint": "green fruit",
+                    "example": "A pear is sweet.",
+                }
+            ],
+        },
+    )
+
+    assert response.status_code == 201
+    word = response.json()["words"][0]
+    assert word["synonym_hint"] == "green fruit"
+    assert word["example"] == "A pear is sweet."
+
+
+def test_generated_puzzle_payload_includes_words_in_context_examples(
+    test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
+) -> None:
+    client, _ = test_env
+    headers = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_auth=admin_headers)
+    classroom = _create_classroom(client, headers)
+
+    created = client.post(
+        f"/api/classrooms/{classroom['id']}/word-lists",
+        headers=headers,
+        json={
+            "name": "Contexto generado",
+            "words": [_inline_word("apple", "manzana"), _inline_word("grape", "uva")],
+        },
+    )
+    assert created.status_code == 201
+
+    response = client.post(
+        f"/api/classrooms/{classroom['id']}/word-lists/{created.json()['id']}/puzzles",
+        headers=headers,
+    )
+    body = response.json()
+
+    assert response.status_code == 201
+    assert len(body["clues"]) == 2
+    assert {clue["example"] for clue in body["clues"]} == {
+        "I use apple here.",
+        "I use grape here.",
+    }

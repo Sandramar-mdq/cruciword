@@ -8,6 +8,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_current_user
+from app.api.routes.word_lists import is_stale_global_list_puzzle
 from app.db.database import get_db
 from app.schemas.practice import (
     PracticeLevel,
@@ -42,6 +43,11 @@ def _validate_selection(selection: PracticeSelection, db: Session) -> PracticeLe
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail="Crucigrama no encontrado.",
+            )
+        if is_stale_global_list_puzzle(puzzle):
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                detail="El crucigrama de la lista global supera el máximo de 5 palabras.",
             )
         return _level(getattr(puzzle.level, "value", puzzle.level))
 
@@ -97,6 +103,10 @@ def read_practice_state(
     )
     if row is None:
         return None
+    if row.source == "puzzles" and row.puzzle_id is not None:
+        puzzle = db.get(Puzzle, row.puzzle_id)
+        if puzzle is not None and is_stale_global_list_puzzle(puzzle):
+            return None
     return _response(row)
 
 

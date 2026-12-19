@@ -48,11 +48,26 @@ def test_grid_spec_is_mathematically_coherent(spec: GridSpec) -> None:
 
 
 def test_grid_specs_cover_all_cefr_levels() -> None:
-    assert {spec.level for spec in GRID_SPECS} == set(Level)
+    levels = [spec.level for spec in GRID_SPECS]
+    assert set(levels) == set(Level)
+    assert all(levels.count(level) >= 1 for level in Level)
+    assert levels.count(Level.B1) >= 3
+    assert levels.count(Level.B2) >= 3
+    assert levels.count(Level.C1) >= 3
+
+
+def test_grid_spec_examples_are_not_empty() -> None:
+    assert all(word.example.strip() for spec in GRID_SPECS for word in spec.words)
+
+
+def _spec(title: str, level: Level) -> GridSpec:
+    matches = [spec for spec in GRID_SPECS if spec.title == title and spec.level == level]
+    assert len(matches) == 1
+    return matches[0]
 
 
 def test_a1_grid_has_five_clean_connected_words() -> None:
-    data = build_grid_data(GRID_SPECS[0])
+    data = build_grid_data(_spec("Primeras palabras", Level.A1))
     placements = data["placements"]
     solutions = data["solutions"]
 

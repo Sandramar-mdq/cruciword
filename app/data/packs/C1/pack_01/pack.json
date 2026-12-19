@@ -1,0 +1,45 @@
+{
+  "pack_id": "C1-P01",
+  "level": "C1",
+  "title": "C1 Starter Pack 1",
+  "version": 1,
+  "seed": 2026,
+  "blocks": [
+    {
+      "block_id": "C1-P01-B01",
+      "title": "Precise language",
+      "theme": "Language",
+      "order": 1,
+      "description": "Precise and careful language words.",
+      "file": "block_01_precise_language.json",
+      "mini_count": 6
+    },
+    {
+      "block_id": "C1-P01-B02",
+      "title": "Abstract thought",
+      "theme": "Ideas",
+      "order": 2,
+      "description": "Words for ideas and careful thought.",
+      "file": "block_02_abstract_thought.json",
+      "mini_count": 6
+    },
+    {
+      "block_id": "C1-P01-B03",
+      "title": "Subtle meaning",
+      "theme": "Language",
+      "order": 3,
+      "description": "Words for nuance and interpretation.",
+      "file": "block_03_subtle_meaning.json",
+      "mini_count": 6
+    },
+    {
+      "block_id": "C1-P01-B04",
+      "title": "Advanced work",
+      "theme": "Work",
+      "order": 4,
+      "description": "Advanced work and responsibility words.",
+      "file": "block_04_advanced_work.json",
+      "mini_count": 6
+    }
+  ]
+}

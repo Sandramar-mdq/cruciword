@@ -84,6 +84,7 @@ def _seed_preview_grid() -> dict[str, object]:
             row=word.row,
             col=word.col,
             synonym_hint=synonym_hints.get((word.word, preview.level)),
+            example=word.example,
         )
         for number, word in enumerate(ordered, start=1)
     ]

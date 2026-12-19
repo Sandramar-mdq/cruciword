@@ -1,0 +1,1432 @@
+{
+  "block_id": "B2-P01-B01",
+  "title": "Work goals",
+  "theme": "Goals",
+  "order": 1,
+  "description": "Goals, plans, and work words.",
+  "level": "B2",
+  "minis": [
+    {
+      "mini_id": "B2-P01-B01-M01",
+      "title": "Work goals 1",
+      "level": "B2",
+      "theme": "Goals",
+      "grid_size": {
+        "rows": 7,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 5,
+          "length": 4,
+          "answer": "GOAL",
+          "clue": "Something you want to reach.",
+          "example": "Her goal is to pass.",
+          "source": "Oxford 3000",
+          "static_hint": "target",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 2,
+          "col": 1,
+          "length": 4,
+          "answer": "TASK",
+          "clue": "A piece of work you must do.",
+          "example": "Finish the task.",
+          "source": "Oxford 3000",
+          "static_hint": "duty",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 1,
+          "length": 5,
+          "answer": "SKILL",
+          "clue": "An ability you learn.",
+          "example": "This skill is useful.",
+          "source": "Oxford 3000",
+          "static_hint": "talent",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "Something you want to reach.",
+          "static_hint": "target",
+          "length": 4,
+          "answer": "GOAL",
+          "definition": "Something you want to reach.",
+          "hint": "target"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "A piece of work you must do.",
+          "static_hint": "duty",
+          "length": 4,
+          "answer": "TASK",
+          "definition": "A piece of work you must do.",
+          "hint": "duty"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "An ability you learn.",
+          "static_hint": "talent",
+          "length": 5,
+          "answer": "SKILL",
+          "definition": "An ability you learn.",
+          "hint": "talent"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 5,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 2,
+          "col": 1,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 4,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "GOAL",
+        "2_down": "TASK",
+        "3_across": "SKILL"
+      }
+    },
+    {
+      "mini_id": "B2-P01-B01-M02",
+      "title": "Work goals 2",
+      "level": "B2",
+      "theme": "Goals",
+      "grid_size": {
+        "rows": 6,
+        "cols": 8
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 3,
+          "length": 4,
+          "answer": "TASK",
+          "clue": "A piece of work you must do.",
+          "example": "Finish the task.",
+          "source": "Oxford 3000",
+          "static_hint": "duty",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 2,
+          "col": 1,
+          "length": 4,
+          "answer": "PLAN",
+          "clue": "A set of actions for later.",
+          "example": "We made a plan.",
+          "source": "Oxford 3000",
+          "static_hint": "scheme",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 2,
+          "length": 5,
+          "answer": "SKILL",
+          "clue": "An ability you learn.",
+          "example": "This skill is useful.",
+          "source": "Oxford 3000",
+          "static_hint": "talent",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "A piece of work you must do.",
+          "static_hint": "duty",
+          "length": 4,
+          "answer": "TASK",
+          "definition": "A piece of work you must do.",
+          "hint": "duty"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "clue_text": "A set of actions for later.",
+          "static_hint": "scheme",
+          "length": 4,
+          "answer": "PLAN",
+          "definition": "A set of actions for later.",
+          "hint": "scheme"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "An ability you learn.",
+          "static_hint": "talent",
+          "length": 5,
+          "answer": "SKILL",
+          "definition": "An ability you learn.",
+          "hint": "talent"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 3,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_across",
+          "row": 2,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 4,
+          "col": 2,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "TASK",
+        "2_across": "PLAN",
+        "3_across": "SKILL"
+      }
+    },
+    {
+      "mini_id": "B2-P01-B01-M03",
+      "title": "Work goals 3",
+      "level": "B2",
+      "theme": "Goals",
+      "grid_size": {
+        "rows": 6,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 2,
+          "length": 4,
+          "answer": "DESK",
+          "clue": "A table for work.",
+          "example": "My desk is tidy.",
+          "source": "Oxford 3000",
+          "static_hint": "table",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 4,
+          "length": 4,
+          "answer": "GOAL",
+          "clue": "Something you want to reach.",
+          "example": "Her goal is to pass.",
+          "source": "Oxford 3000",
+          "static_hint": "target",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 1,
+          "length": 5,
+          "answer": "SKILL",
+          "clue": "An ability you learn.",
+          "example": "This skill is useful.",
+          "source": "Oxford 3000",
+          "static_hint": "talent",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "A table for work.",
+          "static_hint": "table",
+          "length": 4,
+          "answer": "DESK",
+          "definition": "A table for work.",
+          "hint": "table"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "Something you want to reach.",
+          "static_hint": "target",
+          "length": 4,
+          "answer": "GOAL",
+          "definition": "Something you want to reach.",
+          "hint": "target"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "An ability you learn.",
+          "static_hint": "talent",
+          "length": 5,
+          "answer": "SKILL",
+          "definition": "An ability you learn.",
+          "hint": "talent"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 2,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 1,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 4,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "DESK",
+        "2_down": "GOAL",
+        "3_across": "SKILL"
+      }
+    },
+    {
+      "mini_id": "B2-P01-B01-M04",
+      "title": "Work goals 4",
+      "level": "B2",
+      "theme": "Goals",
+      "grid_size": {
+        "rows": 6,
+        "cols": 6
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 1,
+          "col": 1,
+          "length": 4,
+          "answer": "RATE",
+          "clue": "How fast something happens.",
+          "example": "The rate is low.",
+          "source": "Oxford 3000",
+          "static_hint": "speed",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 3,
+          "length": 4,
+          "answer": "TEAM",
+          "clue": "A group working together.",
+          "example": "Our team is ready.",
+          "source": "Oxford 3000",
+          "static_hint": "group",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 3,
+          "col": 1,
+          "length": 4,
+          "answer": "PLAN",
+          "clue": "A set of actions for later.",
+          "example": "We made a plan.",
+          "source": "Oxford 3000",
+          "static_hint": "scheme",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "across",
+          "clue_text": "How fast something happens.",
+          "static_hint": "speed",
+          "length": 4,
+          "answer": "RATE",
+          "definition": "How fast something happens.",
+          "hint": "speed"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "A group working together.",
+          "static_hint": "group",
+          "length": 4,
+          "answer": "TEAM",
+          "definition": "A group working together.",
+          "hint": "group"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "A set of actions for later.",
+          "static_hint": "scheme",
+          "length": 4,
+          "answer": "PLAN",
+          "definition": "A set of actions for later.",
+          "hint": "scheme"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_across",
+          "row": 1,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 1,
+          "col": 3,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 3,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_across": "RATE",
+        "2_down": "TEAM",
+        "3_across": "PLAN"
+      }
+    },
+    {
+      "mini_id": "B2-P01-B01-M05",
+      "title": "Work goals 5",
+      "level": "B2",
+      "theme": "Goals",
+      "grid_size": {
+        "rows": 6,
+        "cols": 6
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 1,
+          "col": 1,
+          "length": 4,
+          "answer": "TEAM",
+          "clue": "A group working together.",
+          "example": "Our team is ready.",
+          "source": "Oxford 3000",
+          "static_hint": "group",
+          "synonym_hint": ""
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 1,
+          "length": 4,
+          "answer": "TIME",
+          "clue": "The hours of a day.",
+          "example": "Time is short.",
+          "source": "Oxford 3000",
+          "static_hint": "hour",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 3,
+          "length": 3,
+          "answer": "AIM",
+          "clue": "A goal you want to reach.",
+          "example": "Our aim is clear.",
+          "source": "Oxford 3000",
+          "static_hint": "goal",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "across",
+          "clue_text": "A group working together.",
+          "static_hint": "group",
+          "length": 4,
+          "answer": "TEAM",
+          "definition": "A group working together.",
+          "hint": "group"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "The hours of a day.",
+          "static_hint": "hour",
+          "length": 4,
+          "answer": "TIME",
+          "definition": "The hours of a day.",
+          "hint": "hour"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "A goal you want to reach.",
+          "static_hint": "goal",
+          "length": 3,
+          "answer": "AIM",
+          "definition": "A goal you want to reach.",
+          "hint": "goal"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_across",
+          "row": 1,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 1,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 1,
+          "col": 3,
+          "direction": "down"
+        }
+      ],
+      "solutions": {
+        "1_across": "TEAM",
+        "1_down": "TIME",
+        "2_down": "AIM"
+      }
+    },
+    {
+      "mini_id": "B2-P01-B01-M06",
+      "title": "Work goals 6",
+      "level": "B2",
+      "theme": "Goals",
+      "grid_size": {
+        "rows": 6,
+        "cols": 6
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 1,
+          "length": 4,
+          "answer": "NOTE",
+          "clue": "A short work message.",
+          "example": "I send a note.",
+          "source": "Oxford 3000",
+          "static_hint": "memo",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 3,
+          "length": 3,
+          "answer": "AIM",
+          "clue": "A goal you want to reach.",
+          "example": "Our aim is clear.",
+          "source": "Oxford 3000",
+          "static_hint": "goal",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 3,
+          "col": 1,
+          "length": 4,
+          "answer": "TIME",
+          "clue": "The hours of a day.",
+          "example": "Time is short.",
+          "source": "Oxford 3000",
+          "static_hint": "hour",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "A short work message.",
+          "static_hint": "memo",
+          "length": 4,
+          "answer": "NOTE",
+          "definition": "A short work message.",
+          "hint": "memo"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "A goal you want to reach.",
+          "static_hint": "goal",
+          "length": 3,
+          "answer": "AIM",
+          "definition": "A goal you want to reach.",
+          "hint": "goal"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "The hours of a day.",
+          "static_hint": "hour",
+          "length": 4,
+          "answer": "TIME",
+          "definition": "The hours of a day.",
+          "hint": "hour"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 1,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 1,
+          "col": 3,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 3,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "NOTE",
+        "2_down": "AIM",
+        "3_across": "TIME"
+      }
+    }
+  ]
+}

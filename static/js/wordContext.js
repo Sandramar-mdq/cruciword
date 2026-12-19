@@ -158,9 +158,14 @@
   ];
 
   var DEFAULT_EMOJI = "💡";
+  var MISSING_EXAMPLE = "Sin oración de ejemplo para esta palabra.";
 
   function text(value) {
     return typeof value === "string" ? value.trim() : "";
+  }
+
+  function missingExampleRow() {
+    return { sentence: MISSING_EXAMPLE, emoji: DEFAULT_EMOJI };
   }
 
   function emojiForSentence(sentence) {
@@ -177,15 +182,36 @@
     if (!clue) {
       return null;
     }
+    var example = text(clue.example);
+    if (example) {
+      return { sentence: example, emoji: emojiForSentence(example) };
+    }
     var mapped = CONTEXT_BY_CLUE[text(clue.clue_text)];
     if (mapped) {
       return { sentence: mapped.sentence, emoji: mapped.emoji };
     }
-    var fallback = text(clue.static_hint) || text(clue.clue_text);
-    if (!fallback) {
+    return missingExampleRow();
+  }
+
+  function rowFromEntry(entry) {
+    if (!entry) {
       return null;
     }
-    return { sentence: fallback, emoji: emojiForSentence(fallback) };
+    var example = text(entry.example);
+    if (example) {
+      return { sentence: example, emoji: emojiForSentence(example) };
+    }
+    var definition =
+      text(entry.clue) ||
+      text(entry.clue_text) ||
+      text(entry.definition) ||
+      text(entry.definition_en) ||
+      text(entry.static_hint);
+    var mapped = CONTEXT_BY_CLUE[definition];
+    if (mapped) {
+      return { sentence: mapped.sentence, emoji: mapped.emoji };
+    }
+    return missingExampleRow();
   }
 
   function rowsFromDetail(detail) {
@@ -193,21 +219,7 @@
       return [];
     }
     if (Array.isArray(detail.entries) && detail.entries.length) {
-      return detail.entries
-        .map(function (entry) {
-          if (!entry) {
-            return null;
-          }
-          var sentence =
-            text(entry.example) ||
-            text(entry.clue) ||
-            text(entry.static_hint);
-          if (!sentence) {
-            return null;
-          }
-          return { sentence: sentence, emoji: emojiForSentence(sentence) };
-        })
-        .filter(Boolean);
+      return detail.entries.map(rowFromEntry).filter(Boolean);
     }
     if (Array.isArray(detail.clues)) {
       return detail.clues.map(rowFromClue).filter(Boolean);
@@ -232,6 +244,8 @@
       var mapped = CONTEXT_BY_CLUE[text(clueText)];
       if (mapped) {
         rows.push({ sentence: mapped.sentence, emoji: mapped.emoji });
+      } else {
+        rows.push(missingExampleRow());
       }
     });
     return rows;
@@ -288,9 +302,11 @@
 
   function render(detail) {
     renderRows(rowsFromDetail(detail));
+    toggle(false);
   }
 
   function renderInitial() {
+    toggle(false);
     var target = listElement();
     if (!target || target.children.length) {
       return;

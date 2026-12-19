@@ -1,0 +1,1642 @@
+{
+  "block_id": "B1-P01-B03",
+  "title": "Work",
+  "theme": "Jobs",
+  "order": 3,
+  "description": "Work and workplace words.",
+  "level": "B1",
+  "minis": [
+    {
+      "mini_id": "B1-P01-B03-M01",
+      "title": "Work 1",
+      "level": "B1",
+      "theme": "Jobs",
+      "grid_size": {
+        "rows": 6,
+        "cols": 10
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          9
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 4,
+          "length": 4,
+          "answer": "TASK",
+          "clue": "A piece of work.",
+          "example": "Finish the task.",
+          "source": "Oxford 3000",
+          "static_hint": "duty",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 3,
+          "col": 4,
+          "length": 5,
+          "answer": "SKILL",
+          "clue": "An ability you learn.",
+          "example": "This skill is useful.",
+          "source": "Oxford 3000",
+          "static_hint": "talent",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 1,
+          "length": 4,
+          "answer": "DESK",
+          "clue": "A table for work.",
+          "example": "My desk is tidy.",
+          "source": "Oxford 3000",
+          "static_hint": "table",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "A piece of work.",
+          "static_hint": "duty",
+          "length": 4,
+          "answer": "TASK",
+          "definition": "A piece of work.",
+          "hint": "duty"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "clue_text": "An ability you learn.",
+          "static_hint": "talent",
+          "length": 5,
+          "answer": "SKILL",
+          "definition": "An ability you learn.",
+          "hint": "talent"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "A table for work.",
+          "static_hint": "table",
+          "length": 4,
+          "answer": "DESK",
+          "definition": "A table for work.",
+          "hint": "table"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_across",
+          "row": 3,
+          "col": 4,
+          "direction": "across"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 4,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "TASK",
+        "2_across": "SKILL",
+        "3_across": "DESK"
+      }
+    },
+    {
+      "mini_id": "B1-P01-B03-M02",
+      "title": "Work 2",
+      "level": "B1",
+      "theme": "Jobs",
+      "grid_size": {
+        "rows": 7,
+        "cols": 6
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 3,
+          "length": 4,
+          "answer": "RATE",
+          "clue": "How fast something happens.",
+          "example": "The rate is low.",
+          "source": "Oxford 3000",
+          "static_hint": "speed",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 2,
+          "col": 1,
+          "length": 4,
+          "answer": "TEAM",
+          "clue": "A group working together.",
+          "example": "Our team is ready.",
+          "source": "Oxford 3000",
+          "static_hint": "group",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 2,
+          "col": 1,
+          "length": 4,
+          "answer": "TASK",
+          "clue": "A piece of work.",
+          "example": "Finish the task.",
+          "source": "Oxford 3000",
+          "static_hint": "duty",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "How fast something happens.",
+          "static_hint": "speed",
+          "length": 4,
+          "answer": "RATE",
+          "definition": "How fast something happens.",
+          "hint": "speed"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "clue_text": "A group working together.",
+          "static_hint": "group",
+          "length": 4,
+          "answer": "TEAM",
+          "definition": "A group working together.",
+          "hint": "group"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "A piece of work.",
+          "static_hint": "duty",
+          "length": 4,
+          "answer": "TASK",
+          "definition": "A piece of work.",
+          "hint": "duty"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 3,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_across",
+          "row": 2,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 2,
+          "col": 1,
+          "direction": "down"
+        }
+      ],
+      "solutions": {
+        "1_down": "RATE",
+        "2_across": "TEAM",
+        "2_down": "TASK"
+      }
+    },
+    {
+      "mini_id": "B1-P01-B03-M03",
+      "title": "Work 3",
+      "level": "B1",
+      "theme": "Jobs",
+      "grid_size": {
+        "rows": 8,
+        "cols": 6
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          5
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 2,
+          "length": 4,
+          "answer": "GOAL",
+          "clue": "An aim you work toward.",
+          "example": "The goal is clear.",
+          "source": "Oxford 3000",
+          "static_hint": "target",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 2,
+          "col": 1,
+          "length": 3,
+          "answer": "JOB",
+          "clue": "A paid work position.",
+          "example": "She has a job.",
+          "source": "Oxford 3000",
+          "static_hint": "post",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 1,
+          "length": 4,
+          "answer": "PLAN",
+          "clue": "A method for later.",
+          "example": "We plan the work.",
+          "source": "Oxford 3000",
+          "static_hint": "scheme",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 4,
+          "col": 1,
+          "length": 3,
+          "answer": "PAY",
+          "clue": "Money for work.",
+          "example": "The pay is fair.",
+          "source": "Oxford 3000",
+          "static_hint": "wage",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "An aim you work toward.",
+          "static_hint": "target",
+          "length": 4,
+          "answer": "GOAL",
+          "definition": "An aim you work toward.",
+          "hint": "target"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "clue_text": "A paid work position.",
+          "static_hint": "post",
+          "length": 3,
+          "answer": "JOB",
+          "definition": "A paid work position.",
+          "hint": "post"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "A method for later.",
+          "static_hint": "scheme",
+          "length": 4,
+          "answer": "PLAN",
+          "definition": "A method for later.",
+          "hint": "scheme"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "clue_text": "Money for work.",
+          "static_hint": "wage",
+          "length": 3,
+          "answer": "PAY",
+          "definition": "Money for work.",
+          "hint": "wage"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 2,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_across",
+          "row": 2,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 4,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "3_down",
+          "row": 4,
+          "col": 1,
+          "direction": "down"
+        }
+      ],
+      "solutions": {
+        "1_down": "GOAL",
+        "2_across": "JOB",
+        "3_across": "PLAN",
+        "3_down": "PAY"
+      }
+    },
+    {
+      "mini_id": "B1-P01-B03-M04",
+      "title": "Work 4",
+      "level": "B1",
+      "theme": "Jobs",
+      "grid_size": {
+        "rows": 7,
+        "cols": 6
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 2,
+          "length": 4,
+          "answer": "GOAL",
+          "clue": "An aim you work toward.",
+          "example": "The goal is clear.",
+          "source": "Oxford 3000",
+          "static_hint": "target",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 2,
+          "col": 4,
+          "length": 4,
+          "answer": "DESK",
+          "clue": "A table for work.",
+          "example": "My desk is tidy.",
+          "source": "Oxford 3000",
+          "static_hint": "table",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 3,
+          "col": 1,
+          "length": 4,
+          "answer": "RATE",
+          "clue": "How fast something happens.",
+          "example": "The rate is low.",
+          "source": "Oxford 3000",
+          "static_hint": "speed",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "An aim you work toward.",
+          "static_hint": "target",
+          "length": 4,
+          "answer": "GOAL",
+          "definition": "An aim you work toward.",
+          "hint": "target"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "A table for work.",
+          "static_hint": "table",
+          "length": 4,
+          "answer": "DESK",
+          "definition": "A table for work.",
+          "hint": "table"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "How fast something happens.",
+          "static_hint": "speed",
+          "length": 4,
+          "answer": "RATE",
+          "definition": "How fast something happens.",
+          "hint": "speed"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 2,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 2,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 3,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "GOAL",
+        "2_down": "DESK",
+        "3_across": "RATE"
+      }
+    },
+    {
+      "mini_id": "B1-P01-B03-M05",
+      "title": "Work 5",
+      "level": "B1",
+      "theme": "Jobs",
+      "grid_size": {
+        "rows": 7,
+        "cols": 6
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 4,
+          "length": 4,
+          "answer": "TASK",
+          "clue": "A piece of work.",
+          "example": "Finish the task.",
+          "source": "Oxford 3000",
+          "static_hint": "duty",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 2,
+          "col": 1,
+          "length": 4,
+          "answer": "NOTE",
+          "clue": "A short work message.",
+          "example": "I send a note.",
+          "source": "Oxford 3000",
+          "static_hint": "memo",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 1,
+          "length": 4,
+          "answer": "TALK",
+          "clue": "To speak with someone.",
+          "example": "We talk at work.",
+          "source": "Oxford 3000",
+          "static_hint": "speak",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "A piece of work.",
+          "static_hint": "duty",
+          "length": 4,
+          "answer": "TASK",
+          "definition": "A piece of work.",
+          "hint": "duty"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "A short work message.",
+          "static_hint": "memo",
+          "length": 4,
+          "answer": "NOTE",
+          "definition": "A short work message.",
+          "hint": "memo"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "To speak with someone.",
+          "static_hint": "speak",
+          "length": 4,
+          "answer": "TALK",
+          "definition": "To speak with someone.",
+          "hint": "speak"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 2,
+          "col": 1,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 4,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "TASK",
+        "2_down": "NOTE",
+        "3_across": "TALK"
+      }
+    },
+    {
+      "mini_id": "B1-P01-B03-M06",
+      "title": "Work 6",
+      "level": "B1",
+      "theme": "Jobs",
+      "grid_size": {
+        "rows": 9,
+        "cols": 6
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          8,
+          5
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 4,
+          "length": 4,
+          "answer": "DESK",
+          "clue": "A table for work.",
+          "example": "My desk is tidy.",
+          "source": "Oxford 3000",
+          "static_hint": "table",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 2,
+          "col": 1,
+          "length": 4,
+          "answer": "NOTE",
+          "clue": "A short work message.",
+          "example": "I send a note.",
+          "source": "Oxford 3000",
+          "static_hint": "memo",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 1,
+          "length": 4,
+          "answer": "TALK",
+          "clue": "To speak with someone.",
+          "example": "We talk at work.",
+          "source": "Oxford 3000",
+          "static_hint": "speak",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 4,
+          "col": 1,
+          "length": 4,
+          "answer": "TEAM",
+          "clue": "A group working together.",
+          "example": "Our team is ready.",
+          "source": "Oxford 3000",
+          "static_hint": "group",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "A table for work.",
+          "static_hint": "table",
+          "length": 4,
+          "answer": "DESK",
+          "definition": "A table for work.",
+          "hint": "table"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "clue_text": "A short work message.",
+          "static_hint": "memo",
+          "length": 4,
+          "answer": "NOTE",
+          "definition": "A short work message.",
+          "hint": "memo"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "To speak with someone.",
+          "static_hint": "speak",
+          "length": 4,
+          "answer": "TALK",
+          "definition": "To speak with someone.",
+          "hint": "speak"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "clue_text": "A group working together.",
+          "static_hint": "group",
+          "length": 4,
+          "answer": "TEAM",
+          "definition": "A group working together.",
+          "hint": "group"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_across",
+          "row": 2,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 4,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "clue_key": "3_down",
+          "row": 4,
+          "col": 1,
+          "direction": "down"
+        }
+      ],
+      "solutions": {
+        "1_down": "DESK",
+        "2_across": "NOTE",
+        "3_across": "TALK",
+        "3_down": "TEAM"
+      }
+    }
+  ]
+}

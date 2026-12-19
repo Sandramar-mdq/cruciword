@@ -1,0 +1,1779 @@
+{
+  "block_id": "A2-P01-B01",
+  "title": "Home and rooms",
+  "theme": "Home",
+  "order": 1,
+  "description": "Common words for home, rooms, and furniture.",
+  "level": "A2",
+  "minis": [
+    {
+      "mini_id": "A2-P01-B01-M01",
+      "title": "Home and rooms 1",
+      "level": "A2",
+      "theme": "Home",
+      "grid_size": {
+        "rows": 8,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 5,
+          "length": 4,
+          "answer": "DOOR",
+          "clue": "The part of a room you open to go in or out.",
+          "example": "Please close the door.",
+          "source": "Oxford 3000",
+          "static_hint": "room entrance",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 3,
+          "col": 3,
+          "length": 4,
+          "answer": "WALL",
+          "clue": "A side of a room or building.",
+          "example": "A picture is on the wall.",
+          "source": "Oxford 3000",
+          "static_hint": "side of a room",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 1,
+          "length": 5,
+          "answer": "CHAIR",
+          "clue": "Furniture with a seat and a back for one person.",
+          "example": "Please sit on the chair.",
+          "source": "Oxford 3000",
+          "static_hint": "seat furniture",
+          "synonym_hint": "seat"
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "The part of a room you open to go in or out.",
+          "static_hint": "room entrance",
+          "length": 4,
+          "answer": "DOOR",
+          "definition": "The part of a room you open to go in or out.",
+          "hint": "room entrance"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "A side of a room or building.",
+          "static_hint": "side of a room",
+          "length": 4,
+          "answer": "WALL",
+          "definition": "A side of a room or building.",
+          "hint": "side of a room"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "Furniture with a seat and a back for one person.",
+          "static_hint": "seat furniture",
+          "length": 5,
+          "answer": "CHAIR",
+          "definition": "Furniture with a seat and a back for one person.",
+          "hint": "seat",
+          "synonym_hint": "seat"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 5,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 3,
+          "col": 3,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 4,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "DOOR",
+        "2_down": "WALL",
+        "3_across": "CHAIR"
+      }
+    },
+    {
+      "mini_id": "A2-P01-B01-M02",
+      "title": "Home and rooms 2",
+      "level": "A2",
+      "theme": "Home",
+      "grid_size": {
+        "rows": 6,
+        "cols": 8
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 5,
+          "length": 4,
+          "answer": "DOOR",
+          "clue": "The part of a room you open to go in or out.",
+          "example": "Please close the door.",
+          "source": "Oxford 3000",
+          "static_hint": "room entrance",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 2,
+          "col": 3,
+          "length": 4,
+          "answer": "ROOM",
+          "clue": "A space inside a building with walls.",
+          "example": "My room is bright.",
+          "source": "Oxford 3000",
+          "static_hint": "space inside a home",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 4,
+          "col": 1,
+          "length": 5,
+          "answer": "CHAIR",
+          "clue": "Furniture with a seat and a back for one person.",
+          "example": "Please sit on the chair.",
+          "source": "Oxford 3000",
+          "static_hint": "seat furniture",
+          "synonym_hint": "seat"
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "The part of a room you open to go in or out.",
+          "static_hint": "room entrance",
+          "length": 4,
+          "answer": "DOOR",
+          "definition": "The part of a room you open to go in or out.",
+          "hint": "room entrance"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "clue_text": "A space inside a building with walls.",
+          "static_hint": "space inside a home",
+          "length": 4,
+          "answer": "ROOM",
+          "definition": "A space inside a building with walls.",
+          "hint": "space inside a home"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "Furniture with a seat and a back for one person.",
+          "static_hint": "seat furniture",
+          "length": 5,
+          "answer": "CHAIR",
+          "definition": "Furniture with a seat and a back for one person.",
+          "hint": "seat",
+          "synonym_hint": "seat"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 5,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_across",
+          "row": 2,
+          "col": 3,
+          "direction": "across"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 4,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "DOOR",
+        "2_across": "ROOM",
+        "3_across": "CHAIR"
+      }
+    },
+    {
+      "mini_id": "A2-P01-B01-M03",
+      "title": "Home and rooms 3",
+      "level": "A2",
+      "theme": "Home",
+      "grid_size": {
+        "rows": 9,
+        "cols": 9
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          8,
+          8
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 4,
+          "length": 5,
+          "answer": "CHAIR",
+          "clue": "Furniture with a seat and a back for one person.",
+          "example": "Please sit on the chair.",
+          "source": "Oxford 3000",
+          "static_hint": "seat furniture",
+          "synonym_hint": "seat"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 3,
+          "col": 3,
+          "length": 5,
+          "answer": "TABLE",
+          "clue": "Furniture with a flat top and legs.",
+          "example": "Dinner is on the table.",
+          "source": "Oxford 3000",
+          "static_hint": "flat-top furniture",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 4,
+          "col": 2,
+          "length": 4,
+          "answer": "SOFA",
+          "clue": "A long soft seat for two or more people.",
+          "example": "The sofa is very comfy.",
+          "source": "Oxford 3000",
+          "static_hint": "long soft seat",
+          "synonym_hint": "couch"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 5,
+          "col": 1,
+          "length": 4,
+          "answer": "DOOR",
+          "clue": "The part of a room you open to go in or out.",
+          "example": "Please close the door.",
+          "source": "Oxford 3000",
+          "static_hint": "room entrance",
+          "synonym_hint": ""
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "Furniture with a seat and a back for one person.",
+          "static_hint": "seat furniture",
+          "length": 5,
+          "answer": "CHAIR",
+          "definition": "Furniture with a seat and a back for one person.",
+          "hint": "seat",
+          "synonym_hint": "seat"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "clue_text": "Furniture with a flat top and legs.",
+          "static_hint": "flat-top furniture",
+          "length": 5,
+          "answer": "TABLE",
+          "definition": "Furniture with a flat top and legs.",
+          "hint": "flat-top furniture"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "clue_text": "A long soft seat for two or more people.",
+          "static_hint": "long soft seat",
+          "length": 4,
+          "answer": "SOFA",
+          "definition": "A long soft seat for two or more people.",
+          "hint": "couch",
+          "synonym_hint": "couch"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "clue_text": "The part of a room you open to go in or out.",
+          "static_hint": "room entrance",
+          "length": 4,
+          "answer": "DOOR",
+          "definition": "The part of a room you open to go in or out.",
+          "hint": "room entrance"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_across",
+          "row": 3,
+          "col": 3,
+          "direction": "across"
+        },
+        {
+          "clue_key": "3_down",
+          "row": 4,
+          "col": 2,
+          "direction": "down"
+        },
+        {
+          "clue_key": "4_across",
+          "row": 5,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "CHAIR",
+        "2_across": "TABLE",
+        "3_down": "SOFA",
+        "4_across": "DOOR"
+      }
+    },
+    {
+      "mini_id": "A2-P01-B01-M04",
+      "title": "Home and rooms 4",
+      "level": "A2",
+      "theme": "Home",
+      "grid_size": {
+        "rows": 6,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 2,
+          "length": 4,
+          "answer": "ROOF",
+          "clue": "The top covering of a building.",
+          "example": "The roof is red.",
+          "source": "Oxford 3000",
+          "static_hint": "top of a house",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 2,
+          "col": 5,
+          "length": 3,
+          "answer": "BED",
+          "clue": "Furniture where you sleep at night.",
+          "example": "I go to bed at nine.",
+          "source": "Oxford 3000",
+          "static_hint": "sleep furniture",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 3,
+          "col": 1,
+          "length": 5,
+          "answer": "HOUSE",
+          "clue": "A building where people live.",
+          "example": "We live in a small house.",
+          "source": "Oxford 3000",
+          "static_hint": "place to live",
+          "synonym_hint": "home"
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "The top covering of a building.",
+          "static_hint": "top of a house",
+          "length": 4,
+          "answer": "ROOF",
+          "definition": "The top covering of a building.",
+          "hint": "top of a house"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "Furniture where you sleep at night.",
+          "static_hint": "sleep furniture",
+          "length": 3,
+          "answer": "BED",
+          "definition": "Furniture where you sleep at night.",
+          "hint": "sleep furniture"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "A building where people live.",
+          "static_hint": "place to live",
+          "length": 5,
+          "answer": "HOUSE",
+          "definition": "A building where people live.",
+          "hint": "home",
+          "synonym_hint": "home"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 2,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 2,
+          "col": 5,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 3,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "ROOF",
+        "2_down": "BED",
+        "3_across": "HOUSE"
+      }
+    },
+    {
+      "mini_id": "A2-P01-B01-M05",
+      "title": "Home and rooms 5",
+      "level": "A2",
+      "theme": "Home",
+      "grid_size": {
+        "rows": 6,
+        "cols": 7
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 2,
+          "length": 4,
+          "answer": "SOFA",
+          "clue": "A long soft seat for two or more people.",
+          "example": "The sofa is very comfy.",
+          "source": "Oxford 3000",
+          "static_hint": "long soft seat",
+          "synonym_hint": "couch"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 5,
+          "length": 3,
+          "answer": "BED",
+          "clue": "Furniture where you sleep at night.",
+          "example": "I go to bed at nine.",
+          "source": "Oxford 3000",
+          "static_hint": "sleep furniture",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 2,
+          "col": 1,
+          "length": 5,
+          "answer": "HOUSE",
+          "clue": "A building where people live.",
+          "example": "We live in a small house.",
+          "source": "Oxford 3000",
+          "static_hint": "place to live",
+          "synonym_hint": "home"
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "A long soft seat for two or more people.",
+          "static_hint": "long soft seat",
+          "length": 4,
+          "answer": "SOFA",
+          "definition": "A long soft seat for two or more people.",
+          "hint": "couch",
+          "synonym_hint": "couch"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "clue_text": "Furniture where you sleep at night.",
+          "static_hint": "sleep furniture",
+          "length": 3,
+          "answer": "BED",
+          "definition": "Furniture where you sleep at night.",
+          "hint": "sleep furniture"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "A building where people live.",
+          "static_hint": "place to live",
+          "length": 5,
+          "answer": "HOUSE",
+          "definition": "A building where people live.",
+          "hint": "home",
+          "synonym_hint": "home"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 2,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_down",
+          "row": 1,
+          "col": 5,
+          "direction": "down"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 2,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "SOFA",
+        "2_down": "BED",
+        "3_across": "HOUSE"
+      }
+    },
+    {
+      "mini_id": "A2-P01-B01-M06",
+      "title": "Home and rooms 6",
+      "level": "A2",
+      "theme": "Home",
+      "grid_size": {
+        "rows": 7,
+        "cols": 9
+      },
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          8
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "down",
+          "orientation": "vertical",
+          "row": 1,
+          "col": 5,
+          "length": 5,
+          "answer": "TABLE",
+          "clue": "Furniture with a flat top and legs.",
+          "example": "Dinner is on the table.",
+          "source": "Oxford 3000",
+          "static_hint": "flat-top furniture",
+          "synonym_hint": ""
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 2,
+          "col": 4,
+          "length": 4,
+          "answer": "WALL",
+          "clue": "A side of a room or building.",
+          "example": "A picture is on the wall.",
+          "source": "Oxford 3000",
+          "static_hint": "side of a room",
+          "synonym_hint": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "orientation": "horizontal",
+          "row": 5,
+          "col": 1,
+          "length": 5,
+          "answer": "HOUSE",
+          "clue": "A building where people live.",
+          "example": "We live in a small house.",
+          "source": "Oxford 3000",
+          "static_hint": "place to live",
+          "synonym_hint": "home"
+        }
+      ],
+      "clues": [
+        {
+          "number": 1,
+          "direction": "down",
+          "clue_text": "Furniture with a flat top and legs.",
+          "static_hint": "flat-top furniture",
+          "length": 5,
+          "answer": "TABLE",
+          "definition": "Furniture with a flat top and legs.",
+          "hint": "flat-top furniture"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "clue_text": "A side of a room or building.",
+          "static_hint": "side of a room",
+          "length": 4,
+          "answer": "WALL",
+          "definition": "A side of a room or building.",
+          "hint": "side of a room"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "clue_text": "A building where people live.",
+          "static_hint": "place to live",
+          "length": 5,
+          "answer": "HOUSE",
+          "definition": "A building where people live.",
+          "hint": "home",
+          "synonym_hint": "home"
+        }
+      ],
+      "placements": [
+        {
+          "clue_key": "1_down",
+          "row": 1,
+          "col": 5,
+          "direction": "down"
+        },
+        {
+          "clue_key": "2_across",
+          "row": 2,
+          "col": 4,
+          "direction": "across"
+        },
+        {
+          "clue_key": "3_across",
+          "row": 5,
+          "col": 1,
+          "direction": "across"
+        }
+      ],
+      "solutions": {
+        "1_down": "TABLE",
+        "2_across": "WALL",
+        "3_across": "HOUSE"
+      }
+    }
+  ]
+}
