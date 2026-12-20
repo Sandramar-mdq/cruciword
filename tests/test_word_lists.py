@@ -632,3 +632,32 @@ def test_generated_puzzle_payload_includes_words_in_context_examples(
         "I use apple here.",
         "I use grape here.",
     }
+
+
+def test_public_global_word_lists_and_puzzle_need_no_session(
+    test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
+) -> None:
+    client, _ = test_env
+    apple = _inline_word("apple", "manzana")
+    apple["definition_en"] = "A sweet fruit, round and red."
+    apple["example"] = "I eat apple, often."
+    created = client.post(
+        "/api/admin/word-lists",
+        headers=admin_headers,
+        json={"name": "Global pública", "words": [apple, _inline_word("grape", "uva")]},
+    )
+    assert created.status_code == 201
+    list_id = created.json()["id"]
+
+    listed = client.get("/api/word-lists/global")
+
+    assert listed.status_code == 200
+    assert any(item["name"] == "Global pública" for item in listed.json())
+
+    puzzle = client.post(f"/api/word-lists/global/{list_id}/puzzles")
+
+    assert puzzle.status_code == 201
+    body = puzzle.json()
+    assert body["classroom_id"] is None
+    assert any(clue["example"] == "I eat apple, often." for clue in body["clues"])

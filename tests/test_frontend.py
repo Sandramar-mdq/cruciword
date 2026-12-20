@@ -587,7 +587,7 @@ def test_practice_picker_keeps_levels_only_and_compact_single_row(client: TestCl
     css = client.get("/static/css/themes.css").text
     script = client.get("/static/js/packSelector.js").text
 
-    assert '<option value="lists">Listas globales</option>' not in html
+    assert '<option value="lists">Listas globales</option>' in html
     assert "data-list-controls" not in html
     for level in ("A1", "A2", "B1", "B2", "C1"):
         assert f'<option value="{level}">{level}</option>' in html
@@ -602,8 +602,8 @@ def test_practice_picker_keeps_levels_only_and_compact_single_row(client: TestCl
     assert ".cw-demo-filters[data-puzzle-controls]" in css
     assert "grid-template-columns: auto minmax(0, 0.8fr) auto minmax(0, 1.2fr);" in css
     assert "white-space: nowrap;" in css
-    assert 'source === "lists"' not in script
-    assert "loadLists" not in script
+    assert 'source === "lists"' in script
+    assert "loadGlobalLists" in script
     assert "data-list-controls" not in script
 
 

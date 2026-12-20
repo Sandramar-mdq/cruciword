@@ -11,6 +11,7 @@
   var levelSelect = board.querySelector("[data-level-select]");
   var puzzleSelect = board.querySelector("[data-puzzle-select]");
   var clue = board.querySelector("[data-clue-text]");
+  var cluePanel = board.querySelector("[data-active-clue-panel]");
   var clueNumber = board.querySelector("[data-clue-number]");
   var clueCopy = board.querySelector("[data-clue-copy]");
   var clueExample = board.querySelector("[data-clue-example]");
@@ -570,6 +571,9 @@
       hintButton.setAttribute("aria-expanded", "false");
       hintButton.textContent = "PEDIR PISTA";
     }
+    if (cluePanel) {
+      cluePanel.hidden = true;
+    }
   }
 
   function hintMessage(item) {
@@ -599,6 +603,9 @@
       message = "Escucha la definición y fíjate en la palabra activa.";
     }
 
+    if (cluePanel) {
+      cluePanel.hidden = false;
+    }
     if (clueExample) {
       clueExample.textContent = message;
       clueExample.hidden = false;
@@ -1002,6 +1009,9 @@
     renderClues(detail);
     showScore(getBest(detail), detail.clues.length);
     setCheckStatus(neutralStatus);
+    if (cluePanel) {
+      cluePanel.hidden = true;
+    }
     if (detail.clues.length) {
       var initialClueKey = state.activeClueKey;
       if (!findClue(initialClueKey)) {
@@ -1072,6 +1082,11 @@
     return api()
       .request("/api/puzzles/" + id, { auth: true })
       .then(function (result) {
+        if (!result || !result.data || String(result.data.id) !== String(id)) {
+          setCheckStatus("No se pudo cargar el crucigrama elegido.", "review");
+          return null;
+        }
+        rememberPuzzle(result.data);
         if (isStaleGlobalDetail(result.data)) {
           return recoverStaleGlobalDetail(result.data, { focusGrid: false });
         }
@@ -1088,9 +1103,11 @@
           if (isStaleGlobalDetail(cached)) {
             return recoverStaleGlobalDetail(cached, { focusGrid: false });
           }
+          rememberPuzzle(cached);
           render(cached, { focusGrid: false });
           return cached;
         }
+        setCheckStatus("No se pudo cargar el crucigrama elegido.", "review");
         return null;
       });
   }
@@ -1108,29 +1125,132 @@
     return null;
   }
 
+  function listKeyFromText(text) {
+    var match = String(text || "").match(/\(lista\s+(\d+)\)/i);
+    return match ? "lista:" + match[1] : "";
+  }
+
+  function puzzleListKey(puzzle) {
+    if (!puzzle) {
+      return "";
+    }
+    if (puzzle.word_list_id !== undefined && puzzle.word_list_id !== null) {
+      return "lista:" + String(puzzle.word_list_id);
+    }
+    return listKeyFromText(puzzle.title);
+  }
+
+  function optionListKey(option) {
+    return (
+      option.getAttribute("data-list-key") ||
+      listKeyFromText(option.textContent) ||
+      puzzleListKey(findById(state.puzzles, option.value))
+    );
+  }
+
+  function findById(items, id) {
+    var list = Array.isArray(items) ? items : [];
+    for (var index = 0; index < list.length; index += 1) {
+      if (String(list[index].id) === String(id)) {
+        return list[index];
+      }
+    }
+    return null;
+  }
+
+  function rememberPuzzle(detail) {
+    if (!detail || detail.id === undefined || detail.id === null) {
+      return;
+    }
+    if (!findById(state.puzzles, detail.id)) {
+      state.puzzles.push({
+        id: detail.id,
+        title: detail.title || "CRUCIGRAMA",
+        cefr_level: detail.cefr_level || "",
+        classroom_id: detail.classroom_id
+      });
+    }
+  }
+
+  function uniquePuzzles(list, preferredId) {
+    var order = [];
+    var groups = {};
+    list.forEach(function (puzzle) {
+      var key = puzzleListKey(puzzle);
+      if (!key) {
+        order.push({ key: "", puzzle: puzzle });
+        return;
+      }
+      if (!groups[key]) {
+        groups[key] = { key: key, items: [], puzzle: puzzle };
+        order.push(groups[key]);
+      }
+      groups[key].items.push(puzzle);
+      if (String(puzzle.id) === String(preferredId)) {
+        groups[key].puzzle = puzzle;
+      }
+    });
+    return order.map(function (entry) {
+      return entry.puzzle || entry.items[0];
+    });
+  }
+
   function ensurePuzzleOption(id) {
     if (!puzzleSelect) {
       return;
     }
     var target = String(id);
+    var targetPuzzle = findById(state.puzzles, target);
+    var cached = null;
+    var client = practice();
+    if (client && typeof client.getCachedDetail === "function") {
+      cached = client.getCachedDetail();
+    }
+    if (!targetPuzzle && cached && String(cached.id) === target) {
+      targetPuzzle = cached;
+    }
+    var key = puzzleListKey(targetPuzzle) || listKeyFromText(targetPuzzle && targetPuzzle.title);
+    Array.prototype.slice.call(puzzleSelect.options).forEach(function (option) {
+      if (String(option.value) !== target && key && optionListKey(option) === key) {
+        puzzleSelect.removeChild(option);
+      }
+    });
     var exists = Array.prototype.some.call(puzzleSelect.options, function (option) {
       return String(option.value) === target;
     });
     if (exists) {
+      var existing = findById(state.puzzles, target) || cached;
+      var existingOption = null;
+      Array.prototype.some.call(puzzleSelect.options, function (option) {
+        if (String(option.value) === target) {
+          existingOption = option;
+          return true;
+        }
+        return false;
+      });
+      if (existingOption) {
+        existingOption.textContent =
+          existing && existing.title
+            ? String(existing.title) + " · " + String(existing.cefr_level || "")
+            : "CRUCIGRAMA";
+        if (key) {
+          existingOption.setAttribute("data-list-key", key);
+        }
+      }
+      puzzleSelect.value = target;
       return;
     }
-    var client = practice();
-    var cached =
-      client && typeof client.getCachedDetail === "function"
-        ? client.getCachedDetail()
-        : null;
     var option = document.createElement("option");
     option.value = target;
     option.textContent =
-      cached && String(cached.id) === target
-        ? String(cached.title || "CRUCIGRAMA") + " · " + String(cached.cefr_level || "")
+      targetPuzzle && targetPuzzle.title
+        ? String(targetPuzzle.title) + " · " + String(targetPuzzle.cefr_level || "")
         : "CRUCIGRAMA";
+    if (key) {
+      option.setAttribute("data-list-key", key);
+    }
     puzzleSelect.appendChild(option);
+    puzzleSelect.value = target;
   }
 
   function fillPuzzleSelect(level) {
@@ -1138,22 +1258,36 @@
       return null;
     }
     var previous = puzzleSelect.value;
-    var list = state.puzzles.filter(function (puzzle) {
-      return !level || puzzle.cefr_level === level;
-    });
+    var list = uniquePuzzles(
+      state.puzzles.filter(function (puzzle) {
+        return !level || puzzle.cefr_level === level;
+      }),
+      previous
+    );
+    if (previous && !findById(list, previous)) {
+      rememberPuzzle({ id: previous, title: puzzleSelect.options[puzzleSelect.selectedIndex]
+        ? puzzleSelect.options[puzzleSelect.selectedIndex].textContent
+        : "CRUCIGRAMA", cefr_level: level });
+      list.push(findById(state.puzzles, previous));
+    }
     puzzleSelect.innerHTML = "";
     list.forEach(function (puzzle) {
+      if (!puzzle) {
+        return;
+      }
       var option = document.createElement("option");
       option.value = String(puzzle.id);
-      option.textContent = puzzle.title + " · " + puzzle.cefr_level;
+      option.textContent = String(puzzle.title || "CRUCIGRAMA") + " · " + String(puzzle.cefr_level || "");
+      var key = puzzleListKey(puzzle);
+      if (key) {
+        option.setAttribute("data-list-key", key);
+      }
       puzzleSelect.appendChild(option);
     });
     if (!list.length) {
       return null;
     }
-    var selected = list.some(function (puzzle) {
-      return String(puzzle.id) === previous;
-    }) ? previous : String(list[0].id);
+    var selected = findById(list, previous) ? previous : String(list[0].id);
     puzzleSelect.value = selected;
     return selected;
   }

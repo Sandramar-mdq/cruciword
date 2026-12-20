@@ -1013,8 +1013,8 @@ main,
 }
 
 .cw-demo-filters[data-puzzle-controls] {
-  align-items: center;
-  column-gap: 0.4rem;
+  align-items: end;
+  gap: 0.5rem;
   grid-template-columns: auto minmax(0, 0.8fr) auto minmax(0, 1.2fr);
 }
 
@@ -1382,6 +1382,32 @@ main,
   padding-top: 1rem;
 }
 
+.cw-classroom-list-section {
+  border: 2px solid var(--cw-outline);
+  border-radius: 6px;
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+}
+
+.cw-classroom-list-title--section {
+  border-bottom: 2px solid var(--cw-outline);
+  padding-bottom: 0.5rem;
+}
+
+.cw-global-lists {
+  border-top: 2px solid var(--cw-outline);
+  margin-top: 1rem;
+  padding-top: 1rem;
+}
+
+.cw-global-lists[hidden] {
+  display: none;
+}
+
+.cw-global-lists .cw-classroom-card {
+  margin-bottom: 0.5rem;
+}
+
 .cw-classroom-assign {
   margin-bottom: 1rem;
 }
@@ -1497,7 +1523,11 @@ main,
 }
 
 .cw-button[aria-expanded="true"] .cw-icon--chevron {
-  transform: rotate(180deg);
+  transform: rotate(0deg);
+}
+
+.cw-button[aria-expanded="false"] .cw-icon--chevron {
+  transform: rotate(-90deg);
 }
 
 .cw-card--actionable {

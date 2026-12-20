@@ -232,6 +232,62 @@ def _delete_puzzles_for_word_list(db: Session, word_list: WordList) -> int:
     return len(puzzles)
 
 
+def _create_puzzle_from_word_list(
+    db: Session,
+    word_list: WordList,
+    *,
+    reuse_existing: bool = False,
+) -> PuzzleDetailResponse:
+    """Crea un crucigrama local a partir de una lista del banco propio."""
+    try:
+        generated = generate_puzzle(word_list.words)
+    except GridGenerationError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail=str(exc),
+        ) from exc
+
+    _sync_puzzles_for_word_list(db, word_list)
+    if reuse_existing:
+        reusable = [
+            puzzle
+            for puzzle in _puzzles_for_word_list(db, word_list)
+            if len(puzzle.puzzle_words) <= GLOBAL_MAX_WORDS
+        ]
+        if reusable:
+            db.commit()
+            db.refresh(reusable[0])
+            return puzzle_detail_response(reusable[0])
+
+    puzzle = Puzzle(
+        title=_unique_puzzle_title(db, word_list, generated.level),
+        theme=generated.theme,
+        level=generated.level,
+        rows=generated.rows,
+        cols=generated.cols,
+        classroom_id=word_list.classroom_id,
+    )
+    db.add(puzzle)
+    db.flush()
+    for entry in generated.entries:
+        db.add(
+            PuzzleWord(
+                puzzle_id=puzzle.id,
+                word_id=entry.word_id,
+                answer=entry.answer,
+                clue_text=entry.clue_text,
+                static_hint=entry.static_hint,
+                audio_url=None,
+                number=entry.number,
+                direction=PuzzleDirection(entry.direction),
+                row=entry.row,
+                col=entry.col,
+            )
+        )
+    db.commit()
+    db.refresh(puzzle)
+    return puzzle_detail_response(puzzle)
+
 
 def _get_owned_classroom(
     db: Session,
@@ -401,45 +457,7 @@ def generate_puzzle_from_word_list(
     classroom = _get_owned_classroom(db, classroom_id, current_user)
     word_list = _get_classroom_word_list(db, classroom.id, word_list_id)
 
-    try:
-        generated = generate_puzzle(word_list.words)
-    except GridGenerationError as exc:
-        raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail=str(exc),
-        ) from exc
-
-    # Hook: refresca snapshots stale de puzzles previos de la lista (excluye el nuevo).
-    _sync_puzzles_for_word_list(db, word_list)
-
-    puzzle = Puzzle(
-        title=_unique_puzzle_title(db, word_list, generated.level),
-        theme=generated.theme,
-        level=generated.level,
-        rows=generated.rows,
-        cols=generated.cols,
-        classroom_id=classroom.id,
-    )
-    db.add(puzzle)
-    db.flush()
-    for entry in generated.entries:
-        db.add(
-            PuzzleWord(
-                puzzle_id=puzzle.id,
-                word_id=entry.word_id,
-                answer=entry.answer,
-                clue_text=entry.clue_text,
-                static_hint=entry.static_hint,
-                audio_url=None,
-                number=entry.number,
-                direction=PuzzleDirection(entry.direction),
-                row=entry.row,
-                col=entry.col,
-            )
-        )
-    db.commit()
-    db.refresh(puzzle)
-    return puzzle_detail_response(puzzle)
+    return _create_puzzle_from_word_list(db, word_list)
 
 
 @router.get(
@@ -479,6 +497,35 @@ def list_available_word_lists(
         .order_by(WordList.id)
     ).all()
     return [_to_summary(word_list) for word_list in word_lists]
+
+
+@router.get("/word-lists/global", response_model=list[WordListSummary])
+def list_public_global_word_lists(
+    db: Annotated[Session, Depends(get_db)],
+) -> list[WordListSummary]:
+    """Lista las listas globales para jugar sin iniciar sesión."""
+    rows = db.scalars(
+        select(WordList)
+        .where(WordList.classroom_id.is_(None))
+        .order_by(WordList.id.desc())
+    ).all()
+    return [_to_summary(row) for row in rows]
+
+
+@router.post(
+    "/word-lists/global/{word_list_id}/puzzles",
+    response_model=PuzzleDetailResponse,
+    status_code=status.HTTP_201_CREATED,
+)
+def generate_public_global_list_puzzle(
+    word_list_id: int,
+    db: Annotated[Session, Depends(get_db)],
+) -> PuzzleDetailResponse:
+    """Genera un crucigrama público a partir de una lista global."""
+    word_list = db.get(WordList, word_list_id)
+    if word_list is None or word_list.classroom_id is not None:
+        raise _not_found()
+    return _create_puzzle_from_word_list(db, word_list, reuse_existing=True)
 
 
 @router.get("/word-lists/{word_list_id}", response_model=WordListResponse)

@@ -145,6 +145,19 @@
     emitSessionState();
   }
 
+  function keepCachedSession(message) {
+    if (!state.user && store() && typeof store().getProfile === "function") {
+      var cached = store().getProfile();
+      if (cached && cached.id !== undefined && cached.id !== null) {
+        state.user = cached;
+      }
+    }
+    updateAuthUI();
+    if (message) {
+      authStatus(message);
+    }
+  }
+
   function updateAuthUI() {
     var loggedIn = !!state.user;
     var logout = document.querySelector("[data-auth-logout]");
@@ -247,7 +260,19 @@
 
   function apiError(response, body) {
     var detail = body && body.detail ? body.detail : "No se pudo completar la solicitud.";
-    var message = typeof detail === "string" ? detail : "Revisa los datos e inténtalo de nuevo.";
+    var message;
+    if (typeof detail === "string") {
+      message = detail;
+    } else if (Array.isArray(detail)) {
+      message = detail
+        .map(function (item) {
+          var loc = item && Array.isArray(item.loc) ? item.loc.slice(1).join(".") : "";
+          return (loc ? loc + ": " : "") + (item && item.msg ? item.msg : "dato no válido");
+        })
+        .join("; ");
+    } else {
+      message = "Revisa los datos e inténtalo de nuevo.";
+    }
     var error = new Error(message);
     error.status = response.status;
     error.detail = detail;
@@ -301,9 +326,10 @@
       })
       .catch(function (error) {
         if (error.status === 401) {
-          clearSession();
-          updateAuthUI();
-          return null;
+          keepCachedSession(
+            "Sesión guardada en este dispositivo. Vuelve a entrar si quieres sincronizar de nuevo."
+          );
+          return state.user || null;
         }
         var cached =
           store() && typeof store().getProfile === "function"
@@ -401,6 +427,33 @@
     });
   }
 
+  function createClassroomWordList(classroomId, payload) {
+    var id = parseInt(classroomId, 10);
+    if (!isFinite(id) || id <= 0) {
+      return Promise.resolve(null);
+    }
+    return request("/api/classrooms/" + id + "/word-lists", {
+      method: "POST",
+      body: payload
+    }).then(function (result) {
+      return result.data;
+    });
+  }
+
+  function updateClassroomWordList(classroomId, listId, payload) {
+    var id = parseInt(classroomId, 10);
+    var list = parseInt(listId, 10);
+    if (!isFinite(id) || id <= 0 || !isFinite(list) || list <= 0) {
+      return Promise.resolve(null);
+    }
+    return request("/api/classrooms/" + id + "/word-lists/" + list, {
+      method: "PATCH",
+      body: payload
+    }).then(function (result) {
+      return result.data;
+    });
+  }
+
   function listGlobalWordLists() {
     return request("/api/word-lists/global", { auth: false }).then(function (result) {
       return Array.isArray(result.data) ? result.data : [];
@@ -416,6 +469,20 @@
       method: "POST",
       auth: false
     }).then(function (result) {
+      return result.data;
+    });
+  }
+
+  function generateClassroomListPuzzle(classroomId, listId) {
+    var id = parseInt(classroomId, 10);
+    var list = parseInt(listId, 10);
+    if (!isFinite(id) || id <= 0 || !isFinite(list) || list <= 0) {
+      return Promise.resolve(null);
+    }
+    return request(
+      "/api/classrooms/" + id + "/word-lists/" + list + "/puzzles",
+      { method: "POST" }
+    ).then(function (result) {
       return result.data;
     });
   }
@@ -527,8 +594,9 @@
       })
       .catch(function (error) {
         if (error.status === 401) {
-          clearSession();
-          updateAuthUI();
+          keepCachedSession(
+            "Tu sesión guardada sigue aquí; tus partidas se sincronizarán al volver a entrar."
+          );
         }
         return null;
       });
@@ -560,15 +628,17 @@
       .then(function (result) {
         return result.data;
       })
-      .catch(function (error) {
-        if (error.status === 401) {
-          clearSession();
-          updateAuthUI();
-          return null;
-        }
-        enqueuePractice(payload);
-        return { queued: true };
-      });
+        .catch(function (error) {
+          if (error.status === 401) {
+            keepCachedSession(
+              "Tu sesión guardada sigue aquí; guardamos esta partida para sincronizarla después."
+            );
+            enqueuePractice(payload);
+            return { queued: true };
+          }
+          enqueuePractice(payload);
+          return { queued: true };
+        });
   }
 
   function checkAnswers(puzzleId, answers) {
@@ -748,9 +818,10 @@
         })
         .catch(function (error) {
           if (error.status === 401) {
-            clearSession();
-            updateAuthUI();
-            return finish("Entra de nuevo para sincronizar tus partidas guardadas.");
+            keepCachedSession(
+              "Tu sesión guardada sigue aquí; vuelve a entrar para sincronizar las partidas pendientes."
+            );
+            return finish("Quedan partidas guardadas; se enviarán cuando vuelvas a entrar.");
           }
           return finish("Quedan partidas guardadas; se enviarán cuando vuelva la conexión.");
         });
@@ -848,7 +919,13 @@
             return flushPending();
           })
           .catch(function (error) {
-            authStatus(error && error.message ? error.message : "No se pudo completar el acceso.");
+            authStatus(
+              error && error.status === 401
+                ? "Sesión no iniciada: revisa usuario y contraseña."
+                : error && error.message
+                  ? error.message
+                  : "No se pudo completar el acceso."
+            );
           })
           .then(function () {
             Array.prototype.forEach.call(buttons, function (button) {
@@ -1008,8 +1085,11 @@
     getClassroom: getClassroom,
     updateClassroom: updateClassroom,
     listWordLists: listWordLists,
+    createClassroomWordList: createClassroomWordList,
+    updateClassroomWordList: updateClassroomWordList,
     listGlobalWordLists: listGlobalWordLists,
     generateGlobalListPuzzle: generateGlobalListPuzzle,
+    generateClassroomListPuzzle: generateClassroomListPuzzle,
     listClassroomLists: listClassroomLists,
     assignClassroomLists: assignClassroomLists,
     unassignClassroomList: unassignClassroomList,

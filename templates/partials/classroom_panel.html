@@ -118,13 +118,36 @@
   <ul class="cw-classroom-list" data-detail-students></ul>
   <div class="cw-classroom-lists" data-classroom-lists hidden>
     <h3 class="cw-classroom-list-title">LISTAS DEL AULA</h3>
-    <div class="cw-classroom-assign" data-list-assign hidden>
-      <p class="cw-classroom-card__copy" data-list-assign-hint>
-        Elige una lista y asígnala de un toque.
-      </p>
-      <div class="cw-classroom-list" data-list-options></div>
-    </div>
-    <ul class="cw-classroom-list cw-classroom-lists__items" data-detail-lists></ul>
+    <section class="cw-classroom-list-section" data-list-create-section>
+      <h3 class="cw-classroom-list-title cw-classroom-list-title--section">NUEVA LISTA DEL AULA</h3>
+      <form class="cw-classroom-form cw-classroom-form--list" data-list-form novalidate hidden>
+        <h4 class="cw-classroom-form__title" data-list-form-title>DATOS DE LA LISTA</h4>
+        <input type="hidden" name="list_id" value="" />
+        <label for="cw-list-nombre">NOMBRE</label>
+        <input id="cw-list-nombre" name="name" type="text" maxlength="120" autocomplete="off" required />
+        <label for="cw-list-descripcion">DESCRIPCIÓN</label>
+        <textarea id="cw-list-descripcion" name="description" maxlength="500" rows="2"></textarea>
+        <label for="cw-list-palabras">PALABRAS (5 columnas por línea, separadas por |)</label>
+        <textarea id="cw-list-palabras" name="words" rows="5" required
+          placeholder="WORD | translation | definition_en | hint | example"></textarea>
+        <p class="cw-classroom-card__copy">Formato: <code>palabra | traducción | definición en inglés | pista | ejemplo</code>. Las comas pueden ir dentro de cada columna.</p>
+        <p class="cw-feedback" data-list-form-status role="status" aria-live="polite"></p>
+        <div class="cw-actions">
+          <button type="submit" class="cw-button" data-list-save>GUARDAR LISTA</button>
+          <button type="button" class="cw-button cw-button--secondary" data-list-cancel hidden>CANCELAR EDICIÓN</button>
+        </div>
+      </form>
+    </section>
+    <section class="cw-classroom-list-section" data-list-assigned-section>
+      <h3 class="cw-classroom-list-title cw-classroom-list-title--section">LISTAS ASIGNADAS A ESTA AULA</h3>
+      <div class="cw-classroom-assign" data-list-assign hidden>
+        <p class="cw-classroom-card__copy" data-list-assign-hint>
+          Elige una lista y asígnala de un toque.
+        </p>
+        <div class="cw-classroom-list" data-list-options></div>
+      </div>
+      <ul class="cw-classroom-list cw-classroom-lists__items" data-detail-lists></ul>
+    </section>
   </div>
   <div class="cw-classroom-progress" data-classroom-progress hidden>
     <h3 class="cw-classroom-list-title" id="cw-progreso-grupal-titulo">PROGRESO GRUPAL</h3>

@@ -5,3 +5,5 @@ __pycache__/
 .ruff_cache/
 cruciword.db
 node_modules/
+
+QA Local/*.db

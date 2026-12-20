@@ -35,7 +35,14 @@
         <select id="cw-source-select" data-source-select>
           <option value="puzzles">Crucigramas del curso</option>
           <option value="packs">Packs de práctica</option>
+          <option value="lists">Listas globales</option>
         </select>
+      </div>
+
+      <div class="cw-global-lists" data-global-lists hidden>
+        <h3 class="cw-classroom-list-title">LISTAS GLOBALES</h3>
+        <div class="cw-classroom-list" data-global-list-options></div>
+        <p class="cw-feedback" data-global-list-status role="status" aria-live="polite"></p>
       </div>
 
       <div class="cw-demo-filters cw-demo-filters--packs" data-pack-controls hidden>
@@ -55,18 +62,22 @@
       </div>
 
       <div class="cw-demo-filters cw-demo-filters--puzzle" data-puzzle-controls>
-        <label class="cw-field-label" for="cw-level-select">Nivel</label>
-        <select id="cw-level-select" data-level-select>
-          <option value="A1">A1</option>
-          <option value="A2">A2</option>
-          <option value="B1">B1</option>
-          <option value="B2">B2</option>
-          <option value="C1">C1</option>
-        </select>
-        <label class="cw-field-label" for="cw-puzzle-select">Crucigrama</label>
-        <select id="cw-puzzle-select" data-puzzle-select>
-          <option value="1">A1</option>
-        </select>
+        <div class="cw-demo-field cw-demo-field--compact">
+          <label class="cw-field-label" for="cw-level-select">Nivel</label>
+          <select id="cw-level-select" data-level-select>
+            <option value="A1">A1</option>
+            <option value="A2">A2</option>
+            <option value="B1">B1</option>
+            <option value="B2">B2</option>
+            <option value="C1">C1</option>
+          </select>
+        </div>
+        <div class="cw-demo-field cw-demo-field--compact">
+          <label class="cw-field-label" for="cw-puzzle-select">Crucigrama</label>
+          <select id="cw-puzzle-select" data-puzzle-select>
+            <option value="1">A1</option>
+          </select>
+        </div>
       </div>
 
       <div class="cw-actions">
