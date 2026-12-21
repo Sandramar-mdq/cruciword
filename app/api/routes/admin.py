@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import re
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
@@ -8,7 +7,6 @@ from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
 from app.api.deps import require_admin, to_user_response
-from app.api.routes.word_lists import GLOBAL_MAX_WORDS
 from app.core.security import hash_password
 from app.db.database import get_db
 from app.schemas.admin import AdminMetricsResponse, AdminUserUpdate
@@ -21,19 +19,20 @@ from app.schemas.word_list import (
     WordListSummary,
     WordSummary,
 )
-from app.services.grid_generator import GridGenerationError, generate_puzzle
 from app.services.teacher_code_service import (
     code_status,
     create_teacher_code,
     list_teacher_codes,
     revoke_teacher_code,
 )
+from app.services.word_list_sync import (
+    GLOBAL_MAX_WORDS,
+    resolve_or_create_words,
+    sync_puzzles_for_word_list,
+)
 from models import (
     Classroom,
-    Level,
     Puzzle,
-    PuzzleDirection,
-    PuzzleWord,
     TeacherEnablementCode,
     User,
     UserPracticeState,
@@ -113,93 +112,25 @@ def _teacher_code_response(row: TeacherEnablementCode) -> TeacherCodeResponse:
 
 
 def _resolve_or_create_words(db: Session, word_ids: list[int], word_inputs: list) -> list[Word]:
-    """Resuelve/crea palabras sin mutar Words compartidos."""
-    resolved: list[Word] = []
-    seen: set[int] = set()
-    if word_ids:
-        found = {word.id: word for word in db.scalars(select(Word).where(Word.id.in_(word_ids))).all()}
-        missing = [word_id for word_id in word_ids if word_id not in found]
-        if missing:
-            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Palabras no encontradas: {missing}.")
-        for word_id in word_ids:
-            word = found[word_id]
-            if word.id not in seen:
-                seen.add(word.id)
-                resolved.append(word)
-    for payload in word_inputs:
-        level = Level(payload.level)
-        word = db.scalar(select(Word).where(Word.word == payload.word, Word.level == level))
-        if word is None:
-            word = Word(
-                word=payload.word,
-                translation=payload.translation,
-                level=level,
-                theme=payload.theme,
-                definition_en=payload.definition_en,
-                synonym_hint=payload.synonym_hint,
-                example=payload.example,
-                is_power=payload.is_power,
-            )
-            db.add(word)
-            db.flush()
-        else:
-            word.translation = payload.translation
-            word.theme = payload.theme
-            word.definition_en = payload.definition_en
-            word.synonym_hint = payload.synonym_hint
-            word.example = payload.example
-            word.is_power = payload.is_power
-        if word.id not in seen:
-            seen.add(word.id)
-            resolved.append(word)
-    return resolved
-
-
-def _list_title_pattern(word_list_id: int) -> re.Pattern[str]:
-    return re.compile(rf"\(lista\s+{word_list_id}\)(?:\s*#\d+)?\s*$", re.IGNORECASE)
+    """Resuelve/crea palabras y actualiza metadatos de coincidencias por texto+nivel."""
+    try:
+        return resolve_or_create_words(db, word_ids, word_inputs)
+    except LookupError as exc:
+        missing = list(exc.args[0]) if exc.args else []
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Palabras no encontradas: {missing}.",
+        ) from exc
 
 
 def _sync_global_puzzles_for_word_list(db: Session, word_list: WordList) -> None:
-    """Hook global: regenera o limpia snapshots stale de puzzles de lista global."""
-    pattern = _list_title_pattern(word_list.id)
-    puzzles = db.scalars(
-        select(Puzzle).where(Puzzle.classroom_id.is_(None)).order_by(Puzzle.id)
-    ).all()
-    puzzles = [p for p in puzzles if pattern.search((p.title or "").strip())]
-    if not puzzles:
-        return
-    try:
-        generated = generate_puzzle(
-            list(word_list.words or [])[:GLOBAL_MAX_WORDS]
-        )
-    except GridGenerationError:
-        generated = None
-    for puzzle in puzzles:
-        db.query(PuzzleWord).filter(PuzzleWord.puzzle_id == puzzle.id).delete(
-            synchronize_session=False
-        )
-        puzzle.puzzle_words.clear()
-        db.flush()
-        if generated is None:
-            continue
-        puzzle.theme = generated.theme
-        puzzle.level = generated.level
-        puzzle.rows = generated.rows
-        puzzle.cols = generated.cols
-        for entry in generated.entries:
-            puzzle.puzzle_words.append(
-                PuzzleWord(
-                    word_id=entry.word_id,
-                    answer=entry.answer,
-                    clue_text=entry.clue_text,
-                    static_hint=entry.static_hint,
-                    audio_url=None,
-                    number=entry.number,
-                    direction=PuzzleDirection(entry.direction),
-                    row=entry.row,
-                    col=entry.col,
-                )
-            )
+    """Hook global: regenera o limpia snapshots de puzzles de lista global."""
+    sync_puzzles_for_word_list(
+        db,
+        word_list,
+        only_global=True,
+        max_words=GLOBAL_MAX_WORDS,
+    )
 
 
 @router.post("/users", response_model=UserResponse, status_code=status.HTTP_201_CREATED)
@@ -388,7 +319,7 @@ def delete_global_word_list(
     admin: Annotated[User, Depends(require_admin)],
 ) -> Response:
     row = _word_list_or_404(db, word_list_id)
-    # Hook: invalida puzzles globales ligados por convención antes de borrar la lista.
+    # Hook: regenera o limpia puzzles globales ligados por convención antes de borrar la lista.
     _sync_global_puzzles_for_word_list(db, row)
     db.execute(delete(classroom_word_lists).where(classroom_word_lists.c.word_list_id == row.id))
     db.delete(row)
