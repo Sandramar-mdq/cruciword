@@ -97,7 +97,13 @@ def test_user_response_excludes_password() -> None:
 
 
 def test_puzzle_detail_and_clue_validation() -> None:
-    clue = ClueSchema(number=1, direction="across", clue_text="Fruit", length=5)
+    clue = ClueSchema(
+        number=1,
+        direction="across",
+        definition="Fruit",
+        clue_text="Fruit",
+        length=5,
+    )
     placement = PlacementSchema(clue_key="1_across", row=0, col=0, direction="across")
     puzzle = PuzzleDetailResponse(
         id=1,
@@ -117,7 +123,13 @@ def test_puzzle_detail_and_clue_validation() -> None:
     assert puzzle.placements == [placement]
 
     with pytest.raises(ValidationError):
-        ClueSchema(number=1, direction="diagonal", clue_text="Fruit", length=5)
+        ClueSchema(
+            number=1,
+            direction="diagonal",
+            definition="Fruit",
+            clue_text="Fruit",
+            length=5,
+        )
 
     with pytest.raises(ValidationError):
         PuzzleDetailResponse(
