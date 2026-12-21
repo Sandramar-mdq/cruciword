@@ -415,6 +415,47 @@ def test_available_lists_endpoint_returns_own_lists_only(
     assert admin_response.status_code == 403
 
 
+def test_teacher_patch_updates_shared_word_hint_and_example(
+    test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
+) -> None:
+    client, session_factory = test_env
+    headers = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_auth=admin_headers)
+    classroom = _create_classroom(client, headers, "Colores")
+    gray = _seed_word(session_factory, "GRAY", "gris")
+    first = _create_word_list(client, headers, classroom["id"], "Primera", [gray])
+    second = _create_word_list(client, headers, classroom["id"], "Segunda", [gray])
+
+    patched = client.patch(
+        f"/api/classrooms/{classroom['id']}/word-lists/{second['id']}",
+        headers=headers,
+        json={
+            "words": [
+                {
+                    "word": "gray",
+                    "translation": "gris",
+                    "level": "A1",
+                    "theme": "Daily life",
+                    "definition_en": "A color between black and white.",
+                    "synonym_hint": "ash",
+                    "example": "The sky is gray today.",
+                    "is_power": False,
+                }
+            ]
+        },
+    )
+
+    assert patched.status_code == 200
+    body = patched.json()
+    assert body["words"][0]["definition_en"] == "A color between black and white."
+    assert body["words"][0]["synonym_hint"] == "ash"
+    assert body["words"][0]["example"] == "The sky is gray today."
+
+    first_detail = client.get(f"/api/word-lists/{first['id']}", headers=headers)
+    assert first_detail.status_code == 200
+    assert first_detail.json()["words"][0]["synonym_hint"] == "ash"
+
+
 def test_assignment_endpoints_require_auth(
     test_env: tuple[TestClient, sessionmaker[Session]],
 ) -> None:

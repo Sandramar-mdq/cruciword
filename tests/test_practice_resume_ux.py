@@ -166,7 +166,7 @@ def test_board_scrolls_active_clue_and_avoids_repeating_definition(
     assert "function sameText" in script
     assert "sameText(hint, definition)" in script
     assert "resolved.example" in script
-    assert "La palabra tiene " in script
+    assert "No hay pista para la palabra." in script
     assert "function scrollActiveClue" in script
     assert "clueList.scrollTo({" in script
     assert "prefers-reduced-motion: reduce" in script
@@ -196,7 +196,7 @@ def test_clue_scroll_aligns_active_item_and_respects_reduced_motion() -> None:
     assert smooth_result["calls"] == [{"left": 120, "behavior": "smooth"}]
     assert reduced_result["calls"] == [{"left": 120, "behavior": "auto"}]
     assert smooth_result["repeated"] == "Ejemplo: The apple is red"
-    assert smooth_result["fallback"] == "La palabra tiene 5 letras."
+    assert smooth_result["fallback"] == "No hay pista para la palabra."
     assert smooth_result["synonym"] == "Sinónimo: red fruit"
     assert smooth_result["alternate"] == "Pista: red fruit"
 

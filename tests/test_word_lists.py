@@ -661,3 +661,33 @@ def test_public_global_word_lists_and_puzzle_need_no_session(
     body = puzzle.json()
     assert body["classroom_id"] is None
     assert any(clue["example"] == "I eat apple, often." for clue in body["clues"])
+
+
+def test_global_list_puzzle_never_exceeds_five_words(
+    test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
+) -> None:
+    client, _ = test_env
+    words = [
+        _inline_word("apple", "manzana"),
+        _inline_word("book", "libro"),
+        _inline_word("piano", "piano"),
+        _inline_word("water", "agua"),
+        _inline_word("cat", "gato"),
+        _inline_word("hand", "mano"),
+        _inline_word("bread", "pan"),
+        _inline_word("cup", "taza"),
+    ]
+    created = client.post(
+        "/api/admin/word-lists",
+        headers=admin_headers,
+        json={"name": "Global larga", "words": words},
+    )
+    assert created.status_code == 201
+
+    puzzle = client.post(f"/api/word-lists/global/{created.json()['id']}/puzzles")
+
+    assert puzzle.status_code == 201
+    body = puzzle.json()
+    assert body["classroom_id"] is None
+    assert len(body["clues"]) == 5

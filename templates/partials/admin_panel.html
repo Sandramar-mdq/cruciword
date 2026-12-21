@@ -62,11 +62,11 @@
       <input id="cw-admin-list-name" name="name" type="text" required maxlength="120" autocomplete="off" />
       <label for="cw-admin-list-desc">DESCRIPCIÓN (opcional)</label>
       <textarea id="cw-admin-list-desc" name="description" rows="2" maxlength="500" placeholder="Ejemplo: Vocabulario base de animales"></textarea>
-      <label for="cw-admin-list-words">PALABRAS (una por línea o separadas por comas)</label>
+      <label for="cw-admin-list-words">PALABRAS (5 columnas por línea, separadas por |)</label>
       <textarea id="cw-admin-list-words" name="words_text" rows="4" placeholder="Ejemplo:
-APPLE, manzana, fruta roja, I eat an apple every day.
-HOUSE, casa"></textarea>
-      <p class="cw-muted cw-admin__help">Formato: <code>PALABRA, traducción</code> o <code>PALABRA, traducción, pista, oración en contexto</code> (pista y oración opcionales, una palabra por línea). Si usás comas dentro de la pista o la oración, separá los campos con <code>|</code> o tabulación. También podés separar palabras con punto y coma. Las palabras se guardan en mayúsculas (A-Z, sin espacios ni acentos). Mínimo 1 palabra por lista.</p>
+APPLE | manzana | a red fruit | red fruit | I eat an apple every day.
+HOUSE | casa | a place to live | home | My house is big."></textarea>
+      <p class="cw-muted cw-admin__help">Formato: <code>palabra | traducción | definición en inglés | pista/sinónimo | ejemplo</code>. Las comas pueden ir dentro de cada columna. También podés separar palabras con punto y coma. Las palabras se guardan en mayúsculas (A-Z, sin espacios ni acentos). Mínimo 1 palabra por lista.</p>
       <div class="cw-actions">
         <button type="submit" class="cw-button" data-admin-list-submit>GUARDAR LISTA</button>
         <button type="button" class="cw-button cw-button--secondary" data-admin-list-cancel hidden>CANCELAR EDICIÓN</button>

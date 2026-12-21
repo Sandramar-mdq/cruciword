@@ -529,7 +529,12 @@
   }
 
   function clueDefinition(item) {
-    return normalizedPart((item && (item.definition || item.clue_text)) || "");
+    if (!item) {
+      return "";
+    }
+    return normalizedPart(
+      item.definition || item.definition_en || item.clue_text || ""
+    );
   }
 
   function clueHintText(item) {
@@ -544,7 +549,7 @@
     return "";
   }
 
-  function selectedHint(item) {
+  function selectedHint(item, options) {
     if (!item) {
       return null;
     }
@@ -552,6 +557,15 @@
     if (hint) {
       var label = sameText(hint, normalizedPart(item.synonym_hint)) ? "Sinónimo" : "Pista";
       return { label: label, text: hint };
+    }
+    var config = options || {};
+    var resolved = {
+      example: normalizedPart(
+        config.example !== undefined ? config.example : item.example
+      )
+    };
+    if (resolved.example && !sameText(resolved.example, clueDefinition(item))) {
+      return { label: "Ejemplo", text: resolved.example };
     }
     return null;
   }
@@ -576,31 +590,28 @@
     }
   }
 
-  function hintMessage(item) {
-    if (!item) {
-      return "";
-    }
-    var help = selectedHint(item);
+  function hintMessage(item, options) {
+    var help = selectedHint(item, options);
     if (help) {
       return help.label + ": " + help.text;
     }
-    return "Escucha la definición y fíjate en la palabra activa.";
+    if (!item) {
+      return "";
+    }
+    return "No hay pista para la palabra.";
   }
 
   function showHint() {
-    var item = findClue(state.activeClueKey);
-    var message = hintMessage(item);
-
-    if (!message && clue) {
-      var fallback = normalizedPart(clue.getAttribute("data-clue-hint-text"));
-      var definition = normalizedPart(clue.getAttribute("data-clue-definition"));
-      if (fallback && !sameText(fallback, definition)) {
-        message = "Pista: " + fallback;
-      }
+    if (hintButton && hintButton.getAttribute("aria-expanded") === "true") {
+      return;
     }
-
+    var item = findClue(state.activeClueKey);
+    var example = clue
+      ? normalizedPart(clue.getAttribute("data-clue-example"))
+      : "";
+    var message = hintMessage(item, { example: example });
     if (!message) {
-      message = "Escucha la definición y fíjate en la palabra activa.";
+      return;
     }
 
     if (cluePanel) {
@@ -613,14 +624,12 @@
 
     if (hintButton) {
       hintButton.setAttribute("aria-expanded", "true");
-      hintButton.textContent = "PISTA VISIBLE";
-      hintButton.disabled = true;
+      hintButton.textContent = "PEDIR PISTA";
     }
 
     registerHintUse(
       state.activeClueKey || (clue ? clue.getAttribute("data-clue-key") : "")
     );
-    playAmbient("playClueClick");
   }
 
   function scrollActiveClue() {
@@ -1075,10 +1084,11 @@
     return detail;
   }
 
-  function loadPuzzle(id) {
+  function loadPuzzle(id, options) {
     if (!api()) {
       return Promise.resolve(null);
     }
+    var config = options || {};
     return api()
       .request("/api/puzzles/" + id, { auth: true })
       .then(function (result) {
@@ -1087,10 +1097,10 @@
           return null;
         }
         rememberPuzzle(result.data);
-        if (isStaleGlobalDetail(result.data)) {
+        if (!config.skipStaleRecovery && isStaleGlobalDetail(result.data)) {
           return recoverStaleGlobalDetail(result.data, { focusGrid: false });
         }
-        render(result.data);
+        render(result.data, { focusGrid: !!config.focusGrid });
         return result.data;
       })
       .catch(function () {
@@ -1100,11 +1110,11 @@
             ? client.getCachedDetail()
             : null;
         if (cached && String(cached.id) === String(id)) {
-          if (isStaleGlobalDetail(cached)) {
+          if (!config.skipStaleRecovery && isStaleGlobalDetail(cached)) {
             return recoverStaleGlobalDetail(cached, { focusGrid: false });
           }
           rememberPuzzle(cached);
-          render(cached, { focusGrid: false });
+          render(cached, { focusGrid: !!config.focusGrid });
           return cached;
         }
         setCheckStatus("No se pudo cargar el crucigrama elegido.", "review");
@@ -1175,21 +1185,13 @@
   function uniquePuzzles(list, preferredId) {
     var order = [];
     var groups = {};
-    list.forEach(function (puzzle) {
-      var key = puzzleListKey(puzzle);
-      if (!key) {
+    list
+      .filter(function (puzzle) {
+        return !puzzleListKey(puzzle);
+      })
+      .forEach(function (puzzle) {
         order.push({ key: "", puzzle: puzzle });
-        return;
-      }
-      if (!groups[key]) {
-        groups[key] = { key: key, items: [], puzzle: puzzle };
-        order.push(groups[key]);
-      }
-      groups[key].items.push(puzzle);
-      if (String(puzzle.id) === String(preferredId)) {
-        groups[key].puzzle = puzzle;
-      }
-    });
+      });
     return order.map(function (entry) {
       return entry.puzzle || entry.items[0];
     });
@@ -1201,6 +1203,9 @@
     }
     var target = String(id);
     var targetPuzzle = findById(state.puzzles, target);
+    if (puzzleListKey(targetPuzzle)) {
+      return;
+    }
     var cached = null;
     var client = practice();
     if (client && typeof client.getCachedDetail === "function") {
@@ -1257,7 +1262,7 @@
     if (!puzzleSelect) {
       return null;
     }
-    var previous = puzzleSelect.value;
+    var previous = puzzleSelect.value.indexOf("list:") === 0 ? "" : puzzleSelect.value;
     var list = uniquePuzzles(
       state.puzzles.filter(function (puzzle) {
         return !level || puzzle.cefr_level === level;
@@ -1363,6 +1368,9 @@
 
     if (puzzleSelect) {
       puzzleSelect.addEventListener("change", function () {
+        if (puzzleSelect.value.indexOf("list:") === 0) {
+          return;
+        }
         loadPuzzle(puzzleSelect.value);
       });
     }
@@ -1451,6 +1459,9 @@
     applyProgress: applyProgress,
     checkNow: checkNow,
     loadPuzzle: loadPuzzle,
+    refreshPuzzleSelect: function () {
+      return fillPuzzleSelect(levelSelect ? levelSelect.value : "");
+    },
     loadPackMini: loadPackMini,
     loadCachedDetail: loadCachedDetail,
     scrollActiveClue: scrollActiveClue,

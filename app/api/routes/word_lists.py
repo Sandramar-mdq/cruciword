@@ -54,6 +54,13 @@ def is_stale_global_list_puzzle(puzzle: Puzzle) -> bool:
     )
 
 
+def _generation_words(word_list: WordList) -> list[Word]:
+    words = list(word_list.words or [])
+    if word_list.classroom_id is None:
+        return words[:GLOBAL_MAX_WORDS]
+    return words
+
+
 def _not_found() -> HTTPException:
     return HTTPException(
         status_code=status.HTTP_404_NOT_FOUND,
@@ -119,8 +126,7 @@ def _resolve_or_create_words(
             )
             db.add(word)
             db.flush()
-        elif not _word_is_shared(db, word):
-            # Actualiza solo si no está compartido (evita mutación destructiva no declarada).
+        else:
             word.translation = payload.translation
             word.theme = payload.theme
             word.definition_en = payload.definition_en
@@ -191,7 +197,7 @@ def _sync_puzzles_for_word_list(db: Session, word_list: WordList) -> None:
     if not puzzles:
         return
     try:
-        generated = generate_puzzle(word_list.words)
+        generated = generate_puzzle(_generation_words(word_list))
     except GridGenerationError:
         generated = None
 
@@ -240,7 +246,7 @@ def _create_puzzle_from_word_list(
 ) -> PuzzleDetailResponse:
     """Crea un crucigrama local a partir de una lista del banco propio."""
     try:
-        generated = generate_puzzle(word_list.words)
+        generated = generate_puzzle(_generation_words(word_list))
     except GridGenerationError as exc:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,

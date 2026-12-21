@@ -66,3 +66,26 @@ def test_frontend_scripts_expose_block_c_hooks(test_env: tuple[TestClient, objec
     assert "role !== \"student\"" in practice_js
 
     assert '.cw-session-bar' in css
+
+
+def test_admin_word_list_form_uses_five_pipe_columns(
+    test_env: tuple[TestClient, object],
+) -> None:
+    client, _ = test_env
+    html = client.get("/").text
+    admin_js = client.get("/static/js/adminPanel.js").text
+    classroom_js = client.get("/static/js/classroomPanel.js").text
+
+    assert "PALABRAS (5 columnas por línea, separadas por |)" in html
+    assert "APPLE | manzana | a red fruit | red fruit | I eat an apple every day." in html
+    assert "palabra | traducción | definición en inglés | pista/sinónimo | ejemplo" in html
+
+    assert 'return fields.join(" | ");' in admin_js
+    assert 'var sep = fields.join(" ").indexOf(",")' not in admin_js
+    assert "Formato esperado (5): PALABRA | traducción | definición_en | pista/sinónimo | ejemplo." in admin_js
+    assert "sobran columnas. Usa exactamente 5: PALABRA | traducción | definición_en | pista/sinónimo | ejemplo." in admin_js
+    assert 'APPLE | manzana | a red fruit | red fruit | I eat an apple every day.' in admin_js
+    assert 'var definitionEn = String(parts[2] || "").trim();' in admin_js
+    assert 'var synonymHint = String(parts[3] || "").trim();' in admin_js
+
+    assert 'return [item.word || "", item.translation || "", item.definition_en || "", item.synonym_hint || item.hint || "", item.example || ""].join(" | ");' in classroom_js

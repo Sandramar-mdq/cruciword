@@ -8,6 +8,7 @@ from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
 from app.api.deps import require_admin, to_user_response
+from app.api.routes.word_lists import GLOBAL_MAX_WORDS
 from app.core.security import hash_password
 from app.db.database import get_db
 from app.schemas.admin import AdminMetricsResponse, AdminUserUpdate
@@ -141,7 +142,13 @@ def _resolve_or_create_words(db: Session, word_ids: list[int], word_inputs: list
             )
             db.add(word)
             db.flush()
-        # No sobrescribir Word existente (puede ser compartido).
+        else:
+            word.translation = payload.translation
+            word.theme = payload.theme
+            word.definition_en = payload.definition_en
+            word.synonym_hint = payload.synonym_hint
+            word.example = payload.example
+            word.is_power = payload.is_power
         if word.id not in seen:
             seen.add(word.id)
             resolved.append(word)
@@ -162,11 +169,17 @@ def _sync_global_puzzles_for_word_list(db: Session, word_list: WordList) -> None
     if not puzzles:
         return
     try:
-        generated = generate_puzzle(word_list.words)
+        generated = generate_puzzle(
+            list(word_list.words or [])[:GLOBAL_MAX_WORDS]
+        )
     except GridGenerationError:
         generated = None
     for puzzle in puzzles:
+        db.query(PuzzleWord).filter(PuzzleWord.puzzle_id == puzzle.id).delete(
+            synchronize_session=False
+        )
         puzzle.puzzle_words.clear()
+        db.flush()
         if generated is None:
             continue
         puzzle.theme = generated.theme

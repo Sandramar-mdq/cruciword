@@ -245,8 +245,7 @@
       var example = String((w && w.example) || "").trim();
       if (!word) return "";
       var fields = [word, tr, definitionEn, hint, example];
-      var sep = fields.join(" ").indexOf(",") >= 0 ? " | " : ", ";
-      return fields.join(sep);
+      return fields.join(" | ");
     }).filter(Boolean).join("\n");
   }
 
@@ -267,7 +266,7 @@
       var split = splitWordLine(line);
       var parts = split.parts.map(function (p) { return String(p || "").trim(); });
       if (parts.length < 5) {
-        errors.push("L?nea " + (idx + 1) + ": faltan columnas. Formato esperado (5): PALABRA, traducci?n, definici?n_en, pista/sin?nimo, ejemplo.");
+        errors.push("Línea " + (idx + 1) + ": faltan columnas. Formato esperado (5): PALABRA | traducción | definición_en | pista/sinónimo | ejemplo.");
         return;
       }
       var word = String(parts[0] || "").trim().toUpperCase();
@@ -276,7 +275,7 @@
       var synonymHint = String(parts[3] || "").trim();
       var example = String((split.sep === "," ? parts.slice(4).join(",") : parts.slice(4).join(split.sep)) || "").trim();
       if (split.sep !== "," && parts.length > 5) {
-        errors.push("L?nea " + (idx + 1) + ": sobran columnas. Usa exactamente 5: PALABRA, traducci?n, definici?n_en, pista/sin?nimo, ejemplo.");
+        errors.push("Línea " + (idx + 1) + ": sobran columnas. Usa exactamente 5: PALABRA | traducción | definición_en | pista/sinónimo | ejemplo.");
         return;
       }
       if (!word) { return; }
@@ -366,12 +365,12 @@
           var detail = r.data || {};
           if (form.elements.list_id.value === String(item.id)) {
             wordsField.value = wordsToText(detail.words || []);
-            wordsField.placeholder = "Ejemplo (5 columnas):\nAPPLE, manzana, a red fruit, red fruit, I eat an apple every day.\nHOUSE, casa, a place to live, home, My house is big.";
+            wordsField.placeholder = "Ejemplo (5 columnas):\nAPPLE | manzana | a red fruit | red fruit | I eat an apple every day.\nHOUSE | casa | a place to live | home | My house is big.";
           }
         }).catch(function () {
           if (form.elements.list_id.value === String(item.id)) {
             wordsField.value = "";
-            wordsField.placeholder = "Ejemplo (5 columnas):\nAPPLE, manzana, a red fruit, red fruit, I eat an apple every day.\nHOUSE, casa, a place to live, home, My house is big.";
+            wordsField.placeholder = "Ejemplo (5 columnas):\nAPPLE | manzana | a red fruit | red fruit | I eat an apple every day.\nHOUSE | casa | a place to live | home | My house is big.";
             setStatus("[data-admin-lists-status]", "No se pudieron cargar las palabras de la lista. Puedes escribirlas de nuevo.");
           }
         });

@@ -14,8 +14,6 @@
   var miniSelect = board.querySelector("[data-mini-select]");
   var packStatus = board.querySelector("[data-pack-status]");
   var puzzleSelect = board.querySelector("[data-puzzle-select]");
-  var globalLists = board.querySelector("[data-global-lists]");
-  var globalListOptions = board.querySelector("[data-global-list-options]");
   var globalListStatus = board.querySelector("[data-global-list-status]");
 
   var state = {
@@ -23,7 +21,9 @@
     packsLoaded: false,
     block: null,
     blockRequest: 0,
-    globalPuzzles: {}
+    source: sourceSelect ? sourceSelect.value : "puzzles",
+    currentGlobalListId: null,
+    globalLists: []
   };
 
   function api() {
@@ -51,6 +51,10 @@
     if (element) {
       element.hidden = !visible;
     }
+  }
+
+  function errorMessage(error, fallback) {
+    return error && error.message ? String(error.message) : fallback;
   }
 
   function findById(items, field, value) {
@@ -252,185 +256,139 @@
   function setGlobalStatus(message) {
     if (globalListStatus) {
       globalListStatus.textContent = message || "";
+      globalListStatus.hidden = !message;
     }
   }
 
-  function renderGlobalLists(lists) {
-    if (!globalLists || !globalListOptions) {
-      return;
-    }
-    var items = Array.isArray(lists) ? lists : [];
-    globalLists.hidden =
-      !items.length || (!!sourceSelect && sourceSelect.value !== "lists");
-    globalListOptions.textContent = "";
-    items.forEach(function (item) {
-      var card = document.createElement("div");
-      card.className = "cw-classroom-card cw-classroom-option";
-      var title = document.createElement("h4");
-      title.className = "cw-classroom-card__title";
-      title.textContent = item.name || "LISTA GLOBAL";
-      card.appendChild(title);
-      if (item.description) {
-        var copy = document.createElement("p");
-        copy.className = "cw-classroom-card__copy";
-        copy.textContent = item.description;
-        card.appendChild(copy);
-      }
-      var meta = document.createElement("p");
-      meta.className = "cw-classroom-card__meta";
-      meta.textContent = "PALABRAS: " + Number(item.word_count || 0);
-      card.appendChild(meta);
-      var button = document.createElement("button");
-      button.type = "button";
-      button.className = "cw-button";
-      button.textContent = "JUGAR LISTA";
-      button.setAttribute("data-global-list-id", String(item.id));
-      button.setAttribute("data-global-list-name", String(item.name || "LISTA GLOBAL"));
-      card.appendChild(button);
-      globalListOptions.appendChild(card);
-    });
-  }
-
-  function globalListKey(listId) {
-    return "lista:" + String(listId);
-  }
-
-  function cleanListTitle(title) {
-    return String(title || "LISTA GLOBAL").replace(/\s*#\d+\s*$/, "").trim();
-  }
-
-  function globalPuzzleOption(listId) {
+  function fillGlobalListSelect() {
     if (!puzzleSelect) {
       return null;
     }
-    var key = globalListKey(listId);
-    var found = null;
-    Array.prototype.some.call(puzzleSelect.options, function (option) {
-      if (option.getAttribute("data-list-key") === key) {
-        found = option;
-        return true;
-      }
-      return false;
-    });
-    return found;
-  }
-
-  function ensureGlobalPuzzleOption(puzzle, listId) {
-    if (!puzzleSelect || !puzzle || puzzle.id === undefined || puzzle.id === null) {
-      return false;
+    var items = Array.isArray(state.globalLists) ? state.globalLists : [];
+    puzzleSelect.innerHTML = "";
+    if (!items.length) {
+      var empty = document.createElement("option");
+      empty.value = "";
+      empty.textContent = "Sin listas globales";
+      puzzleSelect.appendChild(empty);
+      setGlobalStatus("No hay listas globales disponibles.");
+      return null;
     }
-    var target = String(puzzle.id);
-    var key = globalListKey(listId);
-    Array.prototype.slice.call(puzzleSelect.options).forEach(function (option) {
-      if (
-        option.getAttribute("data-list-key") === key &&
-        String(option.value) !== target
-      ) {
-        puzzleSelect.removeChild(option);
-      }
-    });
-    var option = globalPuzzleOption(listId);
-    if (!option) {
-      option = document.createElement("option");
-      option.setAttribute("data-list-key", key);
+    items.forEach(function (item) {
+      var option = document.createElement("option");
+      option.value = "list:" + String(item.id);
+      option.textContent = String(item.name || "LISTA GLOBAL");
+      option.setAttribute("data-global-list-id", String(item.id));
       puzzleSelect.appendChild(option);
-    }
-    option.value = target;
-    option.textContent = cleanListTitle(puzzle.title) + " · " + String(puzzle.cefr_level || "");
-    puzzleSelect.value = target;
-    state.globalPuzzles[listId] = puzzle;
-    return true;
+    });
+    var selected = state.currentGlobalListId &&
+      items.some(function (item) { return String(item.id) === String(state.currentGlobalListId); })
+      ? String(state.currentGlobalListId)
+      : String(items[0].id);
+    puzzleSelect.value = "list:" + selected;
+    setGlobalStatus("Elige una lista y pulsa JUGAR AHORA.");
+    return selected;
   }
 
-  function dispatchPuzzleChange() {
-    if (!puzzleSelect) {
-      return;
+  function listIdFromSelection(option) {
+    var value = puzzleSelect ? String(puzzleSelect.value || "") : "";
+    if (value.indexOf("list:") === 0 && value.length > "list:".length) {
+      return value.slice("list:".length);
     }
-    var change = document.createEvent("HTMLEvents");
-    change.initEvent("change", true, false);
-    puzzleSelect.dispatchEvent(change);
+    return option && option.getAttribute
+      ? option.getAttribute("data-global-list-id") || ""
+      : "";
   }
 
-  function openSelectedGlobalPuzzle(puzzle) {
-    if (!ensureGlobalPuzzleOption(puzzle, puzzle._list_id)) {
-      setGlobalStatus("No se pudo seleccionar el crucigrama de esta lista.");
+  function playSelectedGlobalList() {
+    if (!puzzleSelect || puzzleSelect.value.indexOf("list:") !== 0) {
       return Promise.resolve(null);
     }
-    dispatchPuzzleChange();
-    setGlobalStatus("Crucigrama de lista global listo. Abriendo tu partida...");
-    showView("tablero");
-    return Promise.resolve(puzzle);
+    var option = puzzleSelect.selectedOptions ? puzzleSelect.selectedOptions[0] : null;
+    var listId = listIdFromSelection(option);
+    if (!listId) {
+      setGlobalStatus("No se pudo identificar la lista elegida.");
+      return Promise.resolve(null);
+    }
+    state.currentGlobalListId = String(listId);
+    return playGlobalList(listId, option ? option.textContent : findGlobalListName(listId));
   }
 
-  function generateGlobalPuzzle(listId) {
+  function findGlobalListName(listId) {
+    var items = Array.isArray(state.globalLists) ? state.globalLists : [];
+    for (var index = 0; index < items.length; index += 1) {
+      if (String(items[index].id) === String(listId)) {
+        return String(items[index].name || "LISTA GLOBAL");
+      }
+    }
+    return "LISTA GLOBAL";
+  }
+
+  function playGlobalList(listId, listName) {
     var client = api();
+    var name = listName ? String(listName) : findGlobalListName(listId);
     if (!client || typeof client.generateGlobalListPuzzle !== "function") {
       setGlobalStatus("Las listas globales no están disponibles ahora.");
       return Promise.resolve(null);
     }
-    setGlobalStatus("Preparando lista global...");
+    setGlobalStatus('Preparando la lista "' + name + '"...');
     return client
       .generateGlobalListPuzzle(listId)
       .then(function (puzzle) {
         if (!puzzle || puzzle.id === undefined || puzzle.id === null) {
-          setGlobalStatus("No se pudo preparar el crucigrama de esta lista.");
+          setGlobalStatus('No se pudo cargar la lista "' + name + '": el crucigrama no está disponible.');
           return null;
         }
-        puzzle._list_id = listId;
-        return openSelectedGlobalPuzzle(puzzle);
+        if (window.CruciBoard && typeof window.CruciBoard.loadPuzzle === "function") {
+          return window.CruciBoard
+            .loadPuzzle(puzzle.id, { skipStaleRecovery: true })
+            .then(function (detail) {
+              if (!detail) {
+                setGlobalStatus('No se pudo cargar la lista "' + name + '": no se pudo abrir el crucigrama.');
+                return null;
+              }
+              showView("tablero");
+              setGlobalStatus('Lista "' + name + '" cargada.');
+              return detail;
+            });
+        }
+        setGlobalStatus('Lista "' + name + '" cargada.');
+        return puzzle;
       })
-      .catch(function () {
-        setGlobalStatus("No se pudo cargar la lista global.");
+      .catch(function (error) {
+        setGlobalStatus(
+          'No se pudo cargar la lista "' + name + '": ' +
+            errorMessage(error, "No se pudo preparar el crucigrama.")
+        );
         return null;
-      });
-  }
-
-  function playGlobalList(listId) {
-    var existing = globalPuzzleOption(listId);
-    if (!existing) {
-      return generateGlobalPuzzle(listId);
-    }
-    var client = api();
-    puzzleSelect.value = existing.value;
-    setGlobalStatus("Abriendo el crucigrama de esta lista...");
-    var loaded = client && window.CruciBoard && typeof window.CruciBoard.loadPuzzle === "function"
-      ? window.CruciBoard.loadPuzzle(existing.value)
-      : Promise.resolve(null);
-    return Promise.resolve(loaded)
-      .then(function (detail) {
-        if (detail) {
-          showView("tablero");
-          setGlobalStatus("Crucigrama de lista global listo. Abriendo tu partida...");
-          return detail;
-        }
-        return generateGlobalPuzzle(listId).then(function (puzzle) {
-          if (puzzle && puzzle.id !== undefined && puzzle.id !== null) {
-            puzzle._list_id = listId;
-            return openSelectedGlobalPuzzle(puzzle);
-          }
-          return null;
-        });
-      })
-      .catch(function () {
-        return generateGlobalPuzzle(listId);
       });
   }
 
   function loadGlobalLists() {
     var client = api();
     if (!client || typeof client.listGlobalWordLists !== "function") {
-      return Promise.resolve(null);
+      state.globalLists = [];
+      if (state.source === "lists") {
+        fillGlobalListSelect();
+      }
+      return Promise.resolve([]);
     }
     return client
       .listGlobalWordLists()
       .then(function (lists) {
-        renderGlobalLists(lists);
-        return lists;
+        state.globalLists = Array.isArray(lists) ? lists : [];
+        if (state.source === "lists") {
+          fillGlobalListSelect();
+        }
+        return state.globalLists;
       })
-      .catch(function () {
-        renderGlobalLists([]);
-        setGlobalStatus("No se pudieron cargar las listas globales.");
-        return null;
+      .catch(function (error) {
+        state.globalLists = [];
+        if (state.source === "lists") {
+          fillGlobalListSelect();
+          setGlobalStatus("No se pudieron cargar las listas globales: " + errorMessage(error, "sin detalle."));
+        }
+        return [];
       });
   }
 
@@ -463,6 +421,9 @@
           });
         }
       }
+      return false;
+    }
+    if (state.source === "lists") {
       return false;
     }
     if (
@@ -498,17 +459,30 @@
   }
 
   function setSource(source) {
+    state.source = source;
     var packsMode = source === "packs";
     var listsMode = source === "lists";
     setVisible(packControls, packsMode);
-    setVisible(puzzleControls, !packsMode && !listsMode);
-    if (listsMode && globalListOptions) {
-      setVisible(globalLists, globalListOptions.children.length > 0);
+    setVisible(puzzleControls, !packsMode);
+    setVisible(globalListStatus, listsMode);
+    if (listsMode) {
+      state.currentGlobalListId = null;
+      if (!state.globalLists.length) {
+        setGlobalStatus("Cargando listas globales...");
+        return loadGlobalLists();
+      }
+      fillGlobalListSelect();
       return Promise.resolve(null);
     }
-    setVisible(globalLists, false);
+    setGlobalStatus("");
     if (packsMode) {
       return loadPacks();
+    }
+    if (puzzleSelect && puzzleSelect.querySelector("[data-global-list-id]")) {
+      var boardApi = window.CruciBoard;
+      if (boardApi && typeof boardApi.refreshPuzzleSelect === "function") {
+        boardApi.refreshPuzzleSelect();
+      }
     }
     return showPuzzles();
   }
@@ -533,16 +507,21 @@
   }
 
   function wire() {
-    if (globalListOptions) {
-      globalListOptions.addEventListener("click", function (event) {
-        var button = event.target && event.target.closest
-          ? event.target.closest("[data-global-list-id]")
-          : null;
-        if (button) {
-          playGlobalList(button.getAttribute("data-global-list-id"));
+    if (puzzleSelect) {
+      puzzleSelect.addEventListener("change", function () {
+        if (state.source === "lists") {
+          playSelectedGlobalList();
         }
       });
     }
+    var playButtons = board.querySelectorAll('[data-view-go="tablero"]');
+    Array.prototype.forEach.call(playButtons, function (button) {
+      button.addEventListener("click", function () {
+        if (state.source === "lists") {
+          playSelectedGlobalList();
+        }
+      });
+    });
     if (sourceSelect) {
       sourceSelect.addEventListener("change", function () {
         setSource(sourceSelect.value);
@@ -584,6 +563,7 @@
     next: advance
   };
   if (sourceSelect && savedSelection() && savedSelection().source === "packs") {
+    sourceSelect.value = "packs";
     setSource("packs");
   } else if (sourceSelect && sourceSelect.value === "packs") {
     setSource("packs");

@@ -285,7 +285,8 @@ def test_home_navigation_hint_and_responsive_layout(client: TestClient) -> None:
     assert 'id="cw-clue-hint"' in html
     assert "data-clue-hint-text=" in html
     assert "PEDIR PISTA" in html
-    assert "PISTA VISIBLE" in board
+    assert "PISTA VISIBLE" not in board
+    assert 'hintButton.textContent = "PEDIR PISTA";' in board
     assert ".cw-header__inner" in css
     assert html.index('id="portada-titulo"') < html.index("INSTALAR APP")
     assert html.index("INSTALAR APP") < html.index("cw-header-lead")
@@ -351,6 +352,24 @@ def test_board_forwards_payload_examples_to_context(client: TestClient) -> None:
     assert "var example = normalizedPart(item.example);" in script
     assert 'clue.setAttribute("data-clue-example", example);' in script
     assert "window.CruciWordContext.render(detail);" in script
+
+
+def test_board_clues_use_five_column_definition_and_hint(client: TestClient) -> None:
+    script = client.get("/static/js/board.js").text
+    audio = client.get("/static/js/audio.js").text
+
+    assert "item.definition_en" in script
+    assert "clueCopy.textContent = definition;" in script
+    assert "resolved.example" in script
+    assert "No hay pista para la palabra." in script
+    assert "hintMessage(item, { example: example })" in script
+    assert script.index("var hint = clueHintText(item);") < script.index(
+        "var resolved = {"
+    )
+    assert "Escucha la definición y fíjate en la palabra activa." not in script
+    assert script.count('playAmbient("playClueClick")') == 1
+    assert "speech.speak(" in audio
+    assert 'button.addEventListener("click"' in audio
 
 
 def test_layout_exposes_role_aware_classroom_controls(client: TestClient) -> None:
@@ -586,8 +605,12 @@ def test_practice_picker_keeps_levels_only_and_compact_single_row(client: TestCl
     html = client.get("/").text
     css = client.get("/static/css/themes.css").text
     script = client.get("/static/js/packSelector.js").text
+    board_script = client.get("/static/js/board.js").text
 
     assert '<option value="lists">Listas globales</option>' in html
+    assert "data-global-list-status" in html
+    assert "data-global-list-options" not in html
+    assert "data-global-lists" not in html
     assert "data-list-controls" not in html
     for level in ("A1", "A2", "B1", "B2", "C1"):
         assert f'<option value="{level}">{level}</option>' in html
@@ -604,7 +627,20 @@ def test_practice_picker_keeps_levels_only_and_compact_single_row(client: TestCl
     assert "white-space: nowrap;" in css
     assert 'source === "lists"' in script
     assert "loadGlobalLists" in script
+    assert "playSelectedGlobalList" in script
+    assert "listIdFromSelection" in script
+    assert "Elige una lista y pulsa JUGAR AHORA." in script
+    assert 'data-global-list-id' in script
+    assert '"list:"' in script
+    assert "board.querySelectorAll('[data-view-go=\"tablero\"]')" in script
+    assert "loadPuzzle(puzzle.id, { skipStaleRecovery: true })" in script
+    assert "return playSelectedGlobalList();" not in script
+    assert "isLoggedIn" not in script
+    assert "cruciword:authchange" not in script
     assert "data-list-controls" not in script
+    assert 'puzzleSelect.value.indexOf("list:") === 0' in board_script
+    assert "refreshPuzzleSelect" in board_script
+    assert "skipStaleRecovery" in board_script
 
 
 def test_pack_controls_group_fields_in_three_columns(client: TestClient) -> None:
