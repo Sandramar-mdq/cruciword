@@ -215,24 +215,30 @@
           "direction": "across",
           "clue_text": "A large animal that people can ride.",
           "static_hint": "animal to ride",
-          "audio_url": null,
-          "length": 5
+          "length": 5,
+          "answer": "HORSE",
+          "definition": "A large animal that people can ride.",
+          "hint": "animal to ride"
         },
         {
           "number": 2,
           "direction": "down",
           "clue_text": "A long animal with no legs that moves on the ground.",
           "static_hint": "long legless animal",
-          "audio_url": null,
-          "length": 5
+          "length": 5,
+          "answer": "SNAKE",
+          "definition": "A long animal with no legs that moves on the ground.",
+          "hint": "long legless animal"
         },
         {
           "number": 3,
           "direction": "across",
           "clue_text": "A big strong animal with thick fur.",
           "static_hint": "big furry animal",
-          "audio_url": null,
-          "length": 4
+          "length": 4,
+          "answer": "BEAR",
+          "definition": "A big strong animal with thick fur.",
+          "hint": "big furry animal"
         }
       ],
       "placements": [
@@ -478,24 +484,30 @@
           "direction": "down",
           "clue_text": "A tall plant with a trunk and leaves.",
           "static_hint": "tall plant",
-          "audio_url": null,
-          "length": 4
+          "length": 4,
+          "answer": "TREE",
+          "definition": "A tall plant with a trunk and leaves.",
+          "hint": "tall plant"
         },
         {
           "number": 2,
           "direction": "down",
           "clue_text": "A friendly animal that often lives with people.",
           "static_hint": "pet that barks",
-          "audio_url": null,
-          "length": 3
+          "length": 3,
+          "answer": "DOG",
+          "definition": "A friendly animal that often lives with people.",
+          "hint": "pet that barks"
         },
         {
           "number": 3,
           "direction": "across",
           "clue_text": "A large animal that people can ride.",
           "static_hint": "animal to ride",
-          "audio_url": null,
-          "length": 5
+          "length": 5,
+          "answer": "HORSE",
+          "definition": "A large animal that people can ride.",
+          "hint": "animal to ride"
         }
       ],
       "placements": [
@@ -713,24 +725,30 @@
           "direction": "down",
           "clue_text": "A small green animal that jumps and lives near water.",
           "static_hint": "jumping green animal",
-          "audio_url": null,
-          "length": 4
+          "length": 4,
+          "answer": "FROG",
+          "definition": "A small green animal that jumps and lives near water.",
+          "hint": "jumping green animal"
         },
         {
           "number": 2,
           "direction": "across",
           "clue_text": "A small light that shines in the night sky.",
           "static_hint": "night sky point",
-          "audio_url": null,
-          "length": 4
+          "length": 4,
+          "answer": "STAR",
+          "definition": "A small light that shines in the night sky.",
+          "hint": "night sky point"
         },
         {
           "number": 3,
           "direction": "down",
           "clue_text": "A tall plant with a trunk and leaves.",
           "static_hint": "tall plant",
-          "audio_url": null,
-          "length": 4
+          "length": 4,
+          "answer": "TREE",
+          "definition": "A tall plant with a trunk and leaves.",
+          "hint": "tall plant"
         }
       ],
       "placements": [
@@ -996,24 +1014,30 @@
           "direction": "down",
           "clue_text": "A wild animal like a dog that lives in groups.",
           "static_hint": "wild dog-like animal",
-          "audio_url": null,
-          "length": 4
+          "length": 4,
+          "answer": "WOLF",
+          "definition": "A wild animal like a dog that lives in groups.",
+          "hint": "wild dog-like animal"
         },
         {
           "number": 2,
           "direction": "across",
           "clue_text": "A large animal that people can ride.",
           "static_hint": "animal to ride",
-          "audio_url": null,
-          "length": 5
+          "length": 5,
+          "answer": "HORSE",
+          "definition": "A large animal that people can ride.",
+          "hint": "animal to ride"
         },
         {
           "number": 3,
           "direction": "down",
           "clue_text": "A long animal with no legs that moves on the ground.",
           "static_hint": "long legless animal",
-          "audio_url": null,
-          "length": 5
+          "length": 5,
+          "answer": "SNAKE",
+          "definition": "A long animal with no legs that moves on the ground.",
+          "hint": "long legless animal"
         }
       ],
       "placements": [
@@ -1251,24 +1275,30 @@
           "direction": "down",
           "clue_text": "A small light that shines in the night sky.",
           "static_hint": "night sky point",
-          "audio_url": null,
-          "length": 4
+          "length": 4,
+          "answer": "STAR",
+          "definition": "A small light that shines in the night sky.",
+          "hint": "night sky point"
         },
         {
           "number": 2,
           "direction": "down",
           "clue_text": "A farm animal with thick wool.",
           "static_hint": "wool farm animal",
-          "audio_url": null,
-          "length": 5
+          "length": 5,
+          "answer": "SHEEP",
+          "definition": "A farm animal with thick wool.",
+          "hint": "wool farm animal"
         },
         {
           "number": 3,
           "direction": "across",
           "clue_text": "A large animal that people can ride.",
           "static_hint": "animal to ride",
-          "audio_url": null,
-          "length": 5
+          "length": 5,
+          "answer": "HORSE",
+          "definition": "A large animal that people can ride.",
+          "hint": "animal to ride"
         }
       ],
       "placements": [
@@ -1542,24 +1572,30 @@
           "direction": "down",
           "clue_text": "The bright object that shines in the night sky.",
           "static_hint": "night sky light",
-          "audio_url": null,
-          "length": 4
+          "length": 4,
+          "answer": "MOON",
+          "definition": "The bright object that shines in the night sky.",
+          "hint": "night sky light"
         },
         {
           "number": 2,
           "direction": "across",
           "clue_text": "A long animal with no legs that moves on the ground.",
           "static_hint": "long legless animal",
-          "audio_url": null,
-          "length": 5
+          "length": 5,
+          "answer": "SNAKE",
+          "definition": "A long animal with no legs that moves on the ground.",
+          "hint": "long legless animal"
         },
         {
           "number": 2,
           "direction": "down",
           "clue_text": "The bright star that gives us light during the day.",
           "static_hint": "daylight star",
-          "audio_url": null,
-          "length": 3
+          "length": 3,
+          "answer": "SUN",
+          "definition": "The bright star that gives us light during the day.",
+          "hint": "daylight star"
         }
       ],
       "placements": [

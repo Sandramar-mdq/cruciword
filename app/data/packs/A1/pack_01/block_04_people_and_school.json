@@ -309,32 +309,40 @@
           "direction": "down",
           "clue_text": "Furniture with a flat top and legs.",
           "static_hint": "flat-top furniture",
-          "audio_url": null,
-          "length": 5
+          "length": 5,
+          "answer": "TABLE",
+          "definition": "Furniture with a flat top and legs.",
+          "hint": "flat-top furniture"
         },
         {
           "number": 2,
           "direction": "down",
           "clue_text": "A group of students who learn together.",
           "static_hint": "student group",
-          "audio_url": null,
-          "length": 5
+          "length": 5,
+          "answer": "CLASS",
+          "definition": "A group of students who learn together.",
+          "hint": "student group"
         },
         {
           "number": 3,
           "direction": "across",
           "clue_text": "A young male person.",
           "static_hint": "young male",
-          "audio_url": null,
-          "length": 3
+          "length": 3,
+          "answer": "BOY",
+          "definition": "A young male person.",
+          "hint": "young male"
         },
         {
           "number": 4,
           "direction": "across",
           "clue_text": "A thin material used for writing or printing.",
           "static_hint": "writing material",
-          "audio_url": null,
-          "length": 5
+          "length": 5,
+          "answer": "PAPER",
+          "definition": "A thin material used for writing or printing.",
+          "hint": "writing material"
         }
       ],
       "placements": [
@@ -673,32 +681,40 @@
           "direction": "across",
           "clue_text": "The sister of your mother or father.",
           "static_hint": "parent's sister",
-          "audio_url": null,
-          "length": 4
+          "length": 4,
+          "answer": "AUNT",
+          "definition": "The sister of your mother or father.",
+          "hint": "parent's sister"
         },
         {
           "number": 2,
           "direction": "down",
           "clue_text": "A group of people who work or play together.",
           "static_hint": "work group",
-          "audio_url": null,
-          "length": 4
+          "length": 4,
+          "answer": "TEAM",
+          "definition": "A group of people who work or play together.",
+          "hint": "work group"
         },
         {
           "number": 3,
           "direction": "across",
           "clue_text": "A soft white stick used for writing on a board.",
           "static_hint": "board writing stick",
-          "audio_url": null,
-          "length": 5
+          "length": 5,
+          "answer": "CHALK",
+          "definition": "A soft white stick used for writing on a board.",
+          "hint": "board writing stick"
         },
         {
           "number": 3,
           "direction": "down",
           "clue_text": "A young person.",
           "static_hint": "young person",
-          "audio_url": null,
           "length": 5,
+          "answer": "CHILD",
+          "definition": "A young person.",
+          "hint": "kid",
           "synonym_hint": "kid"
         }
       ],
@@ -924,24 +940,30 @@
           "direction": "down",
           "clue_text": "A table where you write, read, or study.",
           "static_hint": "study table",
-          "audio_url": null,
-          "length": 4
+          "length": 4,
+          "answer": "DESK",
+          "definition": "A table where you write, read, or study.",
+          "hint": "study table"
         },
         {
           "number": 2,
           "direction": "down",
           "clue_text": "An adult male person.",
           "static_hint": "adult male",
-          "audio_url": null,
-          "length": 3
+          "length": 3,
+          "answer": "MAN",
+          "definition": "An adult male person.",
+          "hint": "adult male"
         },
         {
           "number": 3,
           "direction": "across",
           "clue_text": "A group of students who learn together.",
           "static_hint": "student group",
-          "audio_url": null,
-          "length": 5
+          "length": 5,
+          "answer": "CLASS",
+          "definition": "A group of students who learn together.",
+          "hint": "student group"
         }
       ],
       "placements": [
@@ -1203,24 +1225,30 @@
           "direction": "across",
           "clue_text": "The brother of your mother or father.",
           "static_hint": "parent's brother",
-          "audio_url": null,
-          "length": 5
+          "length": 5,
+          "answer": "UNCLE",
+          "definition": "The brother of your mother or father.",
+          "hint": "parent's brother"
         },
         {
           "number": 2,
           "direction": "down",
           "clue_text": "A group of students who learn together.",
           "static_hint": "student group",
-          "audio_url": null,
-          "length": 5
+          "length": 5,
+          "answer": "CLASS",
+          "definition": "A group of students who learn together.",
+          "hint": "student group"
         },
         {
           "number": 3,
           "direction": "across",
           "clue_text": "An adult female person.",
           "static_hint": "adult female",
-          "audio_url": null,
-          "length": 5
+          "length": 5,
+          "answer": "WOMAN",
+          "definition": "An adult female person.",
+          "hint": "adult female"
         }
       ],
       "placements": [
@@ -1462,24 +1490,30 @@
           "direction": "down",
           "clue_text": "The brother of your mother or father.",
           "static_hint": "parent's brother",
-          "audio_url": null,
-          "length": 5
+          "length": 5,
+          "answer": "UNCLE",
+          "definition": "The brother of your mother or father.",
+          "hint": "parent's brother"
         },
         {
           "number": 2,
           "direction": "across",
           "clue_text": "An adult male person.",
           "static_hint": "adult male",
-          "audio_url": null,
-          "length": 3
+          "length": 3,
+          "answer": "MAN",
+          "definition": "An adult male person.",
+          "hint": "adult male"
         },
         {
           "number": 3,
           "direction": "across",
           "clue_text": "A tool with marks used to measure or draw lines.",
           "static_hint": "measuring tool",
-          "audio_url": null,
-          "length": 5
+          "length": 5,
+          "answer": "RULER",
+          "definition": "A tool with marks used to measure or draw lines.",
+          "hint": "measuring tool"
         }
       ],
       "placements": [
@@ -1721,24 +1755,30 @@
           "direction": "down",
           "clue_text": "An adult female person.",
           "static_hint": "adult female",
-          "audio_url": null,
-          "length": 5
+          "length": 5,
+          "answer": "WOMAN",
+          "definition": "An adult female person.",
+          "hint": "adult female"
         },
         {
           "number": 2,
           "direction": "down",
           "clue_text": "A tool for writing with ink.",
           "static_hint": "ink writing tool",
-          "audio_url": null,
-          "length": 3
+          "length": 3,
+          "answer": "PEN",
+          "definition": "A tool for writing with ink.",
+          "hint": "ink writing tool"
         },
         {
           "number": 3,
           "direction": "across",
           "clue_text": "A thin material used for writing or printing.",
           "static_hint": "writing material",
-          "audio_url": null,
-          "length": 5
+          "length": 5,
+          "answer": "PAPER",
+          "definition": "A thin material used for writing or printing.",
+          "hint": "writing material"
         }
       ],
       "placements": [

@@ -44,16 +44,18 @@ def test_build_grid_data_derives_contract_payload() -> None:
             "direction": "across",
             "clue_text": "Fruit",
             "static_hint": "A red fruit",
-            "audio_url": None,
             "length": 5,
+            "answer": "APPLE",
+            "definition": "Fruit",
+            "hint": "A red fruit",
         },
         {
             "number": 2,
             "direction": "down",
             "clue_text": "Instrument",
-            "static_hint": None,
-            "audio_url": None,
             "length": 5,
+            "answer": "PIANO",
+            "definition": "Instrument",
         },
     ]
     assert data["placements"] == [

@@ -199,8 +199,10 @@
           "direction": "down",
           "clue_text": "A small container with a handle that you drink from.",
           "static_hint": "drinking mug",
-          "audio_url": null,
           "length": 3,
+          "answer": "CUP",
+          "definition": "A small container with a handle that you drink from.",
+          "hint": "mug",
           "synonym_hint": "mug"
         },
         {
@@ -208,16 +210,20 @@
           "direction": "down",
           "clue_text": "A container with straight sides and usually a lid.",
           "static_hint": "square container",
-          "audio_url": null,
-          "length": 3
+          "length": 3,
+          "answer": "BOX",
+          "definition": "A container with straight sides and usually a lid.",
+          "hint": "square container"
         },
         {
           "number": 3,
           "direction": "across",
           "clue_text": "A device you use to call or message people.",
           "static_hint": "call device",
-          "audio_url": null,
           "length": 5,
+          "answer": "PHONE",
+          "definition": "A device you use to call or message people.",
+          "hint": "mobile",
           "synonym_hint": "mobile"
         }
       ],
@@ -480,8 +486,10 @@
           "direction": "down",
           "clue_text": "Furniture with a seat and a back for one person.",
           "static_hint": "seat furniture",
-          "audio_url": null,
           "length": 5,
+          "answer": "CHAIR",
+          "definition": "Furniture with a seat and a back for one person.",
+          "hint": "seat",
           "synonym_hint": "seat"
         },
         {
@@ -489,16 +497,20 @@
           "direction": "down",
           "clue_text": "A device that shows the time.",
           "static_hint": "time device",
-          "audio_url": null,
-          "length": 5
+          "length": 5,
+          "answer": "CLOCK",
+          "definition": "A device that shows the time.",
+          "hint": "time device"
         },
         {
           "number": 3,
           "direction": "across",
           "clue_text": "Furniture with a flat top and legs.",
           "static_hint": "flat-top furniture",
-          "audio_url": null,
-          "length": 5
+          "length": 5,
+          "answer": "TABLE",
+          "definition": "Furniture with a flat top and legs.",
+          "hint": "flat-top furniture"
         }
       ],
       "placements": [
@@ -764,8 +776,10 @@
           "direction": "down",
           "clue_text": "Messages you send and receive on a computer or phone.",
           "static_hint": "digital messages",
-          "audio_url": null,
           "length": 4,
+          "answer": "MAIL",
+          "definition": "Messages you send and receive on a computer or phone.",
+          "hint": "email",
           "synonym_hint": "email"
         },
         {
@@ -773,8 +787,10 @@
           "direction": "down",
           "clue_text": "Furniture with a seat and a back for one person.",
           "static_hint": "seat furniture",
-          "audio_url": null,
           "length": 5,
+          "answer": "CHAIR",
+          "definition": "Furniture with a seat and a back for one person.",
+          "hint": "seat",
           "synonym_hint": "seat"
         },
         {
@@ -782,8 +798,10 @@
           "direction": "across",
           "clue_text": "Furniture with a flat top and legs.",
           "static_hint": "flat-top furniture",
-          "audio_url": null,
-          "length": 5
+          "length": 5,
+          "answer": "TABLE",
+          "definition": "Furniture with a flat top and legs.",
+          "hint": "flat-top furniture"
         }
       ],
       "placements": [
@@ -1005,24 +1023,30 @@
           "direction": "down",
           "clue_text": "Furniture where you sleep at night.",
           "static_hint": "sleep furniture",
-          "audio_url": null,
-          "length": 3
+          "length": 3,
+          "answer": "BED",
+          "definition": "Furniture where you sleep at night.",
+          "hint": "sleep furniture"
         },
         {
           "number": 2,
           "direction": "across",
           "clue_text": "A food made from flour and baked in an oven.",
           "static_hint": "baked food",
-          "audio_url": null,
-          "length": 5
+          "length": 5,
+          "answer": "BREAD",
+          "definition": "A food made from flour and baked in an oven.",
+          "hint": "baked food"
         },
         {
           "number": 2,
           "direction": "down",
           "clue_text": "A container with straight sides and usually a lid.",
           "static_hint": "square container",
-          "audio_url": null,
-          "length": 3
+          "length": 3,
+          "answer": "BOX",
+          "definition": "A container with straight sides and usually a lid.",
+          "hint": "square container"
         }
       ],
       "placements": [
@@ -1240,16 +1264,20 @@
           "direction": "down",
           "clue_text": "A thing that gives light in a room.",
           "static_hint": "room light",
-          "audio_url": null,
-          "length": 4
+          "length": 4,
+          "answer": "LAMP",
+          "definition": "A thing that gives light in a room.",
+          "hint": "room light"
         },
         {
           "number": 2,
           "direction": "across",
           "clue_text": "Furniture with a seat and a back for one person.",
           "static_hint": "seat furniture",
-          "audio_url": null,
           "length": 5,
+          "answer": "CHAIR",
+          "definition": "Furniture with a seat and a back for one person.",
+          "hint": "seat",
           "synonym_hint": "seat"
         },
         {
@@ -1257,8 +1285,10 @@
           "direction": "across",
           "clue_text": "A program you use on a phone or computer.",
           "static_hint": "phone program",
-          "audio_url": null,
-          "length": 3
+          "length": 3,
+          "answer": "APP",
+          "definition": "A program you use on a phone or computer.",
+          "hint": "phone program"
         }
       ],
       "placements": [
@@ -1552,8 +1582,10 @@
           "direction": "down",
           "clue_text": "A device you use to call or message people.",
           "static_hint": "call device",
-          "audio_url": null,
           "length": 5,
+          "answer": "PHONE",
+          "definition": "A device you use to call or message people.",
+          "hint": "mobile",
           "synonym_hint": "mobile"
         },
         {
@@ -1561,8 +1593,10 @@
           "direction": "across",
           "clue_text": "Furniture with a seat and a back for one person.",
           "static_hint": "seat furniture",
-          "audio_url": null,
           "length": 5,
+          "answer": "CHAIR",
+          "definition": "Furniture with a seat and a back for one person.",
+          "hint": "seat",
           "synonym_hint": "seat"
         },
         {
@@ -1570,8 +1604,10 @@
           "direction": "across",
           "clue_text": "Words or numbers used to give instructions to a computer.",
           "static_hint": "computer instructions",
-          "audio_url": null,
-          "length": 4
+          "length": 4,
+          "answer": "CODE",
+          "definition": "Words or numbers used to give instructions to a computer.",
+          "hint": "computer instructions"
         }
       ],
       "placements": [

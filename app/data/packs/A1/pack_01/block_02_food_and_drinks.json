@@ -219,24 +219,30 @@
           "direction": "down",
           "clue_text": "A sweet food made with flour, eggs, and sugar.",
           "static_hint": "sweet dessert",
-          "audio_url": null,
-          "length": 4
+          "length": 4,
+          "answer": "CAKE",
+          "definition": "A sweet food made with flour, eggs, and sugar.",
+          "hint": "sweet dessert"
         },
         {
           "number": 2,
           "direction": "across",
           "clue_text": "A hot drink made from leaves.",
           "static_hint": "hot leaf drink",
-          "audio_url": null,
-          "length": 3
+          "length": 3,
+          "answer": "TEA",
+          "definition": "A hot drink made from leaves.",
+          "hint": "hot leaf drink"
         },
         {
           "number": 3,
           "direction": "across",
           "clue_text": "A yellow fruit with a sour taste.",
           "static_hint": "sour yellow fruit",
-          "audio_url": null,
-          "length": 5
+          "length": 5,
+          "answer": "LEMON",
+          "definition": "A yellow fruit with a sour taste.",
+          "hint": "sour yellow fruit"
         }
       ],
       "placements": [
@@ -454,24 +460,30 @@
           "direction": "down",
           "clue_text": "A yellow vegetable that grows on a tall plant.",
           "static_hint": "yellow vegetable",
-          "audio_url": null,
-          "length": 4
+          "length": 4,
+          "answer": "CORN",
+          "definition": "A yellow vegetable that grows on a tall plant.",
+          "hint": "yellow vegetable"
         },
         {
           "number": 2,
           "direction": "down",
           "clue_text": "A sweet food made from fruit, spread on bread.",
           "static_hint": "sweet fruit spread",
-          "audio_url": null,
-          "length": 3
+          "length": 3,
+          "answer": "JAM",
+          "definition": "A sweet food made from fruit, spread on bread.",
+          "hint": "sweet fruit spread"
         },
         {
           "number": 3,
           "direction": "across",
           "clue_text": "A clear liquid that people drink.",
           "static_hint": "clear drink",
-          "audio_url": null,
-          "length": 5
+          "length": 5,
+          "answer": "WATER",
+          "definition": "A clear liquid that people drink.",
+          "hint": "clear drink"
         }
       ],
       "placements": [
@@ -709,24 +721,30 @@
           "direction": "across",
           "clue_text": "Bread that is heated until it is brown.",
           "static_hint": "crispy bread",
-          "audio_url": null,
-          "length": 5
+          "length": 5,
+          "answer": "TOAST",
+          "definition": "Bread that is heated until it is brown.",
+          "hint": "crispy bread"
         },
         {
           "number": 2,
           "direction": "down",
           "clue_text": "A cold dish of vegetables, often with leaves.",
           "static_hint": "vegetable dish",
-          "audio_url": null,
-          "length": 5
+          "length": 5,
+          "answer": "SALAD",
+          "definition": "A cold dish of vegetables, often with leaves.",
+          "hint": "vegetable dish"
         },
         {
           "number": 3,
           "direction": "across",
           "clue_text": "A seed from a plant that you can eat.",
           "static_hint": "edible seed",
-          "audio_url": null,
-          "length": 4
+          "length": 4,
+          "answer": "BEAN",
+          "definition": "A seed from a plant that you can eat.",
+          "hint": "edible seed"
         }
       ],
       "placements": [
@@ -1046,32 +1064,40 @@
           "direction": "down",
           "clue_text": "A drink made from fruit.",
           "static_hint": "fruit drink",
-          "audio_url": null,
-          "length": 5
+          "length": 5,
+          "answer": "JUICE",
+          "definition": "A drink made from fruit.",
+          "hint": "fruit drink"
         },
         {
           "number": 2,
           "direction": "down",
           "clue_text": "A food made from flour and baked in an oven.",
           "static_hint": "baked food",
-          "audio_url": null,
-          "length": 5
+          "length": 5,
+          "answer": "BREAD",
+          "definition": "A food made from flour and baked in an oven.",
+          "hint": "baked food"
         },
         {
           "number": 3,
           "direction": "across",
           "clue_text": "A clear liquid that people drink.",
           "static_hint": "clear drink",
-          "audio_url": null,
-          "length": 5
+          "length": 5,
+          "answer": "WATER",
+          "definition": "A clear liquid that people drink.",
+          "hint": "clear drink"
         },
         {
           "number": 4,
           "direction": "down",
           "clue_text": "Small white grains that you cook and eat.",
           "static_hint": "cooked grains",
-          "audio_url": null,
-          "length": 4
+          "length": 4,
+          "answer": "RICE",
+          "definition": "Small white grains that you cook and eat.",
+          "hint": "cooked grains"
         }
       ],
       "placements": [
@@ -1330,32 +1356,40 @@
           "direction": "down",
           "clue_text": "A sweet fruit that is green or yellow.",
           "static_hint": "sweet green fruit",
-          "audio_url": null,
-          "length": 4
+          "length": 4,
+          "answer": "PEAR",
+          "definition": "A sweet fruit that is green or yellow.",
+          "hint": "sweet green fruit"
         },
         {
           "number": 2,
           "direction": "across",
           "clue_text": "A hot drink made from leaves.",
           "static_hint": "hot leaf drink",
-          "audio_url": null,
-          "length": 3
+          "length": 3,
+          "answer": "TEA",
+          "definition": "A hot drink made from leaves.",
+          "hint": "hot leaf drink"
         },
         {
           "number": 3,
           "direction": "down",
           "clue_text": "A sweet food made from fruit, spread on bread.",
           "static_hint": "sweet fruit spread",
-          "audio_url": null,
-          "length": 3
+          "length": 3,
+          "answer": "JAM",
+          "definition": "A sweet food made from fruit, spread on bread.",
+          "hint": "sweet fruit spread"
         },
         {
           "number": 4,
           "direction": "across",
           "clue_text": "A food made from flour and baked in an oven.",
           "static_hint": "baked food",
-          "audio_url": null,
-          "length": 5
+          "length": 5,
+          "answer": "BREAD",
+          "definition": "A food made from flour and baked in an oven.",
+          "hint": "baked food"
         }
       ],
       "placements": [
@@ -1628,24 +1662,30 @@
           "direction": "down",
           "clue_text": "An animal that lives in water and can be eaten.",
           "static_hint": "water animal food",
-          "audio_url": null,
-          "length": 4
+          "length": 4,
+          "answer": "FISH",
+          "definition": "An animal that lives in water and can be eaten.",
+          "hint": "water animal food"
         },
         {
           "number": 2,
           "direction": "down",
           "clue_text": "A clear liquid that people drink.",
           "static_hint": "clear drink",
-          "audio_url": null,
-          "length": 5
+          "length": 5,
+          "answer": "WATER",
+          "definition": "A clear liquid that people drink.",
+          "hint": "clear drink"
         },
         {
           "number": 3,
           "direction": "across",
           "clue_text": "A cold dish of vegetables, often with leaves.",
           "static_hint": "vegetable dish",
-          "audio_url": null,
-          "length": 5
+          "length": 5,
+          "answer": "SALAD",
+          "definition": "A cold dish of vegetables, often with leaves.",
+          "hint": "vegetable dish"
         }
       ],
       "placements": [
