@@ -17,7 +17,6 @@ from app.schemas.word_list import (
     AdminWordListUpdate,
     WordListResponse,
     WordListSummary,
-    WordSummary,
 )
 from app.services.teacher_code_service import (
     code_status,
@@ -29,6 +28,8 @@ from app.services.word_list_sync import (
     GLOBAL_MAX_WORDS,
     resolve_or_create_words,
     sync_puzzles_for_word_list,
+    to_word_list_response,
+    to_word_list_summary,
 )
 from models import (
     Classroom,
@@ -60,44 +61,6 @@ def _word_list_or_404(db: Session, word_list_id: int) -> WordList:
     return word_list
 
 
-def _word_summary(word: Word) -> WordSummary:
-    return WordSummary(
-        id=word.id,
-        word=word.word,
-        translation=word.translation,
-        level=getattr(word.level, "value", word.level),
-        theme=word.theme,
-        definition_en=word.definition_en,
-        synonym_hint=word.synonym_hint,
-        example=word.example,
-        is_power=word.is_power,
-    )
-
-
-def _word_list_summary(word_list: WordList) -> WordListSummary:
-    return WordListSummary(
-        id=word_list.id,
-        name=word_list.name,
-        description=word_list.description,
-        classroom_id=word_list.classroom_id,
-        teacher_id=word_list.teacher_id,
-        created_at=word_list.created_at,
-        word_count=len(word_list.words),
-    )
-
-
-def _word_list_response(word_list: WordList) -> WordListResponse:
-    return WordListResponse(
-        id=word_list.id,
-        name=word_list.name,
-        description=word_list.description,
-        classroom_id=word_list.classroom_id,
-        teacher_id=word_list.teacher_id,
-        created_at=word_list.created_at,
-        words=sorted([_word_summary(word) for word in word_list.words], key=lambda item: item.id),
-    )
-
-
 def _teacher_code_response(row: TeacherEnablementCode) -> TeacherCodeResponse:
     return TeacherCodeResponse(
         id=row.id,
@@ -112,7 +75,6 @@ def _teacher_code_response(row: TeacherEnablementCode) -> TeacherCodeResponse:
 
 
 def _resolve_or_create_words(db: Session, word_ids: list[int], word_inputs: list) -> list[Word]:
-    """Resuelve/crea palabras y actualiza metadatos de coincidencias por texto+nivel."""
     try:
         return resolve_or_create_words(db, word_ids, word_inputs)
     except LookupError as exc:
@@ -124,7 +86,6 @@ def _resolve_or_create_words(db: Session, word_ids: list[int], word_inputs: list
 
 
 def _sync_global_puzzles_for_word_list(db: Session, word_list: WordList) -> None:
-    """Hook global: regenera o limpia snapshots de puzzles de lista global."""
     sync_puzzles_for_word_list(
         db,
         word_list,
@@ -213,7 +174,6 @@ def delete_user(
     user = _user_or_404(db, user_id)
     if user.id == admin.id:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="No puedes eliminar tu propia cuenta de administración desde aquí.")
-    # Limpieza defensiva de asociaciones que pueden no tener cascade en todas las BD.
     db.execute(delete(student_classrooms).where(student_classrooms.c.student_id == user.id))
     db.execute(delete(UserProgress).where(UserProgress.user_id == user.id))
     db.execute(delete(UserPracticeState).where(UserPracticeState.user_id == user.id))
@@ -262,7 +222,7 @@ def list_global_word_lists(
 ) -> list[WordListSummary]:
     """Lista listas globales de vocabulario (no asociadas a un aula)."""
     rows = db.scalars(select(WordList).where(WordList.classroom_id.is_(None)).order_by(WordList.id.desc())).all()
-    return [_word_list_summary(row) for row in rows]
+    return [to_word_list_summary(row) for row in rows]
 
 
 @router.post("/word-lists", response_model=WordListResponse, status_code=status.HTTP_201_CREATED)
@@ -276,7 +236,7 @@ def create_global_word_list(
     db.add(word_list)
     db.commit()
     db.refresh(word_list)
-    return _word_list_response(word_list)
+    return to_word_list_response(word_list)
 
 
 @router.get("/word-lists/{word_list_id}", response_model=WordListResponse)
@@ -286,7 +246,7 @@ def get_global_word_list(
     admin: Annotated[User, Depends(require_admin)],
 ) -> WordListResponse:
     row = _word_list_or_404(db, word_list_id)
-    return _word_list_response(row)
+    return to_word_list_response(row)
 
 
 @router.patch("/word-lists/{word_list_id}", response_model=WordListResponse)
@@ -309,7 +269,7 @@ def update_global_word_list(
     db.add(row)
     db.commit()
     db.refresh(row)
-    return _word_list_response(row)
+    return to_word_list_response(row)
 
 
 @router.delete("/word-lists/{word_list_id}", response_class=Response, status_code=status.HTTP_204_NO_CONTENT)
@@ -319,7 +279,6 @@ def delete_global_word_list(
     admin: Annotated[User, Depends(require_admin)],
 ) -> Response:
     row = _word_list_or_404(db, word_list_id)
-    # Hook: regenera o limpia puzzles globales ligados por convención antes de borrar la lista.
     _sync_global_puzzles_for_word_list(db, row)
     db.execute(delete(classroom_word_lists).where(classroom_word_lists.c.word_list_id == row.id))
     db.delete(row)

@@ -21,7 +21,6 @@ from app.schemas.word_list import (
     WordListResponse,
     WordListSummary,
     WordListUpdate,
-    WordSummary,
 )
 from app.services.grid_generator import GridGenerationError, generate_puzzle
 from app.services.word_list_sync import (
@@ -30,6 +29,8 @@ from app.services.word_list_sync import (
     list_title_pattern,
     resolve_or_create_words,
     sync_puzzles_for_word_list,
+    to_word_list_response,
+    to_word_list_summary,
 )
 from models import (
     Classroom,
@@ -47,7 +48,7 @@ router = APIRouter()
 
 
 def is_stale_global_list_puzzle(puzzle: Puzzle) -> bool:
-    """Detecta crucigramas públicos de lista global con más de 5 palabras."""
+    """Detecta crucigramas públicos de lista global que superan el límite de palabras."""
     title = (puzzle.title or "").strip()
     return (
         puzzle.classroom_id is None
@@ -68,7 +69,6 @@ def _resolve_or_create_words(
     word_ids: list[int],
     word_inputs: list[WordInput],
 ):
-    """Combina palabras del banco con nuevas y actualiza metadatos de coincidencias por texto+nivel."""
     try:
         return resolve_or_create_words(db, word_ids, word_inputs)
     except LookupError as exc:
@@ -234,46 +234,6 @@ def _has_classroom_access(db: Session, classroom_id: int, user: User) -> bool:
     )
 
 
-def _to_summary(word_list: WordList) -> WordListSummary:
-    """Convierte una lista ORM al resumen usado en catálogos y aulas."""
-    return WordListSummary(
-        id=word_list.id,
-        name=word_list.name,
-        description=word_list.description,
-        classroom_id=word_list.classroom_id,
-        teacher_id=word_list.teacher_id,
-        created_at=word_list.created_at,
-        word_count=len(word_list.words),
-    )
-
-
-def _to_response(word_list: WordList) -> WordListResponse:
-    """Convierte la lista ORM y sus palabras al contrato público."""
-    words = sorted(word_list.words, key=lambda word: word.id)
-    return WordListResponse(
-        id=word_list.id,
-        name=word_list.name,
-        description=word_list.description,
-        classroom_id=word_list.classroom_id,
-        teacher_id=word_list.teacher_id,
-        created_at=word_list.created_at,
-        words=[
-            WordSummary(
-                id=word.id,
-                word=word.word,
-                translation=word.translation,
-                level=getattr(word.level, "value", word.level),
-                theme=word.theme,
-                definition_en=word.definition_en,
-                synonym_hint=word.synonym_hint,
-                example=word.example,
-                is_power=word.is_power,
-            )
-            for word in words
-        ],
-    )
-
-
 @router.post(
     "/classrooms/{classroom_id}/word-lists",
     response_model=WordListResponse,
@@ -304,7 +264,7 @@ def create_word_list(
     )
     db.commit()
     db.refresh(word_list)
-    return _to_response(word_list)
+    return to_word_list_response(word_list)
 
 
 @router.patch(
@@ -339,12 +299,11 @@ def update_word_list(
             payload.word_ids or [],
             payload.words or [],
         )
-        # Hook: evita snapshots stale en puzzles generados desde esta lista.
         _sync_puzzles_for_word_list(db, word_list)
 
     db.commit()
     db.refresh(word_list)
-    return _to_response(word_list)
+    return to_word_list_response(word_list)
 
 
 @router.post(
@@ -387,7 +346,7 @@ def list_word_lists(
         .where(classroom_word_lists.c.classroom_id == classroom_id)
         .order_by(WordList.id)
     ).all()
-    return [_to_response(word_list) for word_list in word_lists]
+    return [to_word_list_response(word_list) for word_list in word_lists]
 
 
 @router.get("/word-lists", response_model=list[WordListSummary])
@@ -401,7 +360,7 @@ def list_available_word_lists(
         .where(WordList.teacher_id == current_user.id)
         .order_by(WordList.id)
     ).all()
-    return [_to_summary(word_list) for word_list in word_lists]
+    return [to_word_list_summary(word_list) for word_list in word_lists]
 
 
 @router.get("/word-lists/global", response_model=list[WordListSummary])
@@ -414,7 +373,7 @@ def list_public_global_word_lists(
         .where(WordList.classroom_id.is_(None))
         .order_by(WordList.id.desc())
     ).all()
-    return [_to_summary(row) for row in rows]
+    return [to_word_list_summary(row) for row in rows]
 
 
 @router.post(
@@ -447,7 +406,7 @@ def get_word_list(
     if role_value(current_user) == "teacher":
         if word_list.teacher_id != current_user.id:
             raise _not_found()
-        return _to_response(word_list)
+        return to_word_list_response(word_list)
 
     classroom_ids = set(
         db.scalars(
@@ -464,4 +423,4 @@ def get_word_list(
     ):
         raise _not_found()
 
-    return _to_response(word_list)
+    return to_word_list_response(word_list)

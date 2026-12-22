@@ -6,6 +6,7 @@ from typing import Any
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.schemas.word_list import WordListResponse, WordListSummary, WordSummary
 from app.services.grid_generator import GridGenerationError, generate_puzzle
 from models import Level, Puzzle, PuzzleDirection, PuzzleWord, Word, WordList
 
@@ -70,6 +71,47 @@ def resolve_or_create_words(
             seen.add(word.id)
             resolved.append(word)
     return resolved
+
+
+def to_word_summary(word: Word) -> WordSummary:
+    return WordSummary(
+        id=word.id,
+        word=word.word,
+        translation=word.translation,
+        level=getattr(word.level, "value", word.level),
+        theme=word.theme,
+        definition_en=word.definition_en,
+        synonym_hint=word.synonym_hint,
+        example=word.example,
+        is_power=word.is_power,
+    )
+
+
+def to_word_list_summary(word_list: WordList) -> WordListSummary:
+    return WordListSummary(
+        id=word_list.id,
+        name=word_list.name,
+        description=word_list.description,
+        classroom_id=word_list.classroom_id,
+        teacher_id=word_list.teacher_id,
+        created_at=word_list.created_at,
+        word_count=len(word_list.words),
+    )
+
+
+def to_word_list_response(word_list: WordList) -> WordListResponse:
+    return WordListResponse(
+        id=word_list.id,
+        name=word_list.name,
+        description=word_list.description,
+        classroom_id=word_list.classroom_id,
+        teacher_id=word_list.teacher_id,
+        created_at=word_list.created_at,
+        words=[
+            to_word_summary(word)
+            for word in sorted(word_list.words, key=lambda word: word.id)
+        ],
+    )
 
 
 def generation_words(word_list: WordList, *, max_words: int | None = None) -> list[Word]:
