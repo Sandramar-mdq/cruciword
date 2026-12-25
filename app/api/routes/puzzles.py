@@ -28,6 +28,7 @@ from app.schemas.puzzle import (
 )
 from app.services.grid_service import puzzle_grid_data
 from app.services.puzzle_service import check_answers, evaluate_progress
+from app.services.word_list_sync import resync_stale_classroom_list_puzzle
 from models import (
     Classroom,
     Level,
@@ -215,6 +216,20 @@ def _ensure_puzzle_access(db: Session, puzzle: Puzzle, user: User | None) -> Non
         )
 
 
+def _load_accessible_puzzle(
+    db: Session,
+    puzzle_id: int,
+    current_user: User | None,
+) -> Puzzle:
+    """Carga un puzzle accesible y resincroniza listas de aula con más de 5 palabras."""
+    puzzle = _get_puzzle_or_404(db, puzzle_id)
+    _ensure_puzzle_access(db, puzzle, current_user)
+    if resync_stale_classroom_list_puzzle(db, puzzle):
+        db.commit()
+        db.refresh(puzzle)
+    return puzzle
+
+
 def puzzle_detail_response(puzzle: Puzzle) -> PuzzleDetailResponse:
     """Convierte las palabras relacionales a la respuesta detallada."""
     grid_data = puzzle_grid_data(puzzle)
@@ -296,8 +311,7 @@ def get_puzzle(
     current_user: Annotated[User | None, Depends(get_optional_current_user)],
 ) -> PuzzleDetailResponse:
     """Devuelve grilla, tamaño, celdas bloqueadas y pistas estáticas."""
-    puzzle = _get_puzzle_or_404(db, puzzle_id)
-    _ensure_puzzle_access(db, puzzle, current_user)
+    puzzle = _load_accessible_puzzle(db, puzzle_id, current_user)
     return puzzle_detail_response(puzzle)
 
 
@@ -309,8 +323,7 @@ def check_puzzle(
     current_user: Annotated[User | None, Depends(get_optional_current_user)],
 ) -> CheckResultResponse:
     """Verifica letras y palabras sin iniciar sesión ni guardar respuestas."""
-    puzzle = _get_puzzle_or_404(db, puzzle_id)
-    _ensure_puzzle_access(db, puzzle, current_user)
+    puzzle = _load_accessible_puzzle(db, puzzle_id, current_user)
     return check_answers(puzzle_grid_data(puzzle), payload.answers)
 
 
@@ -322,8 +335,7 @@ def submit_progress(
     current_user: Annotated[User, Depends(get_current_user)],
 ) -> ProgressResultResponse:
     """Valida respuestas, guarda el progreso y devuelve feedback amable."""
-    puzzle = _get_puzzle_or_404(db, puzzle_id)
-    _ensure_puzzle_access(db, puzzle, current_user)
+    puzzle = _load_accessible_puzzle(db, puzzle_id, current_user)
     progress = _get_or_create_progress(db, current_user.id, puzzle_id)
     previous_best = progress.score or 0
 
@@ -352,8 +364,7 @@ def submit_retention(
     current_user: Annotated[User, Depends(get_current_user)],
 ) -> RetentionResultResponse:
     """Registra un repaso sin pistas sin alterar el progreso normal."""
-    puzzle = _get_puzzle_or_404(db, puzzle_id)
-    _ensure_puzzle_access(db, puzzle, current_user)
+    puzzle = _load_accessible_puzzle(db, puzzle_id, current_user)
     result = evaluate_progress(puzzle_grid_data(puzzle), payload.answers)
     score = len(result.correct_words)
 

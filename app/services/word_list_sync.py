@@ -8,13 +8,27 @@ from sqlalchemy.orm import Session
 
 from app.schemas.word_list import WordListResponse, WordListSummary, WordSummary
 from app.services.grid_generator import GridGenerationError, generate_puzzle
-from models import Level, Puzzle, PuzzleDirection, PuzzleWord, Word, WordList
+from models import (
+    Level,
+    Puzzle,
+    PuzzleDirection,
+    PuzzleWord,
+    Word,
+    WordList,
+    classroom_word_lists,
+)
 
 GLOBAL_MAX_WORDS = 5
+LIST_TITLE_SUFFIX_PATTERN = re.compile(r"\(lista\s+(\d+)\)(?:\s*#\d+)?\s*$", re.IGNORECASE)
 
 
 def list_title_pattern(word_list_id: int) -> re.Pattern[str]:
     return re.compile(rf"\(lista\s+{word_list_id}\)(?:\s*#\d+)?\s*$", re.IGNORECASE)
+
+
+def list_id_from_puzzle_title(title: str) -> int | None:
+    match = LIST_TITLE_SUFFIX_PATTERN.search((title or "").strip())
+    return int(match.group(1)) if match else None
 
 
 def resolve_or_create_words(
@@ -172,3 +186,33 @@ def sync_puzzles_for_word_list(
                     col=entry.col,
                 )
             )
+
+
+def resync_stale_classroom_list_puzzle(db: Session, puzzle: Puzzle) -> bool:
+    """Recorta y resincroniza un puzzle de lista de aula que supera el tope de palabras."""
+    if puzzle.classroom_id is None or len(puzzle.puzzle_words) <= GLOBAL_MAX_WORDS:
+        return False
+    list_id = list_id_from_puzzle_title(puzzle.title or "")
+    if list_id is None:
+        return False
+    word_list = db.get(WordList, list_id)
+    if word_list is None:
+        return False
+    if word_list.classroom_id != puzzle.classroom_id:
+        assigned = db.scalar(
+            select(classroom_word_lists.c.word_list_id).where(
+                classroom_word_lists.c.classroom_id == puzzle.classroom_id,
+                classroom_word_lists.c.word_list_id == list_id,
+            )
+        )
+        if assigned is None:
+            return False
+    sync_puzzles_for_word_list(
+        db,
+        word_list,
+        classroom_id_scope=puzzle.classroom_id,
+        max_words=GLOBAL_MAX_WORDS,
+    )
+    db.flush()
+    db.refresh(puzzle)
+    return True

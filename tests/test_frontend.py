@@ -381,7 +381,7 @@ def test_layout_exposes_role_aware_classroom_controls(client: TestClient) -> Non
     assert "data-classrooms-admin-note" in html
     assert re.search(
         r'<details[^>]*data-classrooms-panel[^>]*>\s*'
-        r'<summary[^>]*cw-classrooms__toggle[^>]*>\s*Aulas virtuales\s*</summary>',
+        r'<summary[^>]*cw-classrooms__toggle[^>]*>\s*Aulas\s*</summary>',
         html,
     )
     assert '<p class="cw-kicker">Aulas virtuales</p>' not in html
@@ -391,13 +391,16 @@ def test_layout_exposes_role_aware_classroom_controls(client: TestClient) -> Non
     assert "data-classroom-list" in html
     assert "data-classroom-status" in html
     assert "data-classroom-detail" in html
+    assert "data-classroom-detail-details" in html
+    assert "<summary" in html
+    assert "data-classrooms-list-details" in html
     assert "data-detail-students" in html
     assert "data-classroom-lists" in html
-    assert "data-list-assign" in html
-    assert "data-list-options" in html
     assert "data-detail-lists" in html
-    assert "data-detail-close" in html
-    assert "LISTAS DEL AULA" in html
+    assert "data-detail-lists" in html
+    assert "data-detail-close" not in html
+    assert "CERRAR DETALLE" not in html
+    assert "LISTAS ASIGNADAS A ESTA AULA" in html
     assert "CREAR AULA" in html
     assert "UNIRME" in html
     assert "CÓDIGO DEL AULA" in html
@@ -783,7 +786,7 @@ def test_ambient_sound_control_is_accessible_and_local(client: TestClient) -> No
 def test_service_worker_precaches_new_frontend_modules(client: TestClient) -> None:
     script = client.get("/static/sw.js").text
 
-    assert "cruciword-static-v58" in script
+    assert "cruciword-static-v61" in script
     for path in (
         "storage.js",
         "api.js",
@@ -843,7 +846,7 @@ def test_service_worker_is_served_at_root_with_allowed_scope(
     assert script.status_code == 200
     assert script.headers["service-worker-allowed"] == "/"
     assert script.headers["content-type"].startswith("application/javascript")
-    assert "cruciword-static-v58" in script.text
+    assert "cruciword-static-v61" in script.text
     assert '.register("/sw.js", { scope: "/" })' in app
 
 

@@ -3,8 +3,8 @@ from __future__ import annotations
 import re
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy import select
+from fastapi import APIRouter, Depends, HTTPException, Response, status
+from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from app.api.deps import (
@@ -83,15 +83,26 @@ def _get_classroom_word_list(
     db: Session,
     classroom_id: int,
     word_list_id: int,
+    teacher_id: int,
 ) -> WordList:
-    """Busca una lista que pertenece explícitamente al aula indicada."""
+    """Busca una lista propia vinculada al aula por origen o tabla puente."""
     word_list = db.scalar(
         select(WordList).where(
             WordList.id == word_list_id,
-            WordList.classroom_id == classroom_id,
+            WordList.teacher_id == teacher_id,
         )
     )
     if word_list is None:
+        raise _not_found()
+    if word_list.classroom_id == classroom_id:
+        return word_list
+    assigned = db.scalar(
+        select(classroom_word_lists.c.word_list_id).where(
+            classroom_word_lists.c.classroom_id == classroom_id,
+            classroom_word_lists.c.word_list_id == word_list_id,
+        )
+    )
+    if assigned is None:
         raise _not_found()
     return word_list
 
@@ -117,22 +128,32 @@ def _unique_puzzle_title(db: Session, word_list: WordList, level: Level) -> str:
 
 
 def _puzzles_for_word_list(
-    db: Session, word_list: WordList
+    db: Session,
+    word_list: WordList,
+    *,
+    classroom_id: int | None = None,
 ) -> list[Puzzle]:
     """Localiza puzzles ligados a una lista por convención de título + scope."""
     pattern = list_title_pattern(word_list.id)
-    query = select(Puzzle).where(Puzzle.classroom_id == word_list.classroom_id)
+    scope = word_list.classroom_id if classroom_id is None else classroom_id
+    query = select(Puzzle).where(Puzzle.classroom_id == scope)
     puzzles = db.scalars(query.order_by(Puzzle.id)).all()
     return [puzzle for puzzle in puzzles if pattern.search((puzzle.title or "").strip())]
 
 
-def _sync_puzzles_for_word_list(db: Session, word_list: WordList) -> None:
+def _sync_puzzles_for_word_list(
+    db: Session,
+    word_list: WordList,
+    *,
+    classroom_id: int | None = None,
+) -> None:
     """Regenera o limpia snapshots puzzle_words cuando cambia la lista."""
+    scope = word_list.classroom_id if classroom_id is None else classroom_id
     sync_puzzles_for_word_list(
         db,
         word_list,
-        classroom_id_scope=word_list.classroom_id,
-        max_words=GLOBAL_MAX_WORDS if word_list.classroom_id is None else None,
+        classroom_id_scope=scope,
+        max_words=GLOBAL_MAX_WORDS,
     )
 
 
@@ -141,9 +162,11 @@ def _create_puzzle_from_word_list(
     word_list: WordList,
     *,
     reuse_existing: bool = False,
+    classroom_id: int | None = None,
 ) -> PuzzleDetailResponse:
     """Crea un crucigrama local a partir de una lista del banco propio."""
-    max_words = GLOBAL_MAX_WORDS if word_list.classroom_id is None else None
+    scope = word_list.classroom_id if classroom_id is None else classroom_id
+    max_words = GLOBAL_MAX_WORDS
     try:
         generated = generate_puzzle(generation_words(word_list, max_words=max_words))
     except GridGenerationError as exc:
@@ -152,11 +175,11 @@ def _create_puzzle_from_word_list(
             detail=str(exc),
         ) from exc
 
-    _sync_puzzles_for_word_list(db, word_list)
+    _sync_puzzles_for_word_list(db, word_list, classroom_id=scope)
     if reuse_existing:
         reusable = [
             puzzle
-            for puzzle in _puzzles_for_word_list(db, word_list)
+            for puzzle in _puzzles_for_word_list(db, word_list, classroom_id=scope)
             if len(puzzle.puzzle_words) <= GLOBAL_MAX_WORDS
         ]
         if reusable:
@@ -170,7 +193,7 @@ def _create_puzzle_from_word_list(
         level=generated.level,
         rows=generated.rows,
         cols=generated.cols,
-        classroom_id=word_list.classroom_id,
+        classroom_id=scope,
     )
     db.add(puzzle)
     db.flush()
@@ -280,7 +303,7 @@ def update_word_list(
 ) -> WordListResponse:
     """Edita nombre, descripción o palabras de una lista propia del aula."""
     classroom = _get_owned_classroom(db, classroom_id, current_user)
-    word_list = _get_classroom_word_list(db, classroom.id, word_list_id)
+    word_list = _get_classroom_word_list(db, classroom.id, word_list_id, current_user.id)
 
     provided = payload.model_fields_set
     if "name" in provided:
@@ -299,11 +322,57 @@ def update_word_list(
             payload.word_ids or [],
             payload.words or [],
         )
-        _sync_puzzles_for_word_list(db, word_list)
+        scopes = {word_list.classroom_id} if word_list.classroom_id is not None else set()
+        scopes.update(
+            db.scalars(
+                select(classroom_word_lists.c.classroom_id).where(
+                    classroom_word_lists.c.word_list_id == word_list.id
+                )
+            ).all()
+        )
+        for scope in scopes:
+            if scope is not None:
+                _sync_puzzles_for_word_list(db, word_list, classroom_id=scope)
 
     db.commit()
     db.refresh(word_list)
     return to_word_list_response(word_list)
+
+
+@router.delete(
+    "/classrooms/{classroom_id}/word-lists/{word_list_id}",
+    response_class=Response,
+    status_code=status.HTTP_204_NO_CONTENT,
+)
+def delete_word_list(
+    classroom_id: int,
+    word_list_id: int,
+    db: Annotated[Session, Depends(get_db)],
+    current_user: Annotated[User, Depends(require_teacher)],
+) -> Response:
+    """Borra una lista propia del docente y sus vínculos/puzzles asociados."""
+    _get_owned_classroom(db, classroom_id, current_user)
+    word_list = db.get(WordList, word_list_id)
+    if word_list is None or word_list.teacher_id != current_user.id:
+        raise _not_found()
+
+    pattern = list_title_pattern(word_list.id)
+    puzzle_ids = [
+        puzzle.id
+        for puzzle in db.scalars(
+            select(Puzzle).where(Puzzle.classroom_id == classroom_id).order_by(Puzzle.id)
+        ).all()
+        if pattern.search((puzzle.title or "").strip())
+    ]
+    if puzzle_ids:
+        db.execute(delete(PuzzleWord).where(PuzzleWord.puzzle_id.in_(puzzle_ids)))
+        db.execute(delete(Puzzle).where(Puzzle.id.in_(puzzle_ids)))
+    db.execute(
+        delete(classroom_word_lists).where(classroom_word_lists.c.word_list_id == word_list.id)
+    )
+    db.delete(word_list)
+    db.commit()
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
 @router.post(
@@ -319,9 +388,9 @@ def generate_puzzle_from_word_list(
 ) -> PuzzleDetailResponse:
     """Genera un crucigrama local a partir de una lista del aula."""
     classroom = _get_owned_classroom(db, classroom_id, current_user)
-    word_list = _get_classroom_word_list(db, classroom.id, word_list_id)
+    word_list = _get_classroom_word_list(db, classroom.id, word_list_id, current_user.id)
 
-    return _create_puzzle_from_word_list(db, word_list)
+    return _create_puzzle_from_word_list(db, word_list, classroom_id=classroom.id)
 
 
 @router.get(

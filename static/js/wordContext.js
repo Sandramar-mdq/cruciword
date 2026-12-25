@@ -324,6 +324,7 @@
     node.hidden = !expand;
     if (button) {
       button.setAttribute("aria-expanded", String(expand));
+      button.classList.toggle("is-open", expand);
     }
   }
 

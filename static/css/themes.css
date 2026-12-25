@@ -1014,13 +1014,18 @@ main,
 
 .cw-demo-filters[data-puzzle-controls] {
   align-items: end;
-  gap: 0.5rem;
+  gap: 0.5rem 0.75rem;
   grid-template-columns: auto minmax(0, 0.8fr) auto minmax(0, 1.2fr);
 }
 
 .cw-demo-filters[data-puzzle-controls] .cw-field-label {
   letter-spacing: 0;
   white-space: nowrap;
+  padding-inline-end: 0.15rem;
+}
+
+.cw-demo-filters[data-puzzle-controls] select {
+  padding-inline: 0.65rem;
 }
 
 .cw-demo-actions {
@@ -1528,6 +1533,14 @@ main,
 
 .cw-button[aria-expanded="false"] .cw-icon--chevron {
   transform: rotate(-90deg);
+}
+
+.cw-context-toggle .cw-icon--chevron {
+  transform: rotate(0deg);
+}
+
+.cw-context-toggle[aria-expanded="true"] .cw-icon--chevron {
+  transform: rotate(180deg);
 }
 
 .cw-card--actionable {

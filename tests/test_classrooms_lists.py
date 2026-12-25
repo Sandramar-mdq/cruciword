@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from models import (
     Level,
+    Puzzle,
     Word,
     WordList,
     classroom_word_lists,
@@ -467,3 +468,168 @@ def test_assignment_endpoints_require_auth(
         json={"word_list_ids": [1]},
     ).status_code == 401
     assert client.delete("/api/classrooms/1/lists/1").status_code == 401
+
+
+def test_teacher_deletes_own_word_list_and_removes_assignments(
+    test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
+) -> None:
+    client, session_factory = test_env
+    teacher = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_auth=admin_headers)
+    origin = _create_classroom(client, teacher, "Origen")
+    target = _create_classroom(client, teacher, "Destino")
+    apple = _seed_word(session_factory, "APPLE", "manzana")
+    created = _create_word_list(client, teacher, origin["id"], "Frutas", [apple])
+    assert client.post(
+        f"/api/classrooms/{target['id']}/lists",
+        headers=teacher,
+        json={"word_list_ids": [created["id"]]},
+    ).status_code == 201
+
+    response = client.delete(
+        f"/api/classrooms/{target['id']}/word-lists/{created['id']}",
+        headers=teacher,
+    )
+    listed = client.get("/api/word-lists", headers=teacher)
+    detail = client.get(f"/api/word-lists/{created['id']}", headers=teacher)
+    target_lists = client.get(f"/api/classrooms/{target['id']}/lists", headers=teacher)
+
+    assert response.status_code == 204
+    assert listed.json() == []
+    assert detail.status_code == 404
+    assert target_lists.json() == []
+    with session_factory() as db:
+        assert db.get(WordList, created["id"]) is None
+        assert db.execute(select(classroom_word_lists)).all() == []
+
+
+def test_other_teacher_cannot_delete_foreign_word_list(
+    test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
+) -> None:
+    client, session_factory = test_env
+    owner = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_auth=admin_headers)
+    other = _auth_headers(client, OTHER_TEACHER_EMAIL, "teacher", admin_auth=admin_headers)
+    classroom = _create_classroom(client, owner, "Propia")
+    apple = _seed_word(session_factory, "APPLE", "manzana")
+    created = _create_word_list(client, owner, classroom["id"], "Frutas", [apple])
+
+    response = client.delete(
+        f"/api/classrooms/{classroom['id']}/word-lists/{created['id']}",
+        headers=other,
+    )
+
+    assert response.status_code == 404
+    with session_factory() as db:
+        assert db.get(WordList, created["id"]) is not None
+
+
+def test_student_cannot_delete_word_list(
+    test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
+) -> None:
+    client, session_factory = test_env
+    teacher = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_auth=admin_headers)
+    student = _auth_headers(client, STUDENT_EMAIL)
+    classroom = _create_classroom(client, teacher, "Aula")
+    apple = _seed_word(session_factory, "APPLE", "manzana")
+    created = _create_word_list(client, teacher, classroom["id"], "Frutas", [apple])
+
+    response = client.delete(
+        f"/api/classrooms/{classroom['id']}/word-lists/{created['id']}",
+        headers=student,
+    )
+
+    assert response.status_code == 403
+
+
+def test_word_list_delete_requires_auth(
+    test_env: tuple[TestClient, sessionmaker[Session]],
+) -> None:
+    client, _ = test_env
+    response = client.delete("/api/classrooms/1/word-lists/1")
+    assert response.status_code == 401
+
+
+def test_delete_word_list_does_not_affect_other_classroom_assignments(
+    test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
+) -> None:
+    client, session_factory = test_env
+    teacher = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_auth=admin_headers)
+    c1 = _create_classroom(client, teacher, "Aula 1")
+    c2 = _create_classroom(client, teacher, "Aula 2")
+    apple = _seed_word(session_factory, "APPLE", "manzana")
+    book = _seed_word(session_factory, "BOOK", "libro")
+    list_a = _create_word_list(client, teacher, c1["id"], "A", [apple])
+    list_b = _create_word_list(client, teacher, c1["id"], "B", [book])
+    assert client.post(
+        f"/api/classrooms/{c2['id']}/lists",
+        headers=teacher,
+        json={"word_list_ids": [list_a["id"], list_b["id"]]},
+    ).status_code == 201
+
+    response = client.delete(
+        f"/api/classrooms/{c1['id']}/word-lists/{list_a['id']}",
+        headers=teacher,
+    )
+    c2_lists = client.get(f"/api/classrooms/{c2['id']}/lists", headers=teacher)
+
+    assert response.status_code == 204
+    assert [item["id"] for item in c2_lists.json()] == [list_b["id"]]
+    with session_factory() as db:
+        assert db.get(WordList, list_a["id"]) is None
+        assert db.get(WordList, list_b["id"]) is not None
+
+
+def test_generate_puzzle_for_reassigned_list_in_another_classroom(
+    test_env: tuple[TestClient, sessionmaker[Session]],
+    admin_headers: dict[str, str],
+) -> None:
+    client, session_factory = test_env
+    teacher = _auth_headers(client, TEACHER_EMAIL, "teacher", admin_auth=admin_headers)
+    beginner = _create_classroom(client, teacher, "FIRST BEGINNER")
+    advanced = _create_classroom(client, teacher, "FIRST ADVANCED")
+    unassigned = _create_classroom(client, teacher, "OTRO AULA")
+    apple = _seed_word(session_factory, "APPLE", "manzana")
+    lemon = _seed_word(session_factory, "LEMON", "limón")
+    word_list = _create_word_list(client, teacher, beginner["id"], "Repaso", [apple, lemon])
+
+    assign = client.post(
+        f"/api/classrooms/{advanced['id']}/lists",
+        headers=teacher,
+        json={"word_list_ids": [word_list["id"]]},
+    )
+    assert assign.status_code == 201
+    assert client.delete(
+        f"/api/classrooms/{beginner['id']}/lists/{word_list['id']}",
+        headers=teacher,
+    ).status_code == 204
+
+    forbidden = client.post(
+        f"/api/classrooms/{unassigned['id']}/word-lists/{word_list['id']}/puzzles",
+        headers=teacher,
+    )
+    assert forbidden.status_code == 404
+
+    response = client.post(
+        f"/api/classrooms/{advanced['id']}/word-lists/{word_list['id']}/puzzles",
+        headers=teacher,
+    )
+    assert response.status_code == 201
+    body = response.json()
+    assert body["classroom_id"] == advanced["id"]
+    assert len(body["clues"]) == 2
+
+    patched = client.patch(
+        f"/api/classrooms/{advanced['id']}/word-lists/{word_list['id']}",
+        headers=teacher,
+        json={"word_ids": [apple]},
+    )
+    assert patched.status_code == 200
+
+    with session_factory() as db:
+        puzzle = db.get(Puzzle, body["id"])
+        assert puzzle is not None
+        assert puzzle.classroom_id == advanced["id"]
+        assert len(puzzle.puzzle_words) == 0

@@ -6,8 +6,13 @@
     role: null,
     list: [],
     detail: null,
+    detailToken: 0,
     assigned: [],
     catalog: [],
+    catalogRevision: 0,
+    savedList: null,
+    editingList: false,
+    editClassroomId: null,
     progress: null,
     busy: false
   };
@@ -125,6 +130,17 @@
     var items = Array.isArray(classrooms) ? classrooms : [];
     state.list = items;
     notifySession();
+    renderTeacherMetrics();
+    if (isTeacher(state.role)) {
+      var catalog = Array.isArray(state.catalog) && state.catalog.length
+        ? state.catalog
+        : (store() ? store().getWordListCatalog() : []);
+      renderTeacherLists(catalog);
+      if (state.detail && state.detail.id) {
+        renderWordLists(state.detail.id, state.assigned, catalog);
+      }
+      syncListControls();
+    }
     list.textContent = "";
 
     if (!items.length) {
@@ -189,16 +205,21 @@
   }
 
   function renderDetail(classroom) {
-    var detail = query("[data-classroom-detail]");
+    var detail = query("[data-classroom-detail-details]");
     if (!detail || !classroom) {
       return;
     }
     detail.hidden = false;
+    detail.open = true;
     state.detail = classroom;
     notifySession();
     var listSection = query("[data-classroom-lists]");
     if (listSection) {
-      listSection.hidden = false;
+      listSection.hidden = !isTeacher(state.role);
+    }
+    var detailLists = query("[data-classroom-lists-detail]");
+    if (detailLists) {
+      detailLists.hidden = false;
     }
     var title = query("[data-detail-title]");
     var meta = query("[data-detail-meta]");
@@ -295,6 +316,8 @@
   }
 
   function resetListForm() {
+    state.editingList = false;
+    state.editClassroomId = null;
     var form = query("[data-list-form]");
     if (!form) {
       return;
@@ -311,6 +334,25 @@
     if (cancel) {
       cancel.hidden = true;
     }
+    var save = query("[data-list-save]");
+    if (save) {
+      save.disabled = false;
+    }
+  }
+
+  function mergeCatalogEntry(catalog, entry) {
+    var merged = (Array.isArray(catalog) ? catalog : []).slice();
+    if (!entry || entry.id === undefined || entry.id === null) {
+      return merged;
+    }
+    for (var i = 0; i < merged.length; i += 1) {
+      if (String(merged[i].id) === String(entry.id)) {
+        merged[i] = entry;
+        return merged;
+      }
+    }
+    merged.push(entry);
+    return merged;
   }
 
   function rememberSavedList(classroomId, saved, isEdit) {
@@ -320,19 +362,7 @@
     var entry = Object.assign({}, saved, {
       word_count: Array.isArray(saved.words) ? saved.words.length : 0
     });
-    var catalog = (state.catalog || []).slice();
-    var catalogIndex = -1;
-    for (var i = 0; i < catalog.length; i += 1) {
-      if (String(catalog[i].id) === String(entry.id)) {
-        catalogIndex = i;
-        break;
-      }
-    }
-    if (catalogIndex >= 0) {
-      catalog[catalogIndex] = entry;
-    } else {
-      catalog.push(entry);
-    }
+    var catalog = mergeCatalogEntry(state.catalog, entry);
     var assigned = (state.assigned || []).slice();
     var assignedIndex = -1;
     for (var j = 0; j < assigned.length; j += 1) {
@@ -348,6 +378,8 @@
     }
     state.catalog = catalog;
     state.assigned = assigned;
+    state.savedList = entry;
+    state.catalogRevision += 1;
     if (store()) {
       store().saveWordListCatalog(catalog);
       store().saveClassroomWordLists(classroomId, assigned);
@@ -368,6 +400,17 @@
     if (!form) {
       return;
     }
+    var editClassroom = classroomId && String(classroomId) !== "null"
+      ? classroomId
+      : (item.classroom_id || (Array.isArray(state.list) && state.list.length ? state.list[0].id : null));
+    state.editingList = true;
+    state.editClassroomId = editClassroom !== undefined && editClassroom !== null && String(editClassroom) !== ""
+      ? String(editClassroom)
+      : null;
+    var createDetails = query("[data-list-create-details]");
+    if (createDetails) {
+      createDetails.open = true;
+    }
     form.hidden = false;
     form.elements.list_id.value = String(item.id);
     form.elements.name.value = item.name || "";
@@ -381,22 +424,209 @@
     if (cancel) {
       cancel.hidden = false;
     }
+    var save = query("[data-list-save]");
+    if (!Array.isArray(item.words) || !item.words.length) {
+      form.elements.words.value = "";
+      if (save) {
+        save.disabled = true;
+      }
+      if (api() && typeof api().request === "function") {
+        listFormStatus("Cargando palabras de la lista...");
+        api()
+          .request("/api/word-lists/" + item.id)
+          .then(function (result) {
+            var detail = result && result.data ? result.data : result;
+            if (!state.editingList || form.elements.list_id.value !== String(item.id)) {
+              return;
+            }
+            form.elements.words.value = wordsToText(detail && detail.words ? detail.words : []);
+            listFormStatus("");
+          })
+          .catch(function () {
+            if (state.editingList && form.elements.list_id.value === String(item.id)) {
+              listFormStatus("No se pudieron cargar las palabras. Vuelve a intentarlo.");
+            }
+          })
+          .then(function () {
+            if (state.editingList && form.elements.list_id.value === String(item.id) && save) {
+              save.disabled = false;
+            }
+          });
+      } else if (save) {
+        save.disabled = false;
+        listFormStatus("No se pudieron cargar las palabras. Vuelve a intentarlo.");
+      }
+    } else if (save) {
+      save.disabled = false;
+      listFormStatus("");
+    }
     if (typeof form.scrollIntoView === "function") {
       form.scrollIntoView({ block: "nearest" });
     }
   }
-  function renderWordLists(classroomId, assigned, catalog) {
-    var container = query("[data-classroom-lists]");
-    var assignedNode = query("[data-detail-lists]");
-    if (!container || !assignedNode) {
+  function catalogTargetClassroom() {
+    if (state.detail && state.detail.id) {
+      return String(state.detail.id);
+    }
+    var classrooms = Array.isArray(state.list) ? state.list : [];
+    return classrooms.length ? String(classrooms[0].id) : "";
+  }
+
+  function renderTeacherLists(catalog) {
+    var node = query("[data-teacher-lists]");
+    if (!node || !isTeacher(state.role)) {
       return;
     }
-    var items = Array.isArray(assigned) ? assigned : [];
-    var options = Array.isArray(catalog) ? catalog : [];
-    state.assigned = items;
+    var options = Array.isArray(catalog) ? catalog : state.catalog || [];
     state.catalog = options;
-    container.hidden = false;
-    assignedNode.textContent = "";
+    node.textContent = "";
+    var classrooms = Array.isArray(state.list) ? state.list : [];
+    var targetId = catalogTargetClassroom();
+    if (!options.length) {
+      node.appendChild(
+        element("li", "cw-classroom-empty", "Todavía no creaste listas. Escribe una en NUEVA LISTA.")
+      );
+      renderTeacherMetrics();
+      return;
+    }
+    options.forEach(function (item) {
+      var card = element("li", "cw-classroom-card cw-classroom-list-card");
+      card.setAttribute("data-teacher-list-id", String(item.id));
+      card.appendChild(element("h3", "cw-classroom-card__title", item.name));
+      if (item.description) {
+        card.appendChild(element("p", "cw-classroom-card__copy", item.description));
+      }
+      card.appendChild(
+        element("p", "cw-classroom-card__meta", "PALABRAS: " + Number(item.word_count || 0))
+      );
+      var actions = element("div", "cw-classroom-actions");
+      actions.appendChild(listButton("EDITAR", "edit-list", "", item.id, true));
+      var assignWrap = element("div", "cw-classroom-assign-list");
+      var select = element("select", "cw-field-input");
+      select.setAttribute("data-list-assign-select", "");
+      select.setAttribute("aria-label", "Elige un aula para asignar " + (item.name || "la lista"));
+      var placeholder = element("option", null, "Elige un aula…");
+      placeholder.value = "";
+      select.appendChild(placeholder);
+      classrooms.forEach(function (classroom) {
+        var option = element(
+          "option",
+          null,
+          classroom.name + " · " + String(classroom.join_code || "").toUpperCase()
+        );
+        option.value = String(classroom.id);
+        select.appendChild(option);
+      });
+      if (targetId) {
+        select.value = targetId;
+      }
+      assignWrap.appendChild(select);
+      assignWrap.appendChild(listButton("ASIGNAR", "assign", targetId, item.id));
+      actions.appendChild(assignWrap);
+      actions.appendChild(listButton("ELIMINAR", "delete-list", targetId, item.id, true));
+      card.appendChild(actions);
+      node.appendChild(card);
+    });
+    renderTeacherMetrics();
+  }
+
+  function renderTeacherMetrics() {
+    var node = query("[data-teacher-metrics]");
+    if (!node || !isTeacher(state.role)) {
+      return;
+    }
+    var classrooms = Array.isArray(state.list) ? state.list : [];
+    var catalog = Array.isArray(state.catalog) ? state.catalog : [];
+    var students = classrooms.reduce(function (total, item) {
+      return total + Number(item.student_count || 0);
+    }, 0);
+    node.textContent = "";
+    [
+      { label: "AULAS", value: String(classrooms.length) },
+      { label: "ESTUDIANTES", value: String(students) },
+      { label: "LISTAS DE PALABRAS", value: String(catalog.length) }
+    ].forEach(function (card) {
+      var item = element("li", "cw-classroom-card cw-progress-card");
+      item.appendChild(element("h3", "cw-classroom-card__title", card.label));
+      item.appendChild(element("p", "cw-progress-card__value", card.value));
+      node.appendChild(item);
+    });
+  }
+
+  function refreshTeacherCatalog() {
+    if (!api() || !isTeacher(state.role) || !navigator.onLine) {
+      return Promise.resolve(state.catalog || []);
+    }
+    var revision = state.catalogRevision;
+    return api()
+      .listWordLists()
+      .then(function (catalog) {
+        if (revision !== state.catalogRevision) {
+          return state.catalog || [];
+        }
+        var options = mergeCatalogEntry(
+          Array.isArray(catalog) ? catalog : [],
+          state.savedList
+        );
+        state.catalog = options;
+        if (store()) {
+          store().saveWordListCatalog(options);
+        }
+        renderTeacherLists(options);
+        return options;
+      })
+      .catch(function () {
+        return state.catalog || [];
+      });
+  }
+
+  function syncListControls() {
+    var isTeacherRole = isTeacher(state.role);
+    var listsPanel = query("[data-lists-panel]");
+    if (listsPanel) {
+      listsPanel.hidden = !isTeacherRole;
+    }
+    var teacherListsDetails = query("[data-teacher-lists-details]");
+    if (teacherListsDetails) {
+      teacherListsDetails.hidden = !isTeacherRole;
+    }
+    var container = query("[data-classroom-lists]");
+    if (container) {
+      container.hidden = !isTeacherRole;
+    }
+    var createSection = query("[data-list-create-section]");
+    if (createSection) {
+      createSection.hidden = !isTeacherRole;
+    }
+    var form = query("[data-list-form]");
+    if (form) {
+      form.hidden = !isTeacherRole;
+    }
+    if (!isTeacherRole) {
+      return;
+    }
+    var detailListsNode = query("[data-classroom-lists-detail]");
+    if (detailListsNode) {
+      detailListsNode.hidden = !(state.detail && state.detail.id);
+    }
+    renderTeacherLists(state.catalog);
+    if (state.detail && state.detail.id) {
+      renderWordLists(state.detail.id, state.assigned, state.catalog);
+    }
+  }
+
+  function renderWordLists(classroomId, assigned, catalog) {
+    var assignedNode = query("[data-detail-lists]");
+    if (!assignedNode) {
+      return;
+    }
+    var options = Array.isArray(catalog) ? catalog : [];
+    state.catalog = options;
+    renderTeacherLists(options);
+    var container = query("[data-classroom-lists]");
+    if (container) {
+      container.hidden = !isTeacher(state.role);
+    }
     var listFormNode = query("[data-list-form]");
     if (listFormNode) {
       listFormNode.hidden = !isTeacher(state.role);
@@ -404,6 +634,24 @@
     var createSection = query("[data-list-create-section]");
     if (createSection) {
       createSection.hidden = !isTeacher(state.role);
+    }
+    if (
+      !state.detail ||
+      !state.detail.id ||
+      String(state.detail.id) !== String(classroomId)
+    ) {
+      return;
+    }
+    var items = Array.isArray(assigned) ? assigned : [];
+    state.assigned = items;
+    var detailListsNode = query("[data-classroom-lists-detail]");
+    if (detailListsNode) {
+      detailListsNode.hidden = false;
+    }
+    assignedNode.textContent = "";
+    var listsPanelStatus = query("[data-lists-panel-status]");
+    if (listsPanelStatus) {
+      listsPanelStatus.textContent = "Crea y edita tus listas; asígnalas desde MIS LISTAS.";
     }
 
     if (!items.length) {
@@ -453,59 +701,12 @@
       });
     }
 
-    var assignPanel = query("[data-list-assign]");
-    var optionsNode = query("[data-list-options]");
-    if (!assignPanel || !optionsNode) {
-      return;
-    }
-    assignPanel.hidden = !isTeacher(state.role);
-    if (!isTeacher(state.role)) {
-      return;
-    }
-    optionsNode.textContent = "";
-    var assignedIds = {};
-    items.forEach(function (item) {
-      assignedIds[String(item.id)] = true;
-    });
-    var available = options.filter(function (item) {
-      return !assignedIds[String(item.id)];
-    });
-    if (!available.length) {
-      optionsNode.appendChild(
-        element(
-          "div",
-          "cw-classroom-empty",
-          options.length
-            ? "Todas tus listas ya están en esta aula."
-            : "Crea una lista de vocabulario para asignarla aquí."
-        )
-      );
-      return;
-    }
-    available.forEach(function (item) {
-      var option = element("div", "cw-classroom-card cw-classroom-option");
-      option.appendChild(element("h3", "cw-classroom-card__title", item.name));
-      if (item.description) {
-        option.appendChild(element("p", "cw-classroom-card__copy", item.description));
-      }
-      option.appendChild(
-        element(
-          "p",
-          "cw-classroom-card__meta",
-          "PALABRAS: " + Number(item.word_count || 0)
-        )
-      );
-      var optionActions = element("div", "cw-classroom-actions");
-      optionActions.appendChild(listButton("ASIGNAR", "assign", classroomId, item.id));
-      option.appendChild(optionActions);
-      optionsNode.appendChild(option);
-    });
   }
 
 
   function handleListFormSubmit(event) {
     event.preventDefault();
-    if (!api() || !isTeacher(state.role) || !state.detail) {
+    if (!api() || !isTeacher(state.role)) {
       listFormStatus("Inicia sesión como docente para guardar listas.");
       return;
     }
@@ -513,7 +714,15 @@
     if (!form) {
       return;
     }
-    var classroomId = state.detail.id;
+    var listId = parseInt(form.elements.list_id.value, 10);
+    var isEdit = isFinite(listId) && listId > 0;
+    var classroomId = state.detail && state.detail.id
+      ? state.detail.id
+      : (isEdit ? state.editClassroomId : null);
+    if (!classroomId) {
+      classroomId = catalogTargetClassroom();
+    }
+    var validClassroomId = parseInt(classroomId, 10);
     var name = form.elements.name.value.trim();
     var description = form.elements.description.value.trim();
     var parsed = parseListWords(form.elements.words.value, name);
@@ -530,8 +739,11 @@
       description: description || null,
       words: parsed.words
     };
-    var listId = parseInt(form.elements.list_id.value, 10);
-    var isEdit = isFinite(listId) && listId > 0;
+    if (!isFinite(validClassroomId) || validClassroomId <= 0) {
+      listFormStatus("Todavía no hay aulas donde guardar la lista.");
+      return;
+    }
+    classroomId = validClassroomId;
     var path = isEdit
       ? "/api/classrooms/" + classroomId + "/word-lists/" + listId
       : "/api/classrooms/" + classroomId + "/word-lists";
@@ -560,12 +772,18 @@
           throw new Error("No se pudo guardar la lista. Revisa los datos del aula.");
         }
         rememberSavedList(classroomId, saved, isEdit);
+        renderTeacherLists(state.catalog);
         var message = isEdit
           ? "Lista actualizada. El aula ya usa la versión nueva."
           : "Lista creada. Ya está asignada a esta aula.";
         resetListForm();
         listFormStatus(message);
-        return refreshClassroomExtras(classroomId).then(function () {
+        var tasks = [refreshClassroomExtras(classroomId)];
+        if (!isEdit) {
+          tasks.push(refreshTeacherCatalog());
+        }
+        return Promise.all(tasks).then(function () {
+          renderTeacherLists(state.catalog);
           listFormStatus(message);
           return null;
         });
@@ -776,7 +994,11 @@
       return Promise.resolve([]);
     }
     var cachedAssigned = store() ? store().getClassroomWordLists(id) : [];
-    var cachedCatalog = store() ? store().getWordListCatalog() : [];
+    var cachedCatalog = mergeCatalogEntry(
+      store() ? store().getWordListCatalog() : [],
+      state.savedList
+    );
+    var revision = state.catalogRevision;
     renderWordLists(id, cachedAssigned, cachedCatalog);
     if (!api()) {
       return Promise.resolve(cachedAssigned);
@@ -791,8 +1013,14 @@
     }
     return Promise.all(tasks)
       .then(function (results) {
+        if (revision !== state.catalogRevision) {
+          return state.assigned;
+        }
         var assigned = Array.isArray(results[0]) ? results[0] : [];
-        var catalog = Array.isArray(results[1]) ? results[1] : cachedCatalog;
+        var catalog = mergeCatalogEntry(
+          Array.isArray(results[1]) ? results[1] : cachedCatalog,
+          state.savedList
+        );
         if (store()) {
           store().saveClassroomWordLists(id, assigned);
           if (isTeacher(state.role)) {
@@ -803,6 +1031,9 @@
         return assigned;
       })
       .catch(function (error) {
+        if (revision !== state.catalogRevision) {
+          return state.assigned;
+        }
         renderWordLists(id, cachedAssigned, cachedCatalog);
         feedback(
           error && error.status === 404
@@ -937,6 +1168,78 @@
           );
         }
         feedback(error && error.message ? error.message : "No se pudo quitar la lista.");
+        return null;
+      })
+      .then(function (result) {
+        setBusy(false);
+        return result;
+      });
+  }
+
+  function deleteList(classroomId, listId) {
+    if (!api() || !isTeacher(state.role) || listId === undefined || listId === null || listId === "") {
+      return Promise.resolve(null);
+    }
+    var confirmed = window.confirm(
+      "Vas a eliminar esta lista y quitarla de todas las aulas. ¿Continuar?"
+    );
+    if (!confirmed) {
+      return Promise.resolve(null);
+    }
+    var target = parseInt(classroomId, 10);
+    if (!isFinite(target) || target <= 0) {
+      target = parseInt(catalogTargetClassroom(), 10);
+    }
+    if (!isFinite(target) || target <= 0) {
+      feedback("Todavía no hay aulas donde gestionar la lista.");
+      return Promise.resolve(null);
+    }
+    var path = "/api/classrooms/" + target + "/word-lists/" + listId;
+    var remainingCatalog = state.catalog.filter(function (item) {
+      return String(item.id) !== String(listId);
+    });
+    var remainingAssigned = state.assigned.filter(function (item) {
+      return String(item.id) !== String(listId);
+    });
+    function applyLocalDelete(message) {
+      state.catalog = remainingCatalog;
+      state.assigned = remainingAssigned;
+      if (store()) {
+        store().saveWordListCatalog(remainingCatalog);
+        store().saveClassroomWordLists(target, remainingAssigned);
+      }
+      renderTeacherLists(remainingCatalog);
+      if (state.detail && state.detail.id) {
+        renderWordLists(state.detail.id, remainingAssigned, remainingCatalog);
+      }
+      return message;
+    }
+    if (!navigator.onLine) {
+      return queueMutation(
+        path,
+        "DELETE",
+        null,
+        applyLocalDelete("Lista eliminada aquí. El cambio se enviará al volver la conexión.")
+      );
+    }
+    setBusy(true);
+    return api()
+      .request(path, { method: "DELETE" })
+      .then(function () {
+        state.catalogRevision += 1;
+        feedback(applyLocalDelete("Lista eliminada."));
+        return remainingCatalog;
+      })
+      .catch(function (error) {
+        if (isOfflineError(error)) {
+          return queueMutation(
+            path,
+            "DELETE",
+            null,
+            applyLocalDelete("Lista eliminada aquí. El cambio se enviará al volver la conexión.")
+          );
+        }
+        feedback(error && error.message ? error.message : "No se pudo eliminar la lista.");
         return null;
       })
       .then(function (result) {
@@ -1103,6 +1406,16 @@
         }
         renderList(classrooms);
         feedback("Aulas al día. Elige una para ver su detalle.");
+        if (isTeacher(state.role)) {
+          return refreshTeacherCatalog().then(function () {
+            if (state.detail && state.detail.id) {
+              return refreshLists(state.detail.id).then(function () {
+                return classrooms;
+              });
+            }
+            return classrooms;
+          });
+        }
         return classrooms;
       })
       .catch(function (error) {
@@ -1116,17 +1429,50 @@
       });
   }
 
+  function closeDetail() {
+    state.detailToken += 1;
+    state.detail = null;
+    state.assigned = [];
+    state.progress = null;
+    var detail = query("[data-classroom-detail-details]");
+    if (detail) {
+      detail.hidden = true;
+      detail.open = false;
+    }
+    var detailLists = query("[data-classroom-lists-detail]");
+    if (detailLists) {
+      detailLists.hidden = true;
+    }
+    var assignedNode = query("[data-detail-lists]");
+    if (assignedNode) {
+      assignedNode.textContent = "";
+    }
+    var progressSection = query("[data-classroom-progress]");
+    if (progressSection) {
+      progressSection.hidden = true;
+    }
+    notifySession();
+    syncListControls();
+  }
+
   function showDetail(classroomId) {
     if (!api()) {
       return Promise.resolve(null);
     }
+    var token = ++state.detailToken;
+    var current = function () {
+      return token === state.detailToken;
+    };
     var id = parseInt(classroomId, 10);
     var cached = store() ? store().getClassroomDetail(id) : null;
-    if (cached && cached.id) {
+    if (cached && cached.id && current()) {
       renderDetail(cached);
     }
     if (!navigator.onLine) {
       return refreshClassroomExtras(id).then(function () {
+        if (!current()) {
+          return cached;
+        }
         feedback("Sin conexión: muestra el detalle y las listas guardados aquí.");
         return cached;
       });
@@ -1134,33 +1480,28 @@
     return api()
       .getClassroom(id)
       .then(function (classroom) {
+        if (!current()) {
+          return null;
+        }
         if (classroom && store()) {
           store().saveClassroomDetail(classroom);
         }
         renderDetail(classroom);
-        feedback("Detalle al día. Elige una lista cuando quieras.");
+        feedback("Detalle al día. Asigna listas desde MIS LISTAS cuando quieras.");
+        if (!current()) {
+          return null;
+        }
         return refreshClassroomExtras(id).then(function () {
           return classroom;
         });
       })
       .catch(function (error) {
+        if (!current()) {
+          return cached;
+        }
         if (error && error.status === 404) {
           feedback("Ya no tienes acceso a esta aula.");
-          var detail = query("[data-classroom-detail]");
-          if (detail) {
-            detail.hidden = true;
-          }
-          var listSection = query("[data-classroom-lists]");
-          if (listSection) {
-            listSection.hidden = true;
-          }
-          var progressSection = query("[data-classroom-progress]");
-          if (progressSection) {
-            progressSection.hidden = true;
-          }
-          state.detail = null;
-          state.assigned = [];
-          state.progress = null;
+          closeDetail();
         } else if (error && error.status === 401) {
           feedback("Tu sesión venció. Entra de nuevo para gestionar listas del aula.");
         } else {
@@ -1240,7 +1581,8 @@
     state.user = user || null;
     state.role = user && user.role ? String(user.role).toLowerCase() : null;
     var panel = query("[data-classrooms-panel]");
-    var detail = query("[data-classroom-detail]");
+    var classroomsListDetails = query("[data-classrooms-list-details]");
+    var detail = query("[data-classroom-detail-details]");
     var listSection = query("[data-classroom-lists]");
     var progressSection = query("[data-classroom-progress]");
     var create = query("[data-classroom-create]");
@@ -1252,19 +1594,33 @@
       return;
     }
     panel.hidden = !(state.user && (isTeacher(state.role) || isStudent(state.role)));
+    if (classroomsListDetails) {
+      classroomsListDetails.hidden = panel.hidden;
+    }
     if (detail) {
       detail.hidden = true;
+      detail.open = false;
     }
-    if (listSection) {
+    var detailLists = query("[data-classroom-lists-detail]");
+    if (detailLists) {
+      detailLists.hidden = true;
+    }
+    if (listSection && !isTeacher(state.role)) {
       listSection.hidden = true;
     }
     if (progressSection) {
       progressSection.hidden = true;
     }
     progressStatus("");
+    state.detailToken += 1;
     state.detail = null;
-    state.assigned = [];
-    state.catalog = [];
+    if (!isTeacher(state.role)) {
+      state.assigned = [];
+      state.catalog = [];
+      state.savedList = null;
+      state.catalogRevision += 1;
+      resetListForm();
+    }
     state.progress = null;
     if (!state.user) {
       state.list = [];
@@ -1295,9 +1651,10 @@
     }
     if (intro) {
       intro.textContent = isTeacher(state.role)
-        ? "Crea aulas, comparte el código y asigna listas desde el detalle."
+        ? "Crea aulas, comparte el código y asigna listas desde MIS LISTAS."
         : "Entra con el código de tu docente. Tus aulas y listas quedan guardadas aquí .";
     }
+    syncListControls();
     refresh();
   }
 
@@ -1493,12 +1850,7 @@
       .leaveClassroom(classroomId)
       .then(function () {
         feedback("Saliste del aula. Puedes volver cuando quieras.");
-        var detail = query("[data-classroom-detail]");
-        if (detail) {
-          detail.hidden = true;
-        }
-        state.detail = null;
-        notifySession();
+        closeDetail();
         return refresh();
       })
       .catch(function (error) {
@@ -1572,7 +1924,13 @@
     var listId = button.getAttribute("data-list-id");
     var action = button.getAttribute("data-list-action");
     if (action === "assign") {
-      assignList(classroomId, listId);
+      var select = button.parentNode && button.parentNode.querySelector("[data-list-assign-select]");
+      var target = select && select.value ? select.value : classroomId;
+      if (!target) {
+        feedback("Elige un aula para asignar la lista.");
+        return;
+      }
+      assignList(target, listId);
       return;
     }
     if (action === "unassign") {
@@ -1581,6 +1939,10 @@
     }
     if (action === "edit-list") {
       startEditList(classroomId, listId);
+      return;
+    }
+    if (action === "delete-list") {
+      deleteList(classroomId, listId);
       return;
     }
     if (action === "practice") {
@@ -1593,9 +1955,7 @@
     var join = query("[data-classroom-join]");
     var edit = query("[data-classroom-edit]");
     var list = query("[data-classroom-list]");
-    var lists = query("[data-classroom-lists]");
     var progressRefresh = query("[data-progress-refresh]");
-    var close = query("[data-detail-close]");
     var cancel = query("[data-edit-cancel]");
 
     if (create) {
@@ -1615,8 +1975,53 @@
     if (list) {
       list.addEventListener("click", handleListClick);
     }
-    if (lists) {
-      lists.addEventListener("click", handleClassroomListClick);
+    var detailSection = query("[data-classroom-detail-details]");
+    if (detailSection) {
+      detailSection.addEventListener("click", handleClassroomListClick);
+      detailSection.addEventListener("toggle", function () {
+        if (!detailSection.open && state.detail) {
+          closeDetail();
+        }
+      });
+    }
+    var listsPanel = query("[data-lists-panel]");
+    if (listsPanel) {
+      listsPanel.addEventListener("click", handleClassroomListClick);
+      listsPanel.addEventListener("change", function (event) {
+        if (
+          event.target &&
+          event.target.matches &&
+          event.target.matches("[data-list-assign-select]")
+        ) {
+          var assignButton = event.target.parentNode &&
+            event.target.parentNode.querySelector('[data-list-action="assign"]');
+          if (assignButton) {
+            assignButton.setAttribute("data-classroom-id", event.target.value || "");
+          }
+        }
+      });
+      listsPanel.addEventListener("toggle", function () {
+        if (listsPanel.open && isTeacher(state.role)) {
+          syncListControls();
+          refreshTeacherCatalog();
+        }
+      });
+    }
+    var createDetails = query("[data-list-create-details]");
+    if (createDetails) {
+      createDetails.addEventListener("toggle", function () {
+        if (!isTeacher(state.role)) {
+          return;
+        }
+        if (createDetails.open) {
+          if (!state.editingList) {
+            resetListForm();
+          }
+          syncListControls();
+        } else {
+          resetListForm();
+        }
+      });
     }
     var listForm = query("[data-list-form]");
     if (listForm) {
@@ -1645,19 +2050,6 @@
         }
       });
     }
-    if (close) {
-      close.addEventListener("click", function () {
-        var detail = query("[data-classroom-detail]");
-        if (detail) {
-          detail.hidden = true;
-        }
-        var progressSection = query("[data-classroom-progress]");
-        if (progressSection) {
-          progressSection.hidden = true;
-        }
-      });
-    }
-
     document.addEventListener("cruciword:authchange", function (event) {
       applyVisibility(event.detail ? event.detail.user : null);
     });
